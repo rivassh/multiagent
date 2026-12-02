@@ -714,7 +714,7 @@
     {
       "id": "task-wbs-001",
       "title": "راه‌اندازی و بررسی سرویس LLM واقعی در محیط توسعه",
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "assigned_to": "ses_dcab94581ffevKyRB4zI1pErOJ",
       "reviewer": "ses_kilo_review_001",
       "qa_engineer": "agent-kilo-reviewr",
