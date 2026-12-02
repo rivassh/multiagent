@@ -772,12 +772,12 @@
     {
       "id": "task-wbs-005",
       "title": "رفع موانع اجرایی اولیه",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "agent-noabatgircom-2254092",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Remove initial execution blockers; make dev environment ready for subsequent phases.. Estimate: 1 person-days.",
       "depends_on": [
