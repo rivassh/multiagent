@@ -1444,3 +1444,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - integration: FAIL (hardcoded /opt/multiagent path) — documented blocker, out of scope for task-wbs-003.
 - Role separation verified: Author (ses_dca72fa2cffeM2CHLEEw3JjAzQ) ≠ QA (ses_dca5982f4ffeDo7n2A7Ny8zR7y) ≠ Reviewer (ses_dca351331ffepohTKWA0iAArEy).
 - Verdict: REVIEW PASSED → DONE
+
+## [2026-12-02T08:20:27Z] Lease released for sima/tasks.json by ses_dca351331ffepohTKWA0iAArEy (task-wbs-003 review complete)
