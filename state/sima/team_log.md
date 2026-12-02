@@ -1507,3 +1507,8 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Blocker for QA: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided and not in repo; left blank, PROCESSMAKER_ENABLED=false.
 - Note: req1/req2 expected to use simple HR form + MinIO (not BPMN) per user; PM env configured as prep for later use.
 - Status: IN_PROGRESS -> NEEDS_QA.
+
+## [2026-12-02T11:58:30Z] qa claim task-wbs-002 by ses_dc965f2b1ffeuI6KlBOK39jA5g
+- QA engineer claimed task-wbs-002 for quality assurance.
+- Task: Configure LLM and ProcessMaker keys/env settings from client-provided credentials.
+- Status: NEEDS_QA (processing by QA).
