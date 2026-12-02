@@ -717,7 +717,7 @@
       "status": "NEEDS_QA",
       "assigned_to": "ses_dcab94581ffevKyRB4zI1pErOJ",
       "reviewer": null,
-      "qa_engineer": "ses_dca400ce6ffec3hO4M5k9zV8J4",
+      "qa_engineer": "agent-kilo-reviewr",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
