@@ -1296,7 +1296,7 @@
     {
       "id": "task-wbs-060",
       "title": "ساخت و انتشار فرایندها در Modeler",
-      "status": "NEEDS_QA",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_kilo_claim_2bc168ea",
       "reviewer": null,
       "qa_engineer": "agent-noabatgircom-2254092",
@@ -1304,8 +1304,8 @@
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Create and publish needed ProcessMaker models.. Estimate: 2 person-days.",
-      "qa_passed_at": "2026-12-02T18:30:00Z",
-      "qa_notes": "QA_PASSED: All acceptance criteria verified. (1) processmaker/models/req2-personnel-file-completion.bpmn created with startEvent start_req2, userTask task_req2_employee, exclusiveGateway gw_req2_hr_review, userTask task_req2_hr_review, endEvent end_req2. (2) processmaker/models/req1-hris-employee-info.bpmn created with startEvent start_req1, userTask task_req1_employee, userTask task_req1_hr_review, endEvent end_req1. (3) tests/Feature/ProcessMaker/ProcessMakerModelerTest.php: 9 passed, 18 assertions. (4) ProcessMakerConfigTest still passes (3 tests, 18 assertions). BPMN models committed in processmaker submodule (commit f6ffeed1f) and test committed in sima repo (commit 6557dd7) on branch task/task-wbs-060.",
+      "qa_passed_at": "2026-12-02T19:22:30Z",
+      "qa_notes": "QA_PASSED (fresh run 2026-12-02T19:22:30Z): (1) processmaker/models/req2-personnel-file-completion.bpmn + req1-hris-employee-info.bpmn present (processmaker submodule f6ffeed1f). (2) ProcessMakerModelerTest: 9 passed, 18 assertions (sima-test-dev container). (3) ProcessMakerConfigTest: 3 passed, 18 assertions (no regression). (4) Required BPMN element IDs + process ids (req1/req2) verified. Note: implementation branch task/task-wbs-060 (commit 6557dd7) pushed from another device; submodule commit f6ffeed1f fetched from BPMNmaker/processmaker.git.",
       "depends_on": [
         "task-wbs-002"
       ]
