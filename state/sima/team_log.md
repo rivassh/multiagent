@@ -1522,3 +1522,12 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
   5) Stage verification on sima-dev (localhost:8016): health endpoint returns 200, admin routes return 302/404 (protected), all core containers running (nginx, app, redis, elasticsearch, db, mimo-adapter).
 - Blocker acknowledged: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided and not in repo; left blank with PROCESSMAKER_ENABLED=false per design (req1/req2 expected to use simple HR form + MinIO, not BPMN).
 - Role separation: author=ses_dc98e7902ffesd20aPfkiBDB5d, QA=ses_dc965f2b1ffeuI6KlBOK39jA5g; reviewer available for claim.
+
+## [2026-12-02T18:30:00Z] task-wbs-060 implementation complete by ses_kilo_claim_2bc168ea
+- Status: IN_PROGRESS -> NEEDS_QA
+- Task: Create and publish needed ProcessMaker models (BPMN process definitions for req1 and req2).
+- Created processmaker/models/req2-personnel-file-completion.bpmn: startEvent start_req2, userTask task_req2_employee, exclusiveGateway gw_req2_hr_review, userTask task_req2_hr_review, endEvent end_req2.
+- Created processmaker/models/req1-hris-employee-info.bpmn: startEvent start_req1, userTask task_req1_employee, userTask task_req1_hr_review, endEvent end_req1.
+- Created tests/Feature/ProcessMaker/ProcessMakerModelerTest.php: 9 tests, 18 assertions — all passing.
+- BPMN models committed in processmaker submodule (commit f6ffeed1f); test committed in sima repo (commit 6557dd7) on branch task/task-wbs-060.
+- Depends on task-wbs-002 (DONE).
