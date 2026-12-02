@@ -1573,3 +1573,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - LinkedInOAuthFeasibilityTest: 6 passed, 27 assertions (sima-dev, PHP 8.3.37, phpunit 12.5.33).
 - Verified: config/services.php exposes linkedin OAuth2 keys (oauth_enabled, client_id, client_secret, redirect_uri, token_url, api_base_url, oauth_token); .env.example/.env.testing document LINKEDIN_OAUTH_* keys with safe defaults (disabled, empty credentials, well-known LinkedIn endpoints); LinkedinCrawler references services.linkedin.oauth_token (not non-existent services.linkedin.token); legacy li_at/csrf_token config preserved.
 - Discrepancies noted: docs/linkedin-oauth-feasibility.md and CHANGELOG entry claimed in team_log not present in working tree; commit 3db6a59 not found in sima-dev clone. These are documentation gaps, not functional failures — test-based acceptance criteria pass.
+
+## [2026-12-02T19:26:49Z] RELEASE_LEASE: ses_dc7e7a6a8ffe47sgVqNcda50TM released sima/tasks.json lease after QA handoff for task-wbs-050 (status -> NEEDS_REVIEW).
