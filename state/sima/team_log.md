@@ -600,6 +600,8 @@ Stage advanced to VERIFY.
 
 ## [2026-12-02T09:01:20Z] ACQUIRE_LEASE: agent-kilo-reviewr acquired sima/tasks.json lease (lease_id: lease-task-wbs-001-qa-20261202). Case A: no active lease. Expires 2026-12-02T09:03:20Z.
 
+## [2026-12-02T09:05:00Z] RELEASE_LEASE: agent-kilo-reviewr released sima/tasks.json lease after QA claim for task-wbs-001.
+
 ## [2026-12-02T08:01:19Z] chore(lease): ACQUIRE_LEASE - ses_dca400ce6ffec3hO4M5k9zV8J4 acquired sima/tasks.json lease (lease_id: 2e8b60f5-11de-4185-859e-a24344e810bb). No prior active leases; Case A: no active lease. Expires 2026-12-02T08:03:19Z.
 
 ## [2026-12-02T08:03:00Z] chore(qa): claim QA for task-wbs-001 by ses_dca400ce6ffec3hO4M5k9zV8J4
