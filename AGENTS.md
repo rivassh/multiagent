@@ -8,7 +8,7 @@
   - **Mimo**: `mimo session list --json | jq -r '.[0].id'` (current session)
   - **Any agent**: Session ID is the unique `ses_<32-hex>` identifier assigned at launch; do NOT reuse IDs across sessions.
 - Append-Only History: state/team_log.md is strictly append-only. Never rewrite or truncate past entries.
-- Task namespaces: Existing Sima tasks use `TASK-NNN`; HR subproject tasks use `TASK-HR-NNN`; OMR project tasks use `TASK-OMR-NNN`; ProcessMaker subproject tasks use `TASK-PM-NNN`. All namespaces share partitioned state directories but each requires its matching runner scope.
+- Task namespaces: Existing Sima tasks use `TASK-NNN`; HR subproject tasks use `TASK-HR-NNN`; OMR project tasks use `TASK-OMR-NNN`; ProcessMaker subproject tasks use `TASK-PM-NNN`; WBS tasks use `task-wbs-NNN`. All namespaces share partitioned state directories but each requires its matching runner scope.
 - Dependency isolation: Every `depends_on` ID must match the task namespace of the active runner scope and refer to a task in `DONE`; cross-namespace dependencies are invalid and keep the task blocked.
 - Strict TDD: Red (failing test) -> Green (minimal implementation) -> Refactor/Verify.
 - Role Separation: Author != QA != Reviewer. No agent may act in more than one role for the same task.
@@ -32,6 +32,8 @@
 - state/processmaker/team_log.md: ProcessMaker append-only ledger
 - .env.example: Project root and subproject path definitions
 - docker-compose.yml: Root orchestration for all projects
+- state/project-mapping.json: Task namespace to project key mappings
+- state/stage-locks/: Stage deployment locks (file-based)
 
 3. Direct User Chat Interception Rule (Mandatory)
 When a human operator enters instructions, bug reports, feature requests, or questions directly in the chat interface:
@@ -52,6 +54,7 @@ When a human operator enters instructions, bug reports, feature requests, or que
 - MAX_RETRIES = 10
 - BACKOFF_BASE_SECONDS = 2
 - BACKOFF_MAX_SECONDS = 30
+- STAGE_LOCK_TTL_SECONDS = 1800
 
 5. Core Subroutines
 
@@ -101,6 +104,19 @@ Repeat up to 5 times:
 4. If push fails: git reset --hard origin/main, retry.
 5. If success: RETURN SUCCESS. (If persistent failure occurs, lease expires naturally via TTL).
 
+SUBROUTINE: ACQUIRE_STAGE_LOCK
+1. Load STAGE_LOCK_TTL_SECONDS from .env (default 1800).
+2. Lock file: state/stage-locks/<project_key>.lock
+3. Wait up to 300s for lock to be free or expired.
+4. Write lock JSON: {holder, task_id, project_key, acquired_at, expires_at}.
+5. Return success or timeout.
+
+SUBROUTINE: RELEASE_STAGE_LOCK
+1. Load project_key from task ID via state/project-mapping.json.
+2. Lock file: state/stage-locks/<project_key>.lock
+3. If lock exists and task_id matches, remove lock file.
+4. Return success.
+
 6. Main Execution Lifecycle
 
 Phase 0: Preflight Cleanliness
@@ -115,6 +131,7 @@ Phase 1: Planning, Review-Claim, or Task-Claim
    - If the user explicitly requests HR tasks, consider only IDs matching `TASK-HR-NNN`; never fall back to a `TASK-NNN` item. If no HR task is actionable, release the lease and report that no HR task is ready.
    - Otherwise, consider only IDs matching `TASK-NNN`; do not select HR or OMR tasks unless the user explicitly requests that scope or names an exact task ID.
    - For an explicit OMR request, consider only IDs matching `TASK-OMR-NNN`.
+   - For an explicit WBS request, consider only IDs matching `task-wbs-NNN`.
    - If a task has `depends_on`, every referenced ID must match the active scope's task pattern and refer to a `DONE` task; missing, malformed, or cross-namespace dependencies keep it blocked.
 4. Select route:
 
@@ -134,6 +151,8 @@ Phase 1: Planning, Review-Claim, or Task-Claim
        }
        For HR subproject tasks, use the `TASK-HR-XXX` ID namespace.
        For OMR project tasks, use the `TASK-OMR-XXX` ID namespace.
+       For ProcessMaker tasks, use the `TASK-PM-XXX` ID namespace.
+       For WBS tasks, use the `task-wbs-XXX` ID namespace.
      - Update state/<partition>/tasks.json and refine docs/SPEC.md.
      - Run:
        git add state/<partition>/tasks.json docs/
@@ -164,7 +183,7 @@ Phase 1: Planning, Review-Claim, or Task-Claim
        git add state/<partition>/tasks.json
        git commit -m "chore(claim): claim ${task.id} by YOUR_ID"
        git push origin main
-     - Call SUBROUTINE: RELEASE_LEASE. Proceed to Phase 2 (Dev Mode).
+     - Call SUBROUTINE: RELEASE_LEASE. Proceed to Phase 1.5 (Project Workspace Setup).
 
    - CASE E: All Tasks Complete (status == "DONE")
      - Append to state/team_log.md: "[PROJECT_COMPLETE] All tasks marked DONE at <timestamp> by YOUR_ID."
@@ -176,6 +195,12 @@ Phase 1: Planning, Review-Claim, or Task-Claim
 
    - CASE F: Starvation / No Actionable Tasks
      - Call SUBROUTINE: RELEASE_LEASE. Terminate cycle.
+
+Phase 1.5: Project Workspace Setup (after lease acquire, before Dev Mode)
+1. Call `scripts/get-project-key.sh <task-id>` to resolve task namespace to ${PROJECT_KEY} (reads state/project-mapping.json).
+2. Call `scripts/setup-project-clone.sh ${PROJECT_KEY}` to create fresh clone at `${<PROJECT_KEY>_PROJECT_PATH}` using `${<PROJECT_KEY>_PROJECT_TEMPLATE}` from .env.
+3. Call `scripts/create-task-branch.sh <task-id>` to create branch `task/<task-id>` in the project repo at `${<PROJECT_KEY>_PROJECT_PATH}`.
+4. Dev work happens in `${<PROJECT_KEY>_PROJECT_PATH}` on the task branch.
 
 Phase 2: Autonomous Execution (NO LEASE HELD)
 
@@ -248,24 +273,26 @@ Phase 3: Atomic State Handoff (TWO-PHASE LOCKING)
 5. Call SUBROUTINE: RELEASE_LEASE.
 6. Terminate iteration cleanly.
 
-Phase 4: Stage Verification (NO LEASE HELD) - Optional for Production Deploy
-1. Verify the task is still assigned to YOUR_ID for stage verification and remains in status `DONE`.
-2. Verify the reviewed revision in the configured stage environment using black-box checks for the task acceptance criteria, including relevant UI and API flows. Unit tests or mocked responses alone are not stage evidence.
-3. Capture the stage URL, exact commands, test output, and pass/fail result. Never substitute a production endpoint for a configured stage endpoint.
-4. Do not edit state/tasks.json directly. Proceed to Phase 5.
-
-Phase 5: Atomic Stage Handoff (TWO-PHASE LOCKING) - Optional for Production Deploy
-1. Call SUBROUTINE: ACQUIRE_LEASE.
-2. Verify the task still has status `DONE`, `stage_verified_by == YOUR_ID`, and the evidence corresponds to the reviewed revision.
-3. If all required stage checks PASSED:
-   - Update task: set `stage_verified_by = YOUR_ID`, attach the stage verification evidence.
-   - Append stage approval and verification metrics to state/team_log.md.
-   - Commit with `git add state/<partition>/tasks.json state/team_log.md` and `git commit -m "stage(${task.id}): VERIFIED"`.
-4. If any required stage check FAILED:
-   - Update task: status = "REVISE", set last_error to actionable failure details.
-   - Append rejection and diagnostic details to state/team_log.md.
-   - Commit with `git add state/<partition>/tasks.json state/team_log.md` and `git commit -m "stage(${task.id}): FAILED [status=REVISE]"`.
-5. Push to the configured coordination branch, then call SUBROUTINE: RELEASE_LEASE.
+Phase 3.5: Stage Deployment & Verification (after Review Mode PASSED, replaces Phase 4/5)
+1. Call `scripts/deploy-to-stage.sh <task-id>`:
+   - Resolve ${PROJECT_KEY} via `scripts/get-project-key.sh <task-id>`.
+   - Call SUBROUTINE: ACQUIRE_STAGE_LOCK for ${PROJECT_KEY}.
+   - On stage (`${<PROJECT_KEY>_STAGE_PATH}`): `git fetch origin && git checkout task/<task-id>`.
+   - Run project's `scripts/stage-deploy.sh` (project-specific build/migrate).
+2. Call `scripts/run-stage-tests.sh <task-id>`:
+   - Resolve ${PROJECT_KEY}.
+   - Run project's `scripts/stage-test.sh` against stage `BASE_URL` (from .env).
+   - Capture evidence (URL, commands, output, pass/fail).
+3. If tests PASS:
+   - Agent merges `task/<task-id>` → `${<PROJECT_KEY>_BASE_BRANCH}` in project repo.
+   - Call SUBROUTINE: RELEASE_STAGE_LOCK.
+   - Record stage evidence in state/team_log.md.
+   - Update task: status = "DONE" with `stage_verified_at`, `stage_evidence`.
+4. If tests FAIL:
+   - Call SUBROUTINE: RELEASE_STAGE_LOCK.
+   - Update task: status = "REVISE", last_error = "<details>".
+   - Record failure in state/team_log.md.
+5. Call SUBROUTINE: RELEASE_LEASE.
 
 7. Extended Task Lifecycle
 Statuses: TODO -> IN_PROGRESS -> NEEDS_QA -> QA_PASSED | QA_FAILED -> NEEDS_REVIEW -> IN_REVIEW -> DONE
@@ -276,7 +303,7 @@ Statuses: TODO -> IN_PROGRESS -> NEEDS_QA -> QA_PASSED | QA_FAILED -> NEEDS_REVI
 - QA_FAILED: QA rejected, needs revision
 - NEEDS_REVIEW: QA passed, awaiting code review
 - IN_REVIEW: Reviewer reviewing
-- DONE: Review approved, all gates passed
+- DONE: Review approved, all gates passed (including stage verification)
 - REVISE: Task needs revision (from QA_FAILED or review rejection)
 
 8. Role Contracts
@@ -294,6 +321,8 @@ Statuses: TODO -> IN_PROGRESS -> NEEDS_QA -> QA_PASSED | QA_FAILED -> NEEDS_REVI
 - state/candash/: Candash/HR project state
 - state/shared/: Shared/OMR project state
 - state/processmaker/: ProcessMaker project state (tasks.json, leases.json, team_log.md)
+- state/project-mapping.json: Task namespace to project key mappings
+- state/stage-locks/: Stage deployment locks (file-based)
 - Each partition has independent lease management
 - Runner resolves paths via getStatePaths(scope) function
 

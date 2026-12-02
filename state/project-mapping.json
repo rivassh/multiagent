@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mappings": [
+    {"namespace_prefix": "task-wbs-", "project_key": "SIMA"},
+    {"namespace_prefix": "TASK-", "project_key": "SIMA"},
+    {"namespace_prefix": "TASK-HR-", "project_key": "CANDASH"},
+    {"namespace_prefix": "TASK-OMR-", "project_key": "OMR"},
+    {"namespace_prefix": "TASK-PM-", "project_key": "PROCESSMAKER"}
+  ]
+}
