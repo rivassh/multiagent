@@ -625,6 +625,8 @@ Stage advanced to VERIFY.
 - Fix applied: created .env from .env.example (gitignored local runtime config)
 - Status: REVISE → NEEDS_REVIEW (QA_PASSED)
 
+## [2026-12-02T09:21:00Z] RELEASE_LEASE: agent-kilo-reviewr released sima/tasks.json lease after QA pass for task-wbs-001.
+
 ## [2026-12-02T08:01:19Z] chore(lease): ACQUIRE_LEASE - ses_dca400ce6ffec3hO4M5k9zV8J4 acquired sima/tasks.json lease (lease_id: 2e8b60f5-11de-4185-859e-a24344e810bb). No prior active leases; Case A: no active lease. Expires 2026-12-02T08:03:19Z.
 
 ## [2026-12-02T08:03:00Z] chore(qa): claim QA for task-wbs-001 by ses_dca400ce6ffec3hO4M5k9zV8J4
