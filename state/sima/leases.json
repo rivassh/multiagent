@@ -1,4 +1,12 @@
 {
   "version": 1,
-  "leases": []
+  "leases": [
+    {
+      "resource": "tasks.json",
+      "holder": "ses_dcab94581ffevKyRB4zI1pErOJ",
+      "lease_id": "c1d47228-57d1-4a0d-80fe-369552f45cef",
+      "acquired_at": "2026-12-02T07:29:16.738427Z",
+      "expires_at": "2026-12-02T07:31:16.738523Z"
+    }
+  ]
 }
