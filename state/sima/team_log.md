@@ -1584,3 +1584,4 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 ## [2026-12-02T19:34:47Z] review(task-wbs-050): APPROVED [status=DONE] by ses_df88d54d1616ec2624ee42964e41a67c
 - PASS: 6 tests / 27 assertions pass (docker exec sima-test-dev php artisan test tests/Feature/LinkedInOAuthFeasibilityTest.php).
 - OAuth2 config foundation added (disabled by default, no secrets), broken crawler fixed to services.linkedin.oauth_token, feasibility doc + changelog present. Role separation OK.
+[FORCE-BREAK] Zombie lease of ses_dc7f0f0deffeiC54b415S2xLvB expired. Broken by ses_b4b891b44adfd70f262f2bfaec8d974e.
