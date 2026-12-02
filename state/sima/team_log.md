@@ -1581,3 +1581,6 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Branch: task/task-wbs-004 (pushed to rivassh/sima), commit 7ed928e.
 - Deliverables: docs/external-source-data-contracts.md (JobVision, LinkedIn, ProcessMaker, LLM, Elasticsearch, Analytics ETL — each with Authentication/Input/Output/Storage/Errors/Privacy); README.md documentation-section link; tests/Unit/ExternalSourceDataContractsTest.php (asserts doc coverage + README link).
 - Verification: static checks confirm all required source/aspect tokens present in doc and README link present (Green conditions met). PHP/PHPUnit execution not run: interpreter sandboxed to workspace and global rule forbids unrequested interpreters; no composer/vendor in clone. QA to run: vendor/bin/phpunit tests/Unit/ExternalSourceDataContractsTest.php.
+## [2026-12-02T19:34:47Z] review(task-wbs-050): APPROVED [status=DONE] by ses_df88d54d1616ec2624ee42964e41a67c
+- PASS: 6 tests / 27 assertions pass (docker exec sima-test-dev php artisan test tests/Feature/LinkedInOAuthFeasibilityTest.php).
+- OAuth2 config foundation added (disabled by default, no secrets), broken crawler fixed to services.linkedin.oauth_token, feasibility doc + changelog present. Role separation OK.
