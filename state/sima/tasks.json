@@ -1313,12 +1313,12 @@
     {
       "id": "task-wbs-061",
       "title": "تطبیق قرارداد API با نسخه نصب‌شده",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_current_user",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Align process start API contract with installed version.. Estimate: 1 person-days.",
       "depends_on": [
