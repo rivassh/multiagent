@@ -1522,3 +1522,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
   5) Stage verification on sima-dev (localhost:8016): health endpoint returns 200, admin routes return 302/404 (protected), all core containers running (nginx, app, redis, elasticsearch, db, mimo-adapter).
 - Blocker acknowledged: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided and not in repo; left blank with PROCESSMAKER_ENABLED=false per design (req1/req2 expected to use simple HR form + MinIO, not BPMN).
 - Role separation: author=ses_dc98e7902ffesd20aPfkiBDB5d, QA=ses_dc965f2b1ffeuI6KlBOK39jA5g; reviewer available for claim.
+
+## [2026-12-02T15:01:03Z] ACQUIRE_LEASE: ses_current_user acquired sima/tasks.json lease (lease_id: lease-task-wbs-050-claim-20261202). Case A: no active lease. Expires 2026-12-02T15:03:03Z.
+
+## [2026-12-02T15:01:03Z] claim task-wbs-050 by ses_current_user
+- Status: TODO -> IN_PROGRESS
+- Assigned to: ses_current_user
+- Attempts: 0 -> 1
+- Dependencies: task-wbs-002 (DONE)

@@ -1221,12 +1221,12 @@
     {
       "id": "task-wbs-050",
       "title": "بررسی امکان اتصال رسمی OAuth/API مجاز",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_current_user",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Review LinkedIn official OAuth/API connection feasibility.. Estimate: 4 person-days.",
       "depends_on": [
