@@ -726,12 +726,12 @@
     {
       "id": "task-wbs-002",
       "title": "پیکربندی کلیدها و تنظیمات محیطی (LLM + ProcessMaker)",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dc98e7902ffesd20aPfkiBDB5d",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Configure LLM and ProcessMaker keys/env settings from client-provided credentials.. Estimate: 0.5 person-days.",
       "depends_on": [
