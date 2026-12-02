@@ -1541,3 +1541,19 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Dependencies: task-wbs-002 (DONE)
 
 ## [2026-12-02T15:01:03Z] RELEASE_LEASE: ses_current_user released sima/tasks.json lease after claim for task-wbs-050.
+
+## [2026-12-02T17:27:34Z] ACQUIRE_LEASE: ses_current_user acquired sima/tasks.json lease (lease_id: lease-task-wbs-050-dev-complete-20261202). Case A: no active lease. Expires 2026-12-02T17:29:34Z.
+
+## [2026-12-02T17:27:34Z] dev complete task-wbs-050 by ses_current_user
+- Status: IN_PROGRESS -> NEEDS_QA
+- Implementation: LinkedIn OAuth 2.0 API connection feasibility review
+- Tests: tests/Feature/LinkedInOAuthFeasibilityTest.php — 6 passed, 27 assertions (sima-test container)
+- Changes:
+  - config/services.php: Added OAuth2 keys (oauth_enabled, client_id, client_secret, redirect_uri, token_url, api_base_url, oauth_token) to linkedin section; legacy li_at/csrf_token preserved
+  - .env.example: Documented LINKEDIN_OAUTH_ENABLED, LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET, LINKEDIN_REDIRECT_URI, LINKEDIN_OAUTH_TOKEN_URL, LINKEDIN_API_BASE_URL, LINKEDIN_OAUTH_TOKEN
+  - .env.testing: Added deterministic LinkedIn OAuth2 test defaults (disabled, empty credentials)
+  - app/Services/Talent/Crawlers/LinkedinCrawler.php: Fixed fetchCandidates() to reference config('services.linkedin.oauth_token') instead of non-existent config('services.linkedin.token')
+  - docs/linkedin-oauth-feasibility.md: Full feasibility assessment (current state, problems, OAuth2 flow, recommendations, test coverage)
+  - CHANGELOG.md: Added entry under [Unreleased] -> ### Added
+- Code committed to sima project repo branch task/task-wbs-050 (commit 3db6a59)
+
