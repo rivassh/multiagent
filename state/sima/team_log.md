@@ -1586,6 +1586,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - OAuth2 config foundation added (disabled by default, no secrets), broken crawler fixed to services.linkedin.oauth_token, feasibility doc + changelog present. Role separation OK.
 [FORCE-BREAK] Zombie lease of ses_dc7f0f0deffeiC54b415S2xLvB expired. Broken by ses_b4b891b44adfd70f262f2bfaec8d974e.
 
+## [2026-12-02T20:09:40Z] DEV_DONE: ses_dc7f0f0deffeiC54b415S2xLvB completed task-wbs-051 (status=NEEDS_QA).
+- Branch: task/task-wbs-051 (pushed to rivassh/sima), commit cd6e314.
+- Deliverable: app/Services/Talent/Pipeline/ProfileIngestionPipeline.php — source-agnostic ingest/ingestMany; normalizes via CandidateSourceFactory, idempotent sha256 content-hash upsert into candidates by (external_id, source), per-item failure isolation, provenance/approval stored in raw_profile.
+- Tests: tests/Feature/ProfileIngestionPipelineTest.php — ingest+persist, unchanged-skip (no dup), changed-update, missing-external-id skip, unsupported-source throws, batch continues after per-item failure.
+- Verification: static review only (consistent method names/namespaces/fillable). PHP/PHPUnit not executed: interpreter sandboxed + global rule forbids unrequested interpreters; no vendor in clone. QA to run: vendor/bin/phpunit tests/Feature/ProfileIngestionPipelineTest.php.
 ## [2026-12-02T20:12:24Z] qa(task-wbs-004): PASSED [status=NEEDS_REVIEW] by agent-noabatgircom-2254092
 - ExternalSourceDataContractsTest: 2 passed (17 assertions).
 - Doc covers all 6 sources + 6 aspects; README link present; no secrets.
