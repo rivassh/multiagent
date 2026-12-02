@@ -80,7 +80,7 @@ get_state_paths() {
 # Task ID namespace pattern for a scope (used for dependency validation)
 scope_id_pattern() {
   case "$1" in
-    sima) echo '^TASK-[0-9]{3}$' ;;
+    sima) echo '^TASK-[0-9]{3}$|^task-wbs-[0-9]{3}$' ;;
     hr)   echo '^TASK-HR-[0-9]{3}$' ;;
     omr)  echo '^TASK-OMR-[0-9]{3}$' ;;
     pm)   echo '^TASK-PM-[0-9]{3}$' ;;
@@ -262,6 +262,21 @@ list_actionable() {
   done
 }
 
+# Print ALL pending tasks (TODO/REVISE) as JSON lines, each annotated with a
+# boolean "blocked" field (true when deps are unmet). Blocked tasks are shown
+# for visibility but cannot be dispatched until their deps are DONE.
+list_pending() {
+  local scope="$1" tasks_file="$2"
+  jq -c '.tasks[] | select(.status=="TODO" or .status=="REVISE")' "$tasks_file" | \
+  while IFS= read -r task; do
+    local blocked=false
+    if ! deps_satisfied "$task" "$scope" "$tasks_file"; then
+      blocked=true
+    fi
+    echo "$task" | jq -c --argjson b "$blocked" '. + {blocked:$b}'
+  done
+}
+
 # ---------------------------------------------------------------------------
 # Acceptance criteria extraction
 # ---------------------------------------------------------------------------
@@ -288,48 +303,63 @@ extract_criteria() {
 select_task_fzf() {
   local scope="$1" tasks_file="$2"
   local tasks id title status deps assigned
-  tasks="$(list_actionable "$scope" "$tasks_file")"
-  [ -z "$tasks" ] && { err "No actionable tasks for scope '$scope'."; return 1; }
+  tasks="$(list_pending "$scope" "$tasks_file")"
+  [ -z "$tasks" ] && { err "No pending tasks for scope '$scope'."; return 1; }
 
   local display
-  display="$(echo "$tasks" | jq -r '[.id, .title, .status, ((.depends_on // [])|join(",")), (.assigned_to // "-")] | @tsv' | \
-    fzf --with-nth=1,2,3,4,5 --delimiter='\t' \
+  display="$(echo "$tasks" | jq -r '[.id, .title, .status, ((.depends_on // [])|join(",")), (.assigned_to // "-"), (if .blocked then "BLOCKED" else "ready" end)] | @tsv' | \
+    fzf --with-nth=1,2,3,4,5,6 --delimiter='\t' \
         --prompt="Task ($scope)> " \
-        --header="ID  TITLE  STATUS  DEPS  ASSIGNED" \
+        --header="ID  TITLE  STATUS  DEPS  ASSIGNED  STATE" \
         --preview="echo {} | cut -f1 | xargs -I{} jq -r --arg id {} '.tasks[]|select(.id==\$id)|.summary // \"(no summary)\"' '$tasks_file'" \
         --preview-window=right:50%:wrap || true)"
 
   [ -z "$display" ] && { err "No task selected."; return 1; }
   local chosen_id; chosen_id="$(echo "$display" | cut -f1)"
-  echo "$tasks" | jq -c --arg id "$chosen_id" 'select(.id==$id)'
+  local chosen; chosen="$(echo "$tasks" | jq -c --arg id "$chosen_id" 'select(.id==$id)')"
+  if [ "$(echo "$chosen" | jq -r '.blocked')" = "true" ]; then
+    err "$chosen_id is BLOCKED (unmet dependencies); finish its deps first."
+    return 1
+  fi
+  echo "$chosen"
 }
 
 # select_task_numbered <scope> <tasks_file>  -> echoes chosen task JSON
 select_task_numbered() {
   local scope="$1" tasks_file="$2"
-  local tasks; tasks="$(list_actionable "$scope" "$tasks_file")"
-  [ -z "$tasks" ] && { err "No actionable tasks for scope '$scope'."; return 1; }
+  local tasks; tasks="$(list_pending "$scope" "$tasks_file")"
+  [ -z "$tasks" ] && { err "No pending tasks for scope '$scope'."; return 1; }
 
-  local i=1 id title status
+  local i=1 id title status blocked
   while IFS= read -r t; do
     id="$(echo "$t" | jq -r '.id')"
     title="$(echo "$t" | jq -r '.title')"
     status="$(echo "$t" | jq -r '.status')"
-    printf '%s%2d)%s %-12s %-10s %s\n' "$C_BOLD" "$i" "$C_RESET" "$id" "$status" "$title" >&2
+    blocked="$(echo "$t" | jq -r '.blocked')"
+    if [ "$blocked" = "true" ]; then
+      printf '%s%2d)%s %-12s %-10s %s %s[BLOCKED]%s\n' "$C_BOLD" "$i" "$C_RESET" "$id" "$status" "$title" "$C_YELLOW" "$C_RESET" >&2
+    else
+      printf '%s%2d)%s %-12s %-10s %s\n' "$C_BOLD" "$i" "$C_RESET" "$id" "$status" "$title" >&2
+    fi
     i=$((i + 1))
   done <<< "$tasks"
 
   local count; count="$(echo "$tasks" | grep -c . || true)"
   local choice
   if [ ! -t 0 ]; then
-    # Non-interactive: default to first actionable task.
+    # Non-interactive: default to first entry.
     choice=1
   else
     read -rp "Select task [1-$count]: " choice >&2
     choice="${choice:-1}"
   fi
   [[ "$choice" =~ ^[0-9]+$ ]] && [ "$choice" -ge 1 ] && [ "$choice" -le "$count" ] || { err "Invalid choice."; return 1; }
-  echo "$tasks" | sed -n "${choice}p"
+  local chosen; chosen="$(echo "$tasks" | sed -n "${choice}p")"
+  if [ "$(echo "$chosen" | jq -r '.blocked')" = "true" ]; then
+    err "$(echo "$chosen" | jq -r '.id') is BLOCKED (unmet dependencies); finish its deps first."
+    return 1
+  fi
+  echo "$chosen"
 }
 
 select_task() {
