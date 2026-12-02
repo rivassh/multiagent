@@ -1531,3 +1531,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Created tests/Feature/ProcessMaker/ProcessMakerModelerTest.php: 9 tests, 18 assertions — all passing.
 - BPMN models committed in processmaker submodule (commit f6ffeed1f); test committed in sima repo (commit 6557dd7) on branch task/task-wbs-060.
 - Depends on task-wbs-002 (DONE).
+
+## [2026-12-02T15:01:03Z] ACQUIRE_LEASE: ses_current_user acquired sima/tasks.json lease (lease_id: lease-task-wbs-050-claim-20261202). Case A: no active lease. Expires 2026-12-02T15:03:03Z.
+
+## [2026-12-02T15:01:03Z] claim task-wbs-050 by ses_current_user
+- Status: TODO -> IN_PROGRESS
+- Assigned to: ses_current_user
+- Attempts: 0 -> 1
+- Dependencies: task-wbs-002 (DONE)
