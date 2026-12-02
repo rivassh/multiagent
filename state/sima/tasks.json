@@ -741,12 +741,12 @@
     {
       "id": "task-wbs-003",
       "title": "بررسی و آماده‌سازی تست‌ها و CI (خط پایه + گزارش شکست‌ها)",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dca72fa2cffeM2CHLEEw3JjAzQ",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Review and prepare test suite baseline and CI; report broken tests.. Estimate: 1 person-days."
     },
