@@ -1385,3 +1385,8 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Tests pass: MissingToolTest+ToolSuggestionTest+ToolCallingSpecTest (phpunit, 29 tests/79 assertions) + ToolSuggestionAnalyzerTest (pest, 1 test) = 30 passed.
 - Code-quality note (pre-DONE fix): pint fully_qualified_strict_types FAIL on ChatQueryService.php due to inline \App\Models\ToolSuggestion refs (added by TASK-210 commit 28e8e8a); add `use App\Models\ToolSuggestion;` import.
 - Role separation: author=agent-mapsaeng-dev, QA=ses_ddec0fa8fffesqCfsvD7XPrWaJ; reviewer cleared for proper claim.
+
+## [2026-12-02T07:18:02Z] task-wbs-003 Dev complete -> NEEDS_QA by ses_dca72fa2cffeM2CHLEEw3JjAzQ
+- Red: tests/Feature/test_baseline_runner.py (5 assertions) failed pre-impl.
+- Green: added scripts/run_tests.sh, npm test/test:baseline, CI master branch, reports/test_baseline.md.
+- Runner: python-feature PASS (14), js-feature SKIP (node missing), integration FAIL (hardcoded /opt path).

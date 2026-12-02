@@ -2,7 +2,7 @@ name: Git-Swarm Protocol Enforcement
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, master, develop]
   pull_request:
     types: [opened, synchronize, reopened]
   workflow_dispatch: {}

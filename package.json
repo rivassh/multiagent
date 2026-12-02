@@ -4,6 +4,8 @@
   "description": "Git-Swarm Protocol validation scripts for human workflow orchestration on Git",
   "private": true,
   "scripts": {
+    "test": "bash scripts/run_tests.sh",
+    "test:baseline": "bash scripts/run_tests.sh",
     "validate": "node scripts/validate_all.js",
     "validate:transitions": "node scripts/validate_transitions.js",
     "validate:roles": "node scripts/verify_role_separation.js",
