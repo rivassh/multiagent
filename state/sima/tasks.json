@@ -726,7 +726,7 @@
     {
       "id": "task-wbs-002",
       "title": "پیکربندی کلیدها و تنظیمات محیطی (LLM + ProcessMaker)",
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "assigned_to": "ses_dc98e7902ffesd20aPfkiBDB5d",
       "reviewer": "ses_current_user",
       "qa_engineer": "ses_dc965f2b1ffeuI6KlBOK39jA5g",
