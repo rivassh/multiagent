@@ -741,7 +741,7 @@
     {
       "id": "task-wbs-003",
       "title": "بررسی و آماده‌سازی تست‌ها و CI (خط پایه + گزارش شکست‌ها)",
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "assigned_to": "ses_dca72fa2cffeM2CHLEEw3JjAzQ",
       "reviewer": "ses_dca351331ffepohTKWA0iAArEy",
       "qa_engineer": "ses_dca5982f4ffeDo7n2A7Ny8zR7y",
