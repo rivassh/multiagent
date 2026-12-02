@@ -755,12 +755,12 @@
     {
       "id": "task-wbs-004",
       "title": "آماده‌سازی ساختار مستندات و قرارداد منابع داده",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Prepare README and external source data I/O contracts.. Estimate: 0.5 person-days.",
       "depends_on": [
