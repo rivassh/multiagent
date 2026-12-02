@@ -1512,3 +1512,13 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - QA engineer claimed task-wbs-002 for quality assurance.
 - Task: Configure LLM and ProcessMaker keys/env settings from client-provided credentials.
 - Status: NEEDS_QA (processing by QA).
+
+## [2026-12-02T12:21:00Z] qa(task-wbs-002): PASSED [status=NEEDS_REVIEW] by ses_dc965f2b1ffeuI6KlBOK39jA5g
+- QA_PASSED: All acceptance criteria verified.
+  1) .env.example documents all 10 PROCESSMAKER_* keys consumed by config/processmaker.php (BASE_URL, TOKEN, TIMEOUT, CONNECT_TIMEOUT, RETRY_TIMES, RETRY_SLEEP, REQ1_PROCESS_ID, REQ2_PROCESS_ID, USER_MAP, ENABLED).
+  2) .env.testing pins deterministic defaults: PROCESSMAKER_BASE_URL=http://processmaker-app:80, PROCESSMAKER_ENABLED=false.
+  3) config/processmaker.php resolves with safe defaults: enabled=false, base_url present, retry.times=3, user_map is array.
+  4) ProcessMakerConfigTest: 3 passed, 18 assertions (pest on sima-dev container).
+  5) Stage verification on sima-dev (localhost:8016): health endpoint returns 200, admin routes return 302/404 (protected), all core containers running (nginx, app, redis, elasticsearch, db, mimo-adapter).
+- Blocker acknowledged: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided and not in repo; left blank with PROCESSMAKER_ENABLED=false per design (req1/req2 expected to use simple HR form + MinIO, not BPMN).
+- Role separation: author=ses_dc98e7902ffesd20aPfkiBDB5d, QA=ses_dc965f2b1ffeuI6KlBOK39jA5g; reviewer available for claim.
