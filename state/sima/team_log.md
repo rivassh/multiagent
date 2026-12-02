@@ -1548,3 +1548,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
   - CHANGELOG.md: Added entry under [Unreleased] -> ### Added
 - Code committed to sima project repo branch task/task-wbs-050 (commit 3db6a59)
 
+## [2026-12-02T17:27:34Z] RELEASE_LEASE: ses_current_user released sima/tasks.json lease after dev completion for task-wbs-050.
+
