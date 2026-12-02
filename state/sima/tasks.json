@@ -1236,12 +1236,12 @@
     {
       "id": "task-wbs-051",
       "title": "ساخت پایپ‌لاین دریافت و ذخیره پروفایل",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Build source pipeline for profile ingestion/normalization/persistence.. Estimate: 3 person-days.",
       "depends_on": [
