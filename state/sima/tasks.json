@@ -755,7 +755,7 @@
     {
       "id": "task-wbs-004",
       "title": "آماده‌سازی ساختار مستندات و قرارداد منابع داده",
-      "status": "NEEDS_QA",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": null,
       "qa_engineer": "agent-noabatgircom-2254092",
@@ -765,7 +765,9 @@
       "summary": "WBS task from plan: Prepare README and external source data I/O contracts.. Estimate: 0.5 person-days.",
       "depends_on": [
         "task-wbs-002"
-      ]
+      ],
+      "qa_passed_at": "2026-12-02T20:12:24Z",
+      "qa_notes": "QA_PASSED (2026-12-02T20:12:24Z): ExternalSourceDataContractsTest 2 passed (17 assertions) via one-off container (clone code + stage vendor). Static checks: docs/external-source-data-contracts.md covers JobVision, LinkedIn, ProcessMaker, LLM, Elasticsearch, Analytics and Authentication/Input/Output/Storage/Errors/Privacy; README.md links the doc. No secrets committed. Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=agent-noabatgircom-2254092."
     },
     {
       "id": "task-wbs-005",
