@@ -1428,3 +1428,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 ## [2026-12-02T08:14:18Z] Lease acquired for sima/tasks.json by ses_dca351331ffepohTKWA0iAArEy (task-wbs-003 review claim) expires 2026-12-02T08:16:18Z
 
 ## [2026-12-02T08:14:18Z] chore(review): claim review for task-wbs-003 by ses_dca351331ffepohTKWA0iAArEy
+
+## [2026-12-02T08:16:09Z] Lease released for sima/tasks.json by ses_dca351331ffepohTKWA0iAArEy (task-wbs-003 review claim complete)
