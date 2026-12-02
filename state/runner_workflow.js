@@ -99,7 +99,7 @@ class TaskRunner {
 
   getTaskPattern() {
     return {
-      sima: /^TASK-\d{3}$/,
+      sima: /^TASK-\d{3}$|^task-wbs-\d{3}$/,
       hr: /^TASK-HR-\d{3}$/,
       omr: /^TASK-OMR-\d{3}$/,
       pm: /^TASK-PM-\d{3}$/,

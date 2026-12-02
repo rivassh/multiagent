@@ -689,6 +689,708 @@
       "depends_on": [
         "TASK-210"
       ]
+    },
+    {
+      "id": "task-wbs-001",
+      "title": "راه‌اندازی و بررسی سرویس LLM واقعی در محیط توسعه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Run LLM service startup and real health check; obtain real successful request.. Estimate: 2 person-days."
+    },
+    {
+      "id": "task-wbs-002",
+      "title": "پیکربندی کلیدها و تنظیمات محیطی (LLM + ProcessMaker)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Configure LLM and ProcessMaker keys/env settings from client-provided credentials.. Estimate: 0.5 person-days.",
+      "depends_on": [
+        "task-wbs-001"
+      ]
+    },
+    {
+      "id": "task-wbs-003",
+      "title": "بررسی و آماده‌سازی تست‌ها و CI (خط پایه + گزارش شکست‌ها)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Review and prepare test suite baseline and CI; report broken tests.. Estimate: 1 person-days."
+    },
+    {
+      "id": "task-wbs-004",
+      "title": "آماده‌سازی ساختار مستندات و قرارداد منابع داده",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Prepare README and external source data I/O contracts.. Estimate: 0.5 person-days.",
+      "depends_on": [
+        "task-wbs-002"
+      ]
+    },
+    {
+      "id": "task-wbs-005",
+      "title": "رفع موانع اجرایی اولیه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Remove initial execution blockers; make dev environment ready for subsequent phases.. Estimate: 1 person-days.",
+      "depends_on": [
+        "task-wbs-003",
+        "task-wbs-004"
+      ]
+    },
+    {
+      "id": "task-wbs-010",
+      "title": "تعریف قرارداد پاسخ ساختاریافته (summary + sections)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Define structured response contract (summary + sections) with valid samples.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-005"
+      ]
+    },
+    {
+      "id": "task-wbs-011",
+      "title": "پیاده‌سازی قرارداد پاسخ در سرویس چت + ابزار پاسخ نهایی",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement structured response contract in chat service and final answer tool.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-010"
+      ]
+    },
+    {
+      "id": "task-wbs-012",
+      "title": "یکپارچه‌سازی توکن‌های طراحی و حذف رنگ‌های هاردکد",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Unify design tokens and remove hardcoded colors.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-011"
+      ]
+    },
+    {
+      "id": "task-wbs-013",
+      "title": "مهاجرت صفحات/کامپوننت‌ها به توکن‌های مشترک",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Migrate chat, management, HR and Kanban pages to shared tokens.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-012"
+      ]
+    },
+    {
+      "id": "task-wbs-014",
+      "title": "پیاده‌سازی انتخاب و ذخیره تم کاربر",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement user theme selection with persistent storage.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-013"
+      ]
+    },
+    {
+      "id": "task-wbs-015",
+      "title": "تثبیت SSE + بررسی ثبت و اجرای ابزارهای موجود",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Stabilize SSE streaming and verify tool registration/execution.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-011"
+      ]
+    },
+    {
+      "id": "task-wbs-016",
+      "title": "تکمیل ابزار فیلتر مجموعه داده",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Complete data collection filter tool limited to approved fields with tests.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-010"
+      ]
+    },
+    {
+      "id": "task-wbs-020",
+      "title": "تکمیل اتصال JobVision (دریافت + نرمال‌سازی)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Complete JobVision connection and normalization; require valid API/credentials.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-005"
+      ]
+    },
+    {
+      "id": "task-wbs-021",
+      "title": "اتصال عامل غربالگری به صف + مدل زبانی واقعی",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Connect screening agent to pipeline with real language model.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-020"
+      ]
+    },
+    {
+      "id": "task-wbs-022",
+      "title": "اعتبارسنجی امتیازدهی + تکمیل تست‌های BDD",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Validate scoring and complete BDD tests for main scenarios.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-021"
+      ]
+    },
+    {
+      "id": "task-wbs-023",
+      "title": "ساخت رابط بارگذاری رزومه + نمایش وضعیت",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build resume upload UI and status display.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-022"
+      ]
+    },
+    {
+      "id": "task-wbs-024",
+      "title": "تعریف مراحل پرونده متقاضی + تاریخچه تغییرات",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Define applicant pipeline stages and history tracking.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-023"
+      ]
+    },
+    {
+      "id": "task-wbs-025",
+      "title": "ساخت نمای Kanban برای پایپ‌لاین",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build Kanban board for hiring pipeline.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-024"
+      ]
+    },
+    {
+      "id": "task-wbs-026",
+      "title": "ساخت کارت کاندیدا",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build candidate card fields: name, 3 skills, experience, score, education summary.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-025"
+      ]
+    },
+    {
+      "id": "task-wbs-027",
+      "title": "طراحی مدل داده مصاحبه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Design interview data model, participants, interviewer availability.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-024"
+      ]
+    },
+    {
+      "id": "task-wbs-028",
+      "title": "پیاده‌سازی زمان‌بندی + تشخیص تداخل",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement scheduling and conflict detection (no double booking).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-027"
+      ]
+    },
+    {
+      "id": "task-wbs-029",
+      "title": "ساخت API مشاهده اسلات‌ها + رزرو مصاحبه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build API for interview slots and scheduling.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-028"
+      ]
+    },
+    {
+      "id": "task-wbs-030",
+      "title": "تولید دعوت‌نامه تقویمی ICS",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Generate ICS calendar invite file.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-029"
+      ]
+    },
+    {
+      "id": "task-wbs-031",
+      "title": "پیاده‌سازی یادآوری مصاحبه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement interview reminder from pipeline queue; retry on error.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-030"
+      ]
+    },
+    {
+      "id": "task-wbs-032",
+      "title": "ساخت رابط تقویم مصاحبه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build interview calendar UI (timeline, details, event status).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-031"
+      ]
+    },
+    {
+      "id": "task-wbs-033",
+      "title": "ساخت فرم ارزیابی مصاحبه‌گر",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build interviewer evaluation form (scores + notes).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-032"
+      ]
+    },
+    {
+      "id": "task-wbs-034",
+      "title": "ساخت گردش کار پیشنهاد شغلی",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build job offer workflow tracking.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-033"
+      ]
+    },
+    {
+      "id": "task-wbs-035",
+      "title": "ساخت داشبورد شاخص‌های جذب",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build hiring dashboard metrics (time-to-hire, conversion funnel).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-034"
+      ]
+    },
+    {
+      "id": "task-wbs-040",
+      "title": "تعریف اسکیمای کانونیکال + اعتبارسنجی JSON",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Define canonical schema + JSON schema validation (schema_version, type, props, children, actions, data).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-010"
+      ]
+    },
+    {
+      "id": "task-wbs-041",
+      "title": "ساخت manifest مشترک ویجت‌ها",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build shared widget manifest for backend + frontend.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-040"
+      ]
+    },
+    {
+      "id": "task-wbs-042",
+      "title": "پیاده‌سازی ویجت‌های پایه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement base widgets: card, table, form, layout, chart.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-041"
+      ]
+    },
+    {
+      "id": "task-wbs-043",
+      "title": "اصلاح رندرر + کش رندر",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Fix renderer predictability and remove unwanted re-renders.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-042"
+      ]
+    },
+    {
+      "id": "task-wbs-044",
+      "title": "پیاده‌سازی کامپوزیت‌های دامنه",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement domain composites (candidate card, candidate table, job card, assessment form, Kanban column).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-043"
+      ]
+    },
+    {
+      "id": "task-wbs-045",
+      "title": "پیاده‌سازی اکشن‌های امن ویجت",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement safe widget actions (internal nav, open/close, form submit, internal events).. Estimate: 1 person-days.",
+      "depends_on": [
+        "task-wbs-044"
+      ]
+    },
+    {
+      "id": "task-wbs-050",
+      "title": "بررسی امکان اتصال رسمی OAuth/API مجاز",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Review LinkedIn official OAuth/API connection feasibility.. Estimate: 4 person-days.",
+      "depends_on": [
+        "task-wbs-002"
+      ]
+    },
+    {
+      "id": "task-wbs-051",
+      "title": "ساخت پایپ‌لاین دریافت و ذخیره پروفایل",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Build source pipeline for profile ingestion/normalization/persistence.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-050"
+      ]
+    },
+    {
+      "id": "task-wbs-052",
+      "title": "پیاده‌سازی کش و محدودسازی نرخ",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Implement caching, rate limiting, scheduling.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-051"
+      ]
+    },
+    {
+      "id": "task-wbs-053",
+      "title": "اتصال داده به ATS + حذف تکراری",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Connect enriched data to ATS; remove duplicates.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-052"
+      ]
+    },
+    {
+      "id": "task-wbs-054",
+      "title": "تعریف رضایت، نگهداری و حذف",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Define retention/disposal policies; privacy policy alignment.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-053"
+      ]
+    },
+    {
+      "id": "task-wbs-060",
+      "title": "ساخت و انتشار فرایندها در Modeler",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Create and publish needed ProcessMaker models.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-002"
+      ]
+    },
+    {
+      "id": "task-wbs-061",
+      "title": "تطبیق قرارداد API با نسخه نصب‌شده",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Align process start API contract with installed version.. Estimate: 1 person-days.",
+      "depends_on": [
+        "task-wbs-060"
+      ]
+    },
+    {
+      "id": "task-wbs-062",
+      "title": "آزمون اتصال واقعی",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Run real process integration tests, status, webhooks.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-061"
+      ]
+    },
+    {
+      "id": "task-wbs-063",
+      "title": "آماده‌سازی استقرار و راهنمای عملیاتی",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Prepare deployment and operational runbook.. Estimate: 1 person-days.",
+      "depends_on": [
+        "task-wbs-062"
+      ]
+    },
+    {
+      "id": "task-wbs-070",
+      "title": "آزمون سرتاسری مسیرهای اصلی",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Run E2E tests for chat, candidate search, candidate card, interview scheduling, confirmation.. Estimate: 3 person-days.",
+      "depends_on": [
+        "task-wbs-016",
+        "task-wbs-035"
+      ]
+    },
+    {
+      "id": "task-wbs-071",
+      "title": "آزمون امنیتی اکشن‌ها، فرم‌ها، داده‌ها",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Security tests for actions, forms, data (auth, CSRF, user inputs, widget URLs).. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-070"
+      ]
+    },
+    {
+      "id": "task-wbs-072",
+      "title": "آزمون بار پایه SSE + صف پردازش",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Run base load tests for SSE and queue processing; report known limits.. Estimate: 1 person-days.",
+      "depends_on": [
+        "task-wbs-070"
+      ]
+    },
+    {
+      "id": "task-wbs-073",
+      "title": "استقرار، مستندات تحویل، آموزش کاربری",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "WBS task from plan: Deploy, delivery docs, user training.. Estimate: 2 person-days.",
+      "depends_on": [
+        "task-wbs-071",
+        "task-wbs-072"
+      ]
     }
   ]
 }
