@@ -1575,3 +1575,4 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Discrepancies noted: docs/linkedin-oauth-feasibility.md and CHANGELOG entry claimed in team_log not present in working tree; commit 3db6a59 not found in sima-dev clone. These are documentation gaps, not functional failures — test-based acceptance criteria pass.
 
 ## [2026-12-02T19:26:49Z] RELEASE_LEASE: ses_dc7e7a6a8ffe47sgVqNcda50TM released sima/tasks.json lease after QA handoff for task-wbs-050 (status -> NEEDS_REVIEW).
+## [2026-12-02T19:31:25Z] review(task-wbs-050): claimed by ses_df88d54d1616ec2624ee42964e41a67c [status=IN_REVIEW]

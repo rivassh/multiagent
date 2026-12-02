@@ -1221,9 +1221,9 @@
     {
       "id": "task-wbs-050",
       "title": "بررسی امکان اتصال رسمی OAuth/API مجاز",
-      "status": "NEEDS_REVIEW",
+      "status": "IN_REVIEW",
       "assigned_to": "ses_current_user",
-      "reviewer": null,
+      "reviewer": "ses_df88d54d1616ec2624ee42964e41a67c",
       "qa_engineer": "ses_dc7e7a6a8ffe47sgVqNcda50TM",
       "stage_assigned_to": null,
       "attempts": 1,
