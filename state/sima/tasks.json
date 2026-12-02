@@ -1414,6 +1414,24 @@
         "task-wbs-071",
         "task-wbs-072"
       ]
+    },
+    {
+      "id": "task-wbs-074",
+      "title": "بدهی فنی: پیکربندی توکن و شناسه‌های فرآیند ProcessMaker (client-provided)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "Technical debt from task-wbs-002: PROCESSMAKER_TOKEN, PROCESSMAKER_REQ1_PROCESS_ID, and PROCESSMAKER_REQ2_PROCESS_ID are client-provided credentials not stored in repo. Currently left blank with PROCESSMAKER_ENABLED=false. When client provides credentials: (1) populate .env with real values, (2) set PROCESSMAKER_ENABLED=true, (3) verify ProcessMaker V4 integration end-to-end, (4) run ProcessMakerConfigTest and HR process flow tests. Blocker: req1/req2 expected to use simple HR form + MinIO (not BPMN) per user direction.",
+      "depends_on": [
+        "task-wbs-002"
+      ],
+      "technical_debt": true,
+      "debt_category": "configuration",
+      "debt_source_task": "task-wbs-002"
     }
   ]
 }
