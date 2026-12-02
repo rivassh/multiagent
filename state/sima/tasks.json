@@ -714,13 +714,13 @@
     {
       "id": "task-wbs-001",
       "title": "راه‌اندازی و بررسی سرویس LLM واقعی در محیط توسعه",
-      "status": "NEEDS_QA",
+      "status": "REVISE",
       "assigned_to": "ses_dcab94581ffevKyRB4zI1pErOJ",
       "reviewer": null,
       "qa_engineer": "agent-kilo-reviewr",
       "stage_assigned_to": null,
       "attempts": 1,
-      "last_error": null,
+      "last_error": "QA_FAILED: .env file missing. Tests 1 and 3 require .env to exist with LLM_API_KEY, LLM_API_URL, LLM_MODEL configured. Only .env.example exists (has all required keys). .env must be created before LLM health check can run. test_llm_health_check.test.cjs: Test 1 checks .env existence and LLM_API_KEY value; Test 3 checks .env for required vars and BASE_URL. Both fail because .env is absent. scripts/llm_health_check.sh exists and is executable (PASSES Test 2). Create .env from .env.example with LLM configuration to unblock.",
       "summary": "WBS task from plan: Run LLM service startup and real health check; obtain real successful request.. Estimate: 2 person-days."
     },
     {
