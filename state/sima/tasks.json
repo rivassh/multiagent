@@ -714,12 +714,12 @@
     {
       "id": "task-wbs-001",
       "title": "راه‌اندازی و بررسی سرویس LLM واقعی در محیط توسعه",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dcab94581ffevKyRB4zI1pErOJ",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Run LLM service startup and real health check; obtain real successful request.. Estimate: 2 person-days."
     },
