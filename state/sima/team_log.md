@@ -1390,3 +1390,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Red: tests/Feature/test_baseline_runner.py (5 assertions) failed pre-impl.
 - Green: added scripts/run_tests.sh, npm test/test:baseline, CI master branch, reports/test_baseline.md.
 - Runner: python-feature PASS (14), js-feature SKIP (node missing), integration FAIL (hardcoded /opt path).
+
+## [2026-12-02T07:27:13Z] Lease acquired for sima/tasks.json by ses_dca5982f4ffeDo7n2A7Ny8zR7y (task-wbs-003 QA claim) expires 2026-12-02T07:29:13Z
