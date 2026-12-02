@@ -1296,12 +1296,12 @@
     {
       "id": "task-wbs-060",
       "title": "ساخت و انتشار فرایندها در Modeler",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_kilo_claim_2bc168ea",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Create and publish needed ProcessMaker models.. Estimate: 2 person-days.",
       "depends_on": [
