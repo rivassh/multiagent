@@ -1493,3 +1493,17 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Role separation verified: Author=ses_dcab94581ffevKyRB4zI1pErOJ ≠ QA=agent-kilo-reviewr ≠ Reviewer=ses_kilo_review_001
 - Code quality: Tests use modern node:test; script uses set -euo pipefail, proper error handling, structured output
 - Verdict: PASS - acceptance criteria met, tests comprehensive, role separation intact
+
+## [2026-12-02T11:54:00Z] feat(task-wbs-002): complete implementation, await QA by ses_dc98e7902ffesd20aPfkiBDB5d
+- Scope: Configure ProcessMaker V4 env settings (LLM keys already present from task-wbs-001).
+- Changes (sima repo, branch task/task-wbs-002, commit 840a0e0):
+  - .env.example: added PROCESSMAKER_* block (BASE_URL, TOKEN, TIMEOUT, CONNECT_TIMEOUT, RETRY_TIMES, RETRY_SLEEP, REQ1/REQ2_PROCESS_ID, USER_MAP, ENABLED).
+  - .env.testing: pinned deterministic PROCESSMAKER_BASE_URL + PROCESSMAKER_ENABLED=false.
+  - tests/Feature/ProcessMakerConfigTest.php: 3 tests (template keys, testing defaults, config resolves).
+  - Local .env (gitignored): PROCESSMAKER_* block added; token left blank (client-provided).
+- ProcessMaker app (projects/processmaker, branch mapsa): .env created from .env.example with generated APP_KEY + compose pgsql DB settings.
+- TDD: Red = .env.testing had 0 PROCESSMAKER keys; Green = pest --filter ProcessMakerConfigTest on stage (sima-dev): 3 passed (18 assertions), 4.37s.
+- Stage: task/task-wbs-002 checked out on sima-dev; tests run via container (no local vendor).
+- Blocker for QA: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided and not in repo; left blank, PROCESSMAKER_ENABLED=false.
+- Note: req1/req2 expected to use simple HR form + MinIO (not BPMN) per user; PM env configured as prep for later use.
+- Status: IN_PROGRESS -> NEEDS_QA.
