@@ -1,4 +1,12 @@
 {
   "version": 1,
-  "leases": []
+  "leases": [
+    {
+      "resource": "sima/tasks.json",
+      "holder": "ses_kilo_review_001",
+      "lease_id": "lease-task-wbs-001-review-20261202",
+      "acquired_at": "2026-12-02T09:30:55Z",
+      "expires_at": "2026-12-02T09:32:55Z"
+    }
+  ]
 }
