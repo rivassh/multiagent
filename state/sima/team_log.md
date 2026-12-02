@@ -605,6 +605,10 @@ Stage advanced to VERIFY.
 - qa_engineer: null -> ses_dca400ce6ffec3hO4M5k9zV8J4
 - assigned_to: ses_dcab94581ffevKyRB4zI1pErOJ (unchanged)
 
+## [2026-12-02T08:03:30Z] chore(lock): release sima/tasks.json lease by ses_dca400ce6ffec3hO4M5k9zV8J4
+- Lease released: 2e8b60f5-11de-4185-859e-a24344e810bb
+- sima/tasks.json cleared for next agent
+
 ## [2026-11-03T12:02:21Z] ACQUIRE_LEASE: agent-noabatgircom-2254092 acquired tasks.json lease to re-review revised HAR ingestion acceptance criteria.
 - Lease ID: f1a23de2-578c-4868-8f80-e4300c2d9a6a; expires at 2026-11-03T12:04:21Z; branch: origin/master.
 
