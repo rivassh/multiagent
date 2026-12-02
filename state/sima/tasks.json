@@ -714,7 +714,7 @@
     {
       "id": "task-wbs-001",
       "title": "راه‌اندازی و بررسی سرویس LLM واقعی در محیط توسعه",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_dcab94581ffevKyRB4zI1pErOJ",
       "reviewer": null,
       "qa_engineer": null,

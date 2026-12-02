@@ -4,9 +4,9 @@
     {
       "resource": "tasks.json",
       "holder": "ses_dcab94581ffevKyRB4zI1pErOJ",
-      "lease_id": "c1d47228-57d1-4a0d-80fe-369552f45cef",
-      "acquired_at": "2026-12-02T07:29:16.738427Z",
-      "expires_at": "2026-12-02T07:31:16.738523Z"
+      "lease_id": "a6e9f56a-c1a0-4350-8313-a79c5492ff68",
+      "acquired_at": "2026-12-02T07:32:09.901521Z",
+      "expires_at": "2026-12-02T07:34:09.901596Z"
     }
   ]
 }

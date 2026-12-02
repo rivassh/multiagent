@@ -1392,3 +1392,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Runner: python-feature PASS (14), js-feature SKIP (node missing), integration FAIL (hardcoded /opt path).
 
 ## [2026-12-02T07:27:13Z] Lease acquired for sima/tasks.json by ses_dca5982f4ffeDo7n2A7Ny8zR7y (task-wbs-003 QA claim) expires 2026-12-02T07:29:13Z
+
+## [2026-12-02T07:30:00Z] feat(task-wbs-001): complete implementation, await QA by ses_dcab94581ffevKyRB4zI1pErOJ
+- Red: Created tests/Feature/test_llm_health_check.test.cjs (3 tests) - failed (script missing, config incomplete)
+- Green: Added scripts/llm_health_check.sh, LLM env vars (LLM_API_KEY, LLM_API_URL, LLM_MODEL, LLM_HEALTH_CHECK_ENABLED), tests pass
+- Tests: 3/3 PASS (config validation, script existence, env setup)
+- Files: .env.example, .env, scripts/llm_health_check.sh, tests/Feature/test_llm_health_check.test.cjs
+- Runner: All 57 Feature tests PASS (including 3 new task-wbs-001 tests)
+
