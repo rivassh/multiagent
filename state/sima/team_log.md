@@ -1530,3 +1530,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Assigned to: ses_current_user
 - Attempts: 0 -> 1
 - Dependencies: task-wbs-002 (DONE)
+
+## [2026-12-02T15:01:03Z] RELEASE_LEASE: ses_current_user released sima/tasks.json lease after claim for task-wbs-050.
