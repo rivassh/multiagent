@@ -1315,7 +1315,7 @@
     {
       "id": "task-wbs-061",
       "title": "تطبیق قرارداد API با نسخه نصب‌شده",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_current_user",
       "reviewer": null,
       "qa_engineer": null,
