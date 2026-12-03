@@ -1611,3 +1611,9 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Root cause: JobVisionSource::parse ignores payload[profile][full_name]; full_name persists empty, content hash identical across John Doe/John Roe, so changed-payload case is skipped (updated=0).
 - Suggested fix: add profile.full_name/name to full_name fallback in app/Services/Talent/Sources/JobVisionSource.php.
 - Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=agent-noabatgircom-2254092.
+
+## [2026-12-03T11:52:57Z] DEV_REVISION: ses_dc7f0f0deffeiC54b415S2xLvB revised task-wbs-051 (status=NEEDS_QA, attempts=2).
+- Branch: task/task-wbs-051 (pushed to rivassh/sima), commit 4af3034.
+- Fix: JobVisionSource::parse now extracts full_name from payload['profile']['full_name'/'name'] (and top-level name) in addition to personal_info, per QA root cause.
+- Expected: ProfileIngestionPipelineTest 6/6 (ingest+persist now stores 'John Doe'; changed-payload case now updates).
+- Verification: static review only (no php execution). QA to re-run vendor/bin/phpunit tests/Feature/ProfileIngestionPipelineTest.php.
