@@ -998,3 +998,13 @@ Total: 76 tests, 214 assertions passing. Strict JSON schema, zero extrapolation,
 - Pushed to task/TASK-111 branch in SIMA project repo.
 - Moving status from IN_PROGRESS to NEEDS_QA.
 
+## [2026-12-03T14:23:14Z] Lease acquired for sima/tasks.json by ses_dc4210918ffef8IDcJr3uSZZ1H
+- Dev complete for task-wbs-060 (ProcessMaker Models).
+- Created database/processes/req1_hr_form.bpmn — REQ1 HR Form Submission process.
+- Created database/processes/req2_personnel_documents.bpmn — REQ2 Personnel Documents process.
+- Created docs/processmaker-models.md — process documentation, config reference, deployment guide.
+- Created scripts/deploy-pm4-models.sh — BPMN model deployment script for ProcessMaker V4.
+- Pushed to task/task-wbs-060 branch in SIMA project repo.
+- Moving status from IN_PROGRESS to NEEDS_QA.
+
+
