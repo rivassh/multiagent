@@ -1550,3 +1550,17 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 
 ## [2026-12-02T17:27:34Z] RELEASE_LEASE: ses_current_user released sima/tasks.json lease after dev completion for task-wbs-050.
 
+
+## [2026-12-03T12:30:00Z] TASK-051 investigation complete by ses_09ed9e723296c757d1a75fa35b7cf3a7
+- Status: IN_PROGRESS -> NEEDS_QA
+- Investigation: Chat topic mismatch - prevent job/candidate help responses for non-job conversation starts
+- Verification: All 12 ChatInitialTopicTest tests pass (29 assertions)
+- Key findings:
+  1. ChatInitialTopicTest::test_greeting_with_health_topic_returns_health_persona_not_job_help passes - system prompt does not contain job/candidate help phrases when health topic is selected
+  2. Topic persistence works: enforceTopicPersistence prevents mid-chat topic switching
+  3. resolveEffectiveTopic correctly uses stored initial_topic from conversation context
+  4. intentBelongsToTopic correctly suppresses cross-topic prompt fragments (job intents not included in health topic collections)
+  5. All 12 tests pass: resolve_tools uses stored topic, fallback to first enabled, explicit topic override, inject_system_prompt uses stored topic, enforce_topic_persistence (rejects switch, allows same/null/empty), greeting with health topic returns health persona, completeWithTools/complete return 400 on topic switch, completeWithCollection allows null topic slug
+- Root cause (historical): Base persona in production DB contained job-specific help text; classifier could return job intents for greetings in non-recruitment topics
+- Fix implemented in: ChatQueryService::injectSystemPrompt, ChatQueryService::intentBelongsToTopic, ChatQueryService::enforceTopicPersistence, ChatQueryService::resolveEffectiveTopic
+- Related tasks: TASK-108 (topic mismatch), TASK-110 (topic persistence) - both NEEDS_REVIEW
