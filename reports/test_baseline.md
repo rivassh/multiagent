@@ -18,11 +18,11 @@ Runner: `scripts/run_tests.sh` (`npm test`)
    environment (`node: command not found`). The `.cjs` suites use the built-in
    `node:test` runner. CI installs Node 20, so they run there, but local baseline
    is incomplete until Node is available.
-2. **Integration script hardcodes an absolute path** —
-   `tests/Integration/zero_phase_roadmap_synthesis_test.py` reads
-   `/opt/multiagent/state/tasks.json`, which only exists inside the container.
-   Outside the container it exits non-zero. It is also not unittest-discoverable
-   (module-level functions, no `TestCase`).
+2. **Integration script hardcoded an absolute path (fixed)** —
+   `tests/Integration/zero_phase_roadmap_synthesis_test.py` now resolves
+   `state/tasks.json` relative to the repository root (or `TASKS_JSON_PATH`),
+   so it runs both inside and outside the container. It is still not
+   unittest-discoverable (module-level functions, no `TestCase`).
 3. **CI did not cover the coordination branch** — `.github/workflows/protocol.yml`
    and `.gitea/workflows/protocol.yml` triggered only on `[main, develop]`, while
    the active coordination branch is `master`. Fixed: both now include `master`.

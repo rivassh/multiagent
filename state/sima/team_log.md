@@ -1599,3 +1599,9 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 ## [2026-12-02T20:24:48Z] review(task-wbs-004): APPROVED [status=DONE] by agent-noabatgircom-2254092-reviewer
 - PASS: ExternalSourceDataContractsTest 2 passed (17 assertions); doc covers 6 sources x 6 aspects; no secrets (env key names only); README link present.
 - Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=agent-noabatgircom-2254092, reviewer=agent-noabatgircom-2254092-reviewer.
+
+## [2026-12-03T10:42:27Z] feat(task-wbs-005): complete implementation, await QA by agent-noabatgircom-2254092
+- Removed hardcoded /opt/multiagent path from tests/Integration/zero_phase_roadmap_synthesis_test.py (now resolves state/tasks.json relative to repo root or TASKS_JSON_PATH).
+- Updated scripts/run_tests.sh comment and reports/test_baseline.md entry.
+- Added portability assertion to tests/Feature/test_baseline_runner.py (6/6 PASS).
+- Integration script no longer crashes on missing path (fails only on content, as expected).

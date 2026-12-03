@@ -29,6 +29,13 @@ class TestSuiteBaselineTest(unittest.TestCase):
         report = ROOT / "reports" / "test_baseline.md"
         self.assertTrue(report.exists(), "reports/test_baseline.md must document the baseline")
 
+    def test_integration_script_is_portable(self):
+        script = ROOT / "tests" / "Integration" / "zero_phase_roadmap_synthesis_test.py"
+        self.assertTrue(script.exists(), "integration script must exist")
+        contents = script.read_text(encoding="utf-8")
+        self.assertNotIn("/opt/multiagent", contents,
+                         "integration script must not hardcode the container-only /opt/multiagent path")
+
 
 if __name__ == "__main__":
     unittest.main()

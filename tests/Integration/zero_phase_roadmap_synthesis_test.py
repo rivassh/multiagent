@@ -5,12 +5,19 @@ Validates that TASK-ZP-001 through TASK-ZP-012 have been fully executed and appr
 per the 8-stage lifecycle (REQUIREMENT -> SPEC -> TEST -> CODE -> REVIEW -> REFINE -> VERIFY -> DONE).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 
+ROOT = Path(__file__).resolve().parents[2]
+
+
 def load_tasks():
-    path = Path("/opt/multiagent/state/tasks.json")
+    # Portable: resolve state/tasks.json relative to the repo root, or honor an
+    # explicit TASKS_JSON_PATH override. Never hardcode a container-only path.
+    override = os.environ.get("TASKS_JSON_PATH")
+    path = Path(override) if override else ROOT / "state" / "tasks.json"
     if not path.exists():
         print(f"FAIL: {path} does not exist")
         sys.exit(1)

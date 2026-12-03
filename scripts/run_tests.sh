@@ -44,7 +44,7 @@ else
   skip "js-feature" "node not installed"
 fi
 
-# Integration script (standalone; expects container path /opt/multiagent)
+# Integration script (standalone; resolves state/tasks.json relative to repo root or TASKS_JSON_PATH)
 if [ -f tests/Integration/zero_phase_roadmap_synthesis_test.py ]; then
   run "integration" "$PY" tests/Integration/zero_phase_roadmap_synthesis_test.py
 fi

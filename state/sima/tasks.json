@@ -772,7 +772,7 @@
     {
       "id": "task-wbs-005",
       "title": "رفع موانع اجرایی اولیه",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "agent-noabatgircom-2254092",
       "reviewer": null,
       "qa_engineer": null,
