@@ -1,4 +1,1 @@
-{
-  "version": 1,
-  "leases": []
-}
+{"version": 1, "leases": [{"resource": "sima/tasks.json", "holder": "ses_dc47b34f2ffeeJSfXd2l9pcOGY", "lease_id": "reacq", "acquired_at": "2026-12-03T10:50:00Z", "expires_at": "2026-12-03T10:52:00Z"}]}
