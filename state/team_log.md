@@ -989,3 +989,12 @@ Total: 76 tests, 214 assertions passing. Strict JSON schema, zero extrapolation,
 - Pushed to task/task-wbs-004 branch in SIMA project repo.
 - Moving status from IN_PROGRESS to NEEDS_QA.
 
+## [2026-12-03T13:21:06Z] Lease acquired for sima/tasks.json by ses_dc4210918ffef8IDcJr3uSZZ1H
+- Dev complete for TASK-111 (Cost/Budget Guard Layer).
+- CostBudgetGuard constructor now reads daily_limit/cost_per_1k_tokens from config/chat.php 'cost_guard' section.
+- Added cost_guard config section to config/chat.php.
+- Wired recordUsage() calls after successful completions in all 3 ChatController response paths.
+- Added tests/Unit/CostBudgetGuardTest.php covering enforce(), recordUsage(), estimateTokens(), config override.
+- Pushed to task/TASK-111 branch in SIMA project repo.
+- Moving status from IN_PROGRESS to NEEDS_QA.
+

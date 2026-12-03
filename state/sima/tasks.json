@@ -52,14 +52,14 @@
     {
       "id": "TASK-111",
       "title": "Implement cost/budget guard layer: per-user per-day token tracking with hard daily limit",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_dc4210918ffef8IDcJr3uSZZ1H",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
-      "summary": "Track LLM tokens per user per day; enforce a hard daily limit and reject the stream when budget is exceeded. Source: TODO.md:64, PERFORMANCE_AND_ROADMAP.md \u00a74 P2 pending (0%)."
+      "summary": "Track LLM tokens per user per day; enforce a hard daily limit and reject the stream when budget is exceeded. Source: TODO.md:64, PERFORMANCE_AND_ROADMAP.md \u00a74 P2 pending (0%). Implementation complete: (1) CostBudgetGuard constructor now reads daily_limit and cost_per_1k_tokens from config/chat.php 'cost_guard' section with class defaults as fallback; (2) Added cost_guard config section to config/chat.php; (3) Wired recordUsage() calls after successful completions in all 3 ChatController response paths (streaming with tools, non-streaming with tools, non-streaming without tools) using estimateTokens(); (4) Added tests/Unit/CostBudgetGuardTest.php covering enforce(), recordUsage(), estimateTokens(), config override, and constructor param override. Code pushed to task/TASK-111 branch in SIMA project repo."
     },
     {
       "id": "TASK-112",
