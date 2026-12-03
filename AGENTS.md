@@ -326,7 +326,20 @@ Statuses: TODO -> IN_PROGRESS -> NEEDS_QA -> QA_PASSED | QA_FAILED -> NEEDS_REVI
 - Each partition has independent lease management
 - Runner resolves paths via getStatePaths(scope) function
 
-10. Dashboard Service
+10. Stage Paths for Testing, Debugging, and Series Work
+- Every project has a dedicated stage path defined in `.env` as `<PROJECT_KEY>_STAGE_PATH`.
+  Example: `SIMA_STAGE_PATH=/home/hamid/sima-dev` for the SIMA project.
+- Stage paths are full working copies of the project repo used for test execution,
+  debugging, and series/task verification. Agents must checkout `task/<task-id>` on the
+  stage path before running tests (Phase 3.5: Stage Deployment & Verification).
+- The stage path is the Single Source of Truth for test execution — tests must pass on
+  stage before a task can be marked DONE.
+- All work on stage happens on the task-specific branch `task/<task-id>`, resolved via
+  `scripts/get-project-key.sh <task-id>` and `state/project-mapping.json`.
+- After tests pass on stage, the task branch is merged to `<PROJECT_KEY>_BASE_BRANCH`
+  and the stage lock is released.
+
+11. Dashboard Service
 - Lightweight Kanban viewer at http://localhost:8080
 - Reads state/*/tasks.json directly from files
 - Displays task statuses across all partitions (sima, candash, shared, processmaker)
