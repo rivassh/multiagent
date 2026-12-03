@@ -981,3 +981,11 @@ Total: 76 tests, 214 assertions passing. Strict JSON schema, zero extrapolation,
 
 ## [2026-11-27T15:26:00Z] Lease released for sima/tasks.json by agent-srv4048378975-1428020
 - QA handoff complete for TASK-211; status set to NEEDS_REVIEW.
+
+## [2026-12-03T12:48:18Z] Lease acquired for sima/tasks.json by ses_dc4210918ffef8IDcJr3uSZZ1H
+- Dev complete for task-wbs-004 (External Source Data I/O Contracts).
+- Added External Source Data I/O Contracts section to README.md.
+- Created docs/external-source-data-contracts.md with per-source contracts, storage schemas, error handling, auth contracts, and validation rules.
+- Pushed to task/task-wbs-004 branch in SIMA project repo.
+- Moving status from IN_PROGRESS to NEEDS_QA.
+
