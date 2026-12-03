@@ -4,13 +4,13 @@
     {
       "id": "TASK-051",
       "title": "Fix chat topic mismatch: prevent job/candidate help responses for non-job conversation starts (revised investigation)",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_09ed9e723296c757d1a75fa35b7cf3a7",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
       "attempts": 1,
-      "last_error": null,
+      "last_error": "Investigation complete: All ChatInitialTopicTest tests pass (12 tests, 29 assertions). The chat topic mismatch fix (TASK-108/TASK-110) is implemented and verified. When a user starts a chat with a non-recruitment topic (e.g., health) and says hello, the bot no longer replies with job-search/candidate-finding help. The intentBelongsToTopic mechanism correctly suppresses cross-topic prompt fragments, and enforceTopicPersistence prevents mid-chat topic switching.",
       "summary": "Revised investigation for TASK-051: When a user starts a chat about health/safety or any topic other than recruitment/jobs and says hello, the bot incorrectly replies with job-search/candidate-finding help. Intent detection must respect the conversation's initial topic and not default to employment domain responses. This is a revised version of the original board directive investigation."
     },
     {
