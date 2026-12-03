@@ -1605,3 +1605,9 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Updated scripts/run_tests.sh comment and reports/test_baseline.md entry.
 - Added portability assertion to tests/Feature/test_baseline_runner.py (6/6 PASS).
 - Integration script no longer crashes on missing path (fails only on content, as expected).
+
+## [2026-12-03T10:50:12Z] qa(task-wbs-051): FAILED [status=REVISE] by agent-noabatgircom-2254092
+- ProfileIngestionPipelineTest: 4/6 passed, 2 failed.
+- Root cause: JobVisionSource::parse ignores payload[profile][full_name]; full_name persists empty, content hash identical across John Doe/John Roe, so changed-payload case is skipped (updated=0).
+- Suggested fix: add profile.full_name/name to full_name fallback in app/Services/Talent/Sources/JobVisionSource.php.
+- Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=agent-noabatgircom-2254092.

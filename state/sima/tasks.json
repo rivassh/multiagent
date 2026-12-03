@@ -1238,17 +1238,18 @@
     {
       "id": "task-wbs-051",
       "title": "ساخت پایپ‌لاین دریافت و ذخیره پروفایل",
-      "status": "NEEDS_QA",
+      "status": "REVISE",
       "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": null,
       "qa_engineer": "agent-noabatgircom-2254092",
       "stage_assigned_to": null,
       "attempts": 1,
-      "last_error": null,
+      "last_error": "QA_FAILED: ProfileIngestionPipelineTest 4/6 passed, 2 failed. (1) 'ingests and persists a candidate' - assertDatabaseHas failed: stored full_name is '' but expected 'John Doe' (external_id=jv_98234, source=jobvision). (2) 'changed payload updates' - updated=0 but expected 1. Root cause: JobVisionSource::parse does not extract full_name from payload['profile']['full_name']; test payload uses profile.full_name, but parser only checks personal_info.full_name/name and top-level full_name, so full_name persists as ''. Consequently the content hash is identical for 'John Doe'/'John Roe' payloads, so the second ingest is skipped instead of updated. Fix: add $rawPayload['profile']['full_name'] (and 'name') to the full_name fallback chain in app/Services/Talent/Sources/JobVisionSource.php. Then re-run vendor/bin/phpunit tests/Feature/ProfileIngestionPipelineTest.php (expect 6/6).",
       "summary": "WBS task from plan: Build source pipeline for profile ingestion/normalization/persistence.. Estimate: 3 person-days.",
       "depends_on": [
         "task-wbs-050"
-      ]
+      ],
+      "qa_notes": "QA_FAILED 2026-12-03T10:50:12Z: 4/6 passed. Root cause: JobVisionSource does not map profile.full_name; full_name persists empty, hash identical across payloads, changed-payload case skipped."
     },
     {
       "id": "task-wbs-052",
