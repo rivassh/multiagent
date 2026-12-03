@@ -1299,10 +1299,10 @@
     {
       "id": "task-wbs-060",
       "title": "ساخت و انتشار فرایندها در Modeler",
-      "status": "DONE",
+      "status": "IN_REVIEW",
       "assigned_to": "ses_kilo_claim_2bc168ea",
-      "reviewer": "ses_current_user",
-      "qa_engineer": "agent-noabatgircom-2254092",
+      "reviewer": "ses_dc3af8025ffezX0rICWa9WRNHq",
+      "qa_engineer": "",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
