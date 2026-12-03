@@ -1,1 +1,12 @@
-{"version": 1, "leases": []}
+{
+  "version": 1,
+  "leases": [
+    {
+      "resource": "sima/tasks.json",
+      "holder": "agent-noabatgircom-2254092",
+      "lease_id": "115e0ab0-3135-47b9-92c8-4a4b10f80f9f",
+      "acquired_at": "2026-12-03T10:42:21Z",
+      "expires_at": "2026-12-03T10:44:21Z"
+    }
+  ]
+}
