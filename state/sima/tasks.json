@@ -52,12 +52,12 @@
     {
       "id": "TASK-111",
       "title": "Implement cost/budget guard layer: per-user per-day token tracking with hard daily limit",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dc4210918ffef8IDcJr3uSZZ1H",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "Track LLM tokens per user per day; enforce a hard daily limit and reject the stream when budget is exceeded. Source: TODO.md:64, PERFORMANCE_AND_ROADMAP.md \u00a74 P2 pending (0%)."
     },
