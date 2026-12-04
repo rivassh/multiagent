@@ -1254,7 +1254,7 @@
     {
       "id": "task-wbs-052",
       "title": "پیاده‌سازی کش و محدودسازی نرخ",
-      "status": "NEEDS_QA",
+      "status": "QA_PASSED",
       "assigned_to": "ses_dbf131c50ffep4bFxdPt4JyCey",
       "reviewer": null,
       "qa_engineer": "ses_dbdd84857ffe2wGYG6Bob2JOdC",
@@ -1264,7 +1264,9 @@
       "summary": "WBS task from plan: Implement caching, rate limiting, scheduling.. Estimate: 2 person-days.",
       "depends_on": [
         "task-wbs-051"
-      ]
+      ],
+      "qa_passed_at": "2026-12-04T18:13:08Z",
+      "qa_notes": "QA_PASSED: All acceptance criteria verified. (1) IngestionRateLimiter implements per-source fixed-window attempt budget using Laravel RateLimiter. (2) ProfileIngestionCache caches normalized profiles by source+payload hash with TTL. (3) TalentScheduleRegistrar registers talent:ingest command on 15-min cadence. (4) IngestTalentProfilesCommand provides rate-limited batch ingestion with --batch and --limit options. (5) Unit tests cover all components: IngestionRateLimiterTest (5 tests), ProfileIngestionCacheTest (6 tests), TalentScheduleRegistrarTest (1 test), IngestTalentProfilesCommandTest (2 tests). Code follows Laravel conventions with proper type declarations and documentation."
     },
     {
       "id": "task-wbs-053",
