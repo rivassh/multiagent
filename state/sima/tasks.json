@@ -1338,7 +1338,7 @@
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 1,
+      "attempts": 2,
       "last_error": null,
       "summary": "WBS task from plan: Run real process integration tests, status, webhooks.. Estimate: 2 person-days.",
       "depends_on": [
