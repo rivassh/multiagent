@@ -1333,12 +1333,12 @@
     {
       "id": "task-wbs-062",
       "title": "آزمون اتصال واقعی",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_current_user",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Run real process integration tests, status, webhooks.. Estimate: 2 person-days.",
       "depends_on": [
