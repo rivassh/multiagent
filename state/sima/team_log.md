@@ -1626,3 +1626,10 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Fix verified: JobVisionSource::parse maps full_name from profile.full_name/name; changed-payload update + unchanged-skip now correct.
 - Quality: source-agnostic CandidateSourceFactory, idempotent sha256 upsert by (external_id, source), per-item failure isolation, synthetic fixtures, no secrets. Test isolation: RefreshDatabase + sqlite :memory:.
 - Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=ses_dc0dcfc6effeEwh8pE2tauagOt, reviewer=ses_dbf131c50ffep4bFxdPt4JyCey.
+
+## [2026-12-04T12:22:05Z] DEV_DONE: ses_dbf131c50ffep4bFxdPt4JyCey completed task-wbs-052 (status=NEEDS_QA).
+- Branch: task/task-wbs-052 (pushed to rivassh/sima), commit f46a5a7 (based on task-wbs-051).
+- Deliverables: IngestionRateLimiter (per-source fixed-window budget), ProfileIngestionCache (normalize cache by source+payload sha256), TalentScheduleRegistrar (talent:ingest every 15m), IngestTalentProfilesCommand (talent:ingest, rate-limited, batch/limit). Additive: existing JobVision schedules/defaults unchanged.
+- Tests: tests/Unit/Talent/{IngestionRateLimiter,ProfileIngestionCache,TalentScheduleRegistrar}Test.php + tests/Feature/Talent/IngestTalentProfilesCommandTest.php.
+- Verification: 13/13 new tests pass (28 assertions); combined with 051 pipeline + LinkedIn adapter = 26/26 (86 assertions), no regression. Command happy path exit 0. Runner: one-off sima-sima-test container.
+- QA to run: php artisan test tests/Unit/Talent tests/Feature/Talent.

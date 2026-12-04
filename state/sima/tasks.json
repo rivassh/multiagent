@@ -1254,7 +1254,7 @@
     {
       "id": "task-wbs-052",
       "title": "پیاده‌سازی کش و محدودسازی نرخ",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_dbf131c50ffep4bFxdPt4JyCey",
       "reviewer": null,
       "qa_engineer": null,
