@@ -47,7 +47,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Track LLM tokens per user per day; enforce a hard daily limit and reject the stream when budget is exceeded. Source: TODO.md:64, PERFORMANCE_AND_ROADMAP.md \u00a74 P2 pending (0%)."
+      "summary": "Track LLM tokens per user per day; enforce a hard daily limit and reject the stream when budget is exceeded. Source: TODO.md:64, PERFORMANCE_AND_ROADMAP.md §4 P2 pending (0%)."
     },
     {
       "id": "TASK-112",
@@ -59,7 +59,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Validate LLM/tool output against a JSON schema before yielding to the client; emit an `error` event on schema mismatch. Source: TODO.md:68, PERFORMANCE_AND_ROADMAP.md \u00a74 P2 pending (0%)."
+      "summary": "Validate LLM/tool output against a JSON schema before yielding to the client; emit an `error` event on schema mismatch. Source: TODO.md:68, PERFORMANCE_AND_ROADMAP.md §4 P2 pending (0%)."
     },
     {
       "id": "TASK-113",
@@ -71,7 +71,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Public GET /api/v1/health returning 200 when all healthy, 503 when degraded. Source: TODO.md:90, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (20%)."
+      "summary": "Public GET /api/v1/health returning 200 when all healthy, 503 when degraded. Source: TODO.md:90, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (20%)."
     },
     {
       "id": "TASK-114",
@@ -83,7 +83,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Base crawler controller plus JobVision collect endpoint with error handling and retry logic. Source: TODO.md:76, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (20%)."
+      "summary": "Base crawler controller plus JobVision collect endpoint with error handling and retry logic. Source: TODO.md:76, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (20%)."
     },
     {
       "id": "TASK-115",
@@ -98,7 +98,7 @@
       "depends_on": [
         "TASK-114"
       ],
-      "summary": "Jobinja crawler controller and endpoint built on the CrawlerController base. Source: TODO.md:76, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (20%)."
+      "summary": "Jobinja crawler controller and endpoint built on the CrawlerController base. Source: TODO.md:76, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (20%)."
     },
     {
       "id": "TASK-116",
@@ -113,7 +113,7 @@
       "depends_on": [
         "TASK-114"
       ],
-      "summary": "LinkedIn crawler controller and endpoint built on the CrawlerController base. Source: TODO.md:76, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (20%)."
+      "summary": "LinkedIn crawler controller and endpoint built on the CrawlerController base. Source: TODO.md:76, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (20%)."
     },
     {
       "id": "TASK-117",
@@ -125,7 +125,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "ApiResponse class with success()/error()/paginate() helpers, applied to controllers for consistent response format. Source: TODO.md:81, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (10%)."
+      "summary": "ApiResponse class with success()/error()/paginate() helpers, applied to controllers for consistent response format. Source: TODO.md:81, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (10%)."
     },
     {
       "id": "TASK-118",
@@ -140,7 +140,7 @@
       "depends_on": [
         "TASK-117"
       ],
-      "summary": "Migrate routes to versioned /api/v1/* groups with backward-compatible handling for old prefixes. Source: TODO.md:86, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (10%)."
+      "summary": "Migrate routes to versioned /api/v1/* groups with backward-compatible handling for old prefixes. Source: TODO.md:86, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (10%)."
     },
     {
       "id": "TASK-119",
@@ -152,7 +152,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "User-keyed chat_conversations, /chat/history list/pagination/show/delete, server-side sync with localStorage fallback. Source: TODO.md:140, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (30%)."
+      "summary": "User-keyed chat_conversations, /chat/history list/pagination/show/delete, server-side sync with localStorage fallback. Source: TODO.md:140, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (30%)."
     },
     {
       "id": "TASK-120",
@@ -164,7 +164,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Phone login (/auth/phone) without OTP initially, OTP verification (/auth/verify-otp), associate chat history with user identity. Source: TODO.md:151, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (10%)."
+      "summary": "Phone login (/auth/phone) without OTP initially, OTP verification (/auth/verify-otp), associate chat history with user identity. Source: TODO.md:151, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (10%)."
     },
     {
       "id": "TASK-121",
@@ -176,7 +176,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Seed 100+ HPHT/high-pressure candidates with SolidWorks/CATIA, FEA, metallurgy, CNC skills; verify search on seeded data. Source: TODO.md:134, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (0%)."
+      "summary": "Seed 100+ HPHT/high-pressure candidates with SolidWorks/CATIA, FEA, metallurgy, CNC skills; verify search on seeded data. Source: TODO.md:134, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (0%)."
     },
     {
       "id": "TASK-122",
@@ -188,7 +188,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Scheduled jobvision:refresh-token command renewing when remaining lifetime < threshold (5 min), no live call during silent tick, config-source fallback. Source: TODO.md:168, PERFORMANCE_AND_ROADMAP.md \u00a74 P3 pending (0%)."
+      "summary": "Scheduled jobvision:refresh-token command renewing when remaining lifetime < threshold (5 min), no live call during silent tick, config-source fallback. Source: TODO.md:168, PERFORMANCE_AND_ROADMAP.md §4 P3 pending (0%)."
     },
     {
       "id": "TASK-123",
@@ -200,7 +200,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Redis cache for frequent data (search TTL 5-15 min, RBAC permissions TTL 1h, HR org structure) with invalidation on data change. Source: TODO.md:97/100/101, PERFORMANCE_AND_ROADMAP.md \u00a74 P4 pending (10-20%)."
+      "summary": "Redis cache for frequent data (search TTL 5-15 min, RBAC permissions TTL 1h, HR org structure) with invalidation on data change. Source: TODO.md:97/100/101, PERFORMANCE_AND_ROADMAP.md §4 P4 pending (10-20%)."
     },
     {
       "id": "TASK-124",
@@ -212,7 +212,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Eager loading with('notes') in repositories, query-level pagination, DB indexes on frequent filters (status, job_post_id, board_status). Source: TODO.md:103-106, PERFORMANCE_AND_ROADMAP.md \u00a74 P4 pending (20%)."
+      "summary": "Eager loading with('notes') in repositories, query-level pagination, DB indexes on frequent filters (status, job_post_id, board_status). Source: TODO.md:103-106, PERFORMANCE_AND_ROADMAP.md §4 P4 pending (20%)."
     },
     {
       "id": "TASK-125",
@@ -224,7 +224,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Create domain events and register in EventServiceProvider; test events fire on state change. Source: TODO.md:108, PERFORMANCE_AND_ROADMAP.md \u00a74 P4 pending (0%)."
+      "summary": "Create domain events and register in EventServiceProvider; test events fire on state change. Source: TODO.md:108, PERFORMANCE_AND_ROADMAP.md §4 P4 pending (0%)."
     },
     {
       "id": "TASK-126",
@@ -236,7 +236,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Horizon queue monitoring config, queued email notifications, queued crawler tasks, queued search index updates, failed-job table with retry logic. Source: TODO.md:113, PERFORMANCE_AND_ROADMAP.md \u00a74 P4 pending (20%)."
+      "summary": "Horizon queue monitoring config, queued email notifications, queued crawler tasks, queued search index updates, failed-job table with retry logic. Source: TODO.md:113, PERFORMANCE_AND_ROADMAP.md §4 P4 pending (20%)."
     },
     {
       "id": "TASK-127",
@@ -251,7 +251,7 @@
       "depends_on": [
         "TASK-118"
       ],
-      "summary": "Install OpenAPI/Swagger package and document HR, chat, search, and auth endpoints with examples. Source: TODO.md:118, PERFORMANCE_AND_ROADMAP.md \u00a74 P4 pending (0%)."
+      "summary": "Install OpenAPI/Swagger package and document HR, chat, search, and auth endpoints with examples. Source: TODO.md:118, PERFORMANCE_AND_ROADMAP.md §4 P4 pending (0%)."
     },
     {
       "id": "TASK-128",
@@ -263,7 +263,7 @@
       "stage_assigned_to": null,
       "attempts": 0,
       "last_error": null,
-      "summary": "Globally registered security-headers middleware with CSP config; test headers present on all responses. Source: TODO.md:123, PERFORMANCE_AND_ROADMAP.md \u00a74 P4 pending (0%)."
+      "summary": "Globally registered security-headers middleware with CSP config; test headers present on all responses. Source: TODO.md:123, PERFORMANCE_AND_ROADMAP.md §4 P4 pending (0%)."
     },
     {
       "id": "TASK-129",
@@ -302,7 +302,7 @@
       "depends_on": [
         "TASK-130"
       ],
-      "summary": "The backend RenderDynamicUiTool returns {component,title,fields,data,action} via tool_execution_end, and FinalAnswerTool returns links with internal:true, but chat.blade.php readChatStream only handles `candidates` and `screen_candidate` tools \u2014 render_dynamic_ui and internal links are silently dropped. Implement a client-side renderer: (1) handle tool_execution_end for render_dynamic_ui by rendering the widget (table/card/form/chart) from the payload; (2) render internal links from final_answer.links as in-app navigation (pushState) instead of dropping them. Gate behind the same chat.generative_ui.enabled flag so the text-only fallback remains default. Scope: /home/hamid/sima-dev (branch bugfix/post-release-2.0.0)."
+      "summary": "The backend RenderDynamicUiTool returns {component,title,fields,data,action} via tool_execution_end, and FinalAnswerTool returns links with internal:true, but chat.blade.php readChatStream only handles `candidates` and `screen_candidate` tools — render_dynamic_ui and internal links are silently dropped. Implement a client-side renderer: (1) handle tool_execution_end for render_dynamic_ui by rendering the widget (table/card/form/chart) from the payload; (2) render internal links from final_answer.links as in-app navigation (pushState) instead of dropping them. Gate behind the same chat.generative_ui.enabled flag so the text-only fallback remains default. Scope: /home/hamid/sima-dev (branch bugfix/post-release-2.0.0)."
     },
     {
       "id": "TASK-132",
@@ -330,7 +330,7 @@
       "attempts": 1,
       "last_error": null,
       "depends_on": [],
-      "summary": "Problem: a Persian question ('\u0686\u0646\u062f \u062a\u0627 \u0645\u0647\u0646\u062f\u0633 \u0646\u0641\u062a \u062e\u0648\u0628 \u0645\u0639\u0631\u0641\u06cc \u06a9\u0646') was answered in English. Root cause (verified on dev2): detectUserLanguage() works (returns Persian), but the live DB `base.persona` row is a weaker variant lacking the 'Never switch to English' rule, and the `language_enabled` guardrail (already in /admin/guardrails + config/chat.php default true) was a DEAD toggle never referenced in the chat pipeline. Requested direction: make response language a setting/guardrail, not hardcoded in the prompt. Implementation (TDD): in app/Modules/Chat/Services/PromptBuilder.php buildSystemPrompt(), append a language-directive fragment gated by GuardrailSettingsManager->isEnabled('language_enabled'), generated from the already-detected user_language (Persian -> 'Respond ENTIRELY in Persian (\u0641\u0627\u0631\u0633\u06cc). Never switch to English and do not mix scripts.'; English -> English-only). Must also guarantee a system prompt exists even when no base template is active. Add unit test (PromptBuilder) asserting the directive is present when language_enabled=true and absent when false, for both languages. Acceptance: Persian question yields a system prompt containing the Persian directive by default; toggling language_enabled off at /admin/guardrails removes it; no DB/structural change. Scope: /home/hamid/sima-dev (branch bugfix/post-release-2.0.0). Note: separate out-of-band edit to PromptBuilder.php was reverted to keep changes within GitOps."
+      "summary": "Problem: a Persian question ('چند تا مهندس نفت خوب معرفی کن') was answered in English. Root cause (verified on dev2): detectUserLanguage() works (returns Persian), but the live DB `base.persona` row is a weaker variant lacking the 'Never switch to English' rule, and the `language_enabled` guardrail (already in /admin/guardrails + config/chat.php default true) was a DEAD toggle never referenced in the chat pipeline. Requested direction: make response language a setting/guardrail, not hardcoded in the prompt. Implementation (TDD): in app/Modules/Chat/Services/PromptBuilder.php buildSystemPrompt(), append a language-directive fragment gated by GuardrailSettingsManager->isEnabled('language_enabled'), generated from the already-detected user_language (Persian -> 'Respond ENTIRELY in Persian (فارسی). Never switch to English and do not mix scripts.'; English -> English-only). Must also guarantee a system prompt exists even when no base template is active. Add unit test (PromptBuilder) asserting the directive is present when language_enabled=true and absent when false, for both languages. Acceptance: Persian question yields a system prompt containing the Persian directive by default; toggling language_enabled off at /admin/guardrails removes it; no DB/structural change. Scope: /home/hamid/sima-dev (branch bugfix/post-release-2.0.0). Note: separate out-of-band edit to PromptBuilder.php was reverted to keep changes within GitOps."
     },
     {
       "id": "TASK-134",
@@ -465,7 +465,7 @@
     },
     {
       "id": "TASK-202",
-      "title": "Tool: SearchNetTool \u2014 LLM fallback via ChatProviderInterface, single-shot",
+      "title": "Tool: SearchNetTool — LLM fallback via ChatProviderInterface, single-shot",
       "status": "DONE",
       "assigned_to": "agent-srv4048378975-1428020",
       "reviewer": "ses_de2906e18ffeVsqMzdstvooein",
@@ -485,7 +485,7 @@
     },
     {
       "id": "TASK-203",
-      "title": "Tool: CityLookupTool \u2014 city from candidates, fallback to location parse",
+      "title": "Tool: CityLookupTool — city from candidates, fallback to location parse",
       "status": "DONE",
       "assigned_to": "ses_de2014850ffeF2OK7qu1p0oCLS",
       "reviewer": "agent-mapsaeng-dev",
@@ -507,7 +507,7 @@
     },
     {
       "id": "TASK-204",
-      "title": "Tool: SortByTool \u2014 rank/filter by criterion",
+      "title": "Tool: SortByTool — rank/filter by criterion",
       "status": "DONE",
       "assigned_to": "agent-srv4048378975-1428020",
       "reviewer": "ses_de2906e18ffeVsqMzdstvooein",
@@ -527,7 +527,7 @@
     },
     {
       "id": "TASK-205",
-      "title": "Tool: MissingTool \u2014 signal missing capability",
+      "title": "Tool: MissingTool — signal missing capability",
       "status": "DONE",
       "assigned_to": "agent-srv4048378975-1428020",
       "reviewer": "ses_de2906e18ffeVsqMzdstvooein",
@@ -590,7 +590,7 @@
     },
     {
       "id": "TASK-208",
-      "title": "Service: ToolChainService \u2014 CoR pipeline, configurable stages",
+      "title": "Service: ToolChainService — CoR pipeline, configurable stages",
       "status": "NEEDS_REVIEW",
       "assigned_to": "ses_de1b90c69ffeU4r7CFZFTApOAp",
       "reviewer": "ses_ddef3fdb4ffeTPTKO9eivdJGWB",
@@ -611,7 +611,7 @@
     },
     {
       "id": "TASK-209",
-      "title": "Service: ToolSuggestionAnalyzer \u2014 aggregate/analyze suggestions",
+      "title": "Service: ToolSuggestionAnalyzer — aggregate/analyze suggestions",
       "status": "NEEDS_REVIEW",
       "assigned_to": "ses_de2906e18ffeVsqMzdstvooein",
       "reviewer": "ses_ddef3fdb4ffeTPTKO9eivdJGWB",
@@ -662,7 +662,7 @@
       "acceptance_criteria": [
         "Adds missing_tool instruction with tool_name and reason",
         "Adds no-hallucination rule for unavailable data",
-        "Adds chaining preference: search_net \u2192 city_lookup \u2192 sort_by \u2192 final_answer"
+        "Adds chaining preference: search_net → city_lookup → sort_by → final_answer"
       ],
       "depends_on": [],
       "stage_verified_at": "2026-11-28T08:14:54.026079Z",
@@ -681,7 +681,7 @@
       "acceptance_criteria": [
         "Controller for list/approve/reject tool suggestions",
         "Route registered for admin access",
-        "Status enum transitions: pending \u2192 approved/rejected"
+        "Status enum transitions: pending → approved/rejected"
       ],
       "depends_on": [
         "TASK-201"
@@ -713,7 +713,7 @@
     },
     {
       "id": "task-wbs-001",
-      "title": "\u0631\u0627\u0647\u200c\u0627\u0646\u062f\u0627\u0632\u06cc \u0648 \u0628\u0631\u0631\u0633\u06cc \u0633\u0631\u0648\u06cc\u0633 LLM \u0648\u0627\u0642\u0639\u06cc \u062f\u0631 \u0645\u062d\u06cc\u0637 \u062a\u0648\u0633\u0639\u0647",
+      "title": "راه‌اندازی و بررسی سرویس LLM واقعی در محیط توسعه",
       "status": "DONE",
       "assigned_to": "ses_dcab94581ffevKyRB4zI1pErOJ",
       "reviewer": "ses_kilo_review_001",
@@ -725,7 +725,7 @@
     },
     {
       "id": "task-wbs-002",
-      "title": "\u067e\u06cc\u06a9\u0631\u0628\u0646\u062f\u06cc \u06a9\u0644\u06cc\u062f\u0647\u0627 \u0648 \u062a\u0646\u0638\u06cc\u0645\u0627\u062a \u0645\u062d\u06cc\u0637\u06cc (LLM + ProcessMaker)",
+      "title": "پیکربندی کلیدها و تنظیمات محیطی (LLM + ProcessMaker)",
       "status": "DONE",
       "assigned_to": "ses_dc98e7902ffesd20aPfkiBDB5d",
       "reviewer": "ses_current_user",
@@ -742,7 +742,7 @@
     },
     {
       "id": "task-wbs-003",
-      "title": "\u0628\u0631\u0631\u0633\u06cc \u0648 \u0622\u0645\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u062a\u0633\u062a\u200c\u0647\u0627 \u0648 CI (\u062e\u0637 \u067e\u0627\u06cc\u0647 + \u06af\u0632\u0627\u0631\u0634 \u0634\u06a9\u0633\u062a\u200c\u0647\u0627)",
+      "title": "بررسی و آماده‌سازی تست‌ها و CI (خط پایه + گزارش شکست‌ها)",
       "status": "DONE",
       "assigned_to": "ses_dca72fa2cffeM2CHLEEw3JjAzQ",
       "reviewer": "ses_dca351331ffepohTKWA0iAArEy",
@@ -754,7 +754,7 @@
     },
     {
       "id": "task-wbs-004",
-      "title": "\u0622\u0645\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0633\u0627\u062e\u062a\u0627\u0631 \u0645\u0633\u062a\u0646\u062f\u0627\u062a \u0648 \u0642\u0631\u0627\u0631\u062f\u0627\u062f \u0645\u0646\u0627\u0628\u0639 \u062f\u0627\u062f\u0647",
+      "title": "آماده‌سازی ساختار مستندات و قرارداد منابع داده",
       "status": "DONE",
       "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": "agent-noabatgircom-2254092-reviewer",
@@ -771,7 +771,7 @@
     },
     {
       "id": "task-wbs-005",
-      "title": "\u0631\u0641\u0639 \u0645\u0648\u0627\u0646\u0639 \u0627\u062c\u0631\u0627\u06cc\u06cc \u0627\u0648\u0644\u06cc\u0647",
+      "title": "رفع موانع اجرایی اولیه",
       "status": "NEEDS_QA",
       "assigned_to": "agent-noabatgircom-2254092",
       "reviewer": null,
@@ -787,7 +787,7 @@
     },
     {
       "id": "task-wbs-010",
-      "title": "\u062a\u0639\u0631\u06cc\u0641 \u0642\u0631\u0627\u0631\u062f\u0627\u062f \u067e\u0627\u0633\u062e \u0633\u0627\u062e\u062a\u0627\u0631\u06cc\u0627\u0641\u062a\u0647 (summary + sections)",
+      "title": "تعریف قرارداد پاسخ ساختاریافته (summary + sections)",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -802,7 +802,7 @@
     },
     {
       "id": "task-wbs-011",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0642\u0631\u0627\u0631\u062f\u0627\u062f \u067e\u0627\u0633\u062e \u062f\u0631 \u0633\u0631\u0648\u06cc\u0633 \u0686\u062a + \u0627\u0628\u0632\u0627\u0631 \u067e\u0627\u0633\u062e \u0646\u0647\u0627\u06cc\u06cc",
+      "title": "پیاده‌سازی قرارداد پاسخ در سرویس چت + ابزار پاسخ نهایی",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -817,7 +817,7 @@
     },
     {
       "id": "task-wbs-012",
-      "title": "\u06cc\u06a9\u067e\u0627\u0631\u0686\u0647\u200c\u0633\u0627\u0632\u06cc \u062a\u0648\u06a9\u0646\u200c\u0647\u0627\u06cc \u0637\u0631\u0627\u062d\u06cc \u0648 \u062d\u0630\u0641 \u0631\u0646\u06af\u200c\u0647\u0627\u06cc \u0647\u0627\u0631\u062f\u06a9\u062f",
+      "title": "یکپارچه‌سازی توکن‌های طراحی و حذف رنگ‌های هاردکد",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -832,7 +832,7 @@
     },
     {
       "id": "task-wbs-013",
-      "title": "\u0645\u0647\u0627\u062c\u0631\u062a \u0635\u0641\u062d\u0627\u062a/\u06a9\u0627\u0645\u067e\u0648\u0646\u0646\u062a\u200c\u0647\u0627 \u0628\u0647 \u062a\u0648\u06a9\u0646\u200c\u0647\u0627\u06cc \u0645\u0634\u062a\u0631\u06a9",
+      "title": "مهاجرت صفحات/کامپوننت‌ها به توکن‌های مشترک",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -847,7 +847,7 @@
     },
     {
       "id": "task-wbs-014",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0627\u0646\u062a\u062e\u0627\u0628 \u0648 \u0630\u062e\u06cc\u0631\u0647 \u062a\u0645 \u06a9\u0627\u0631\u0628\u0631",
+      "title": "پیاده‌سازی انتخاب و ذخیره تم کاربر",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -862,7 +862,7 @@
     },
     {
       "id": "task-wbs-015",
-      "title": "\u062a\u062b\u0628\u06cc\u062a SSE + \u0628\u0631\u0631\u0633\u06cc \u062b\u0628\u062a \u0648 \u0627\u062c\u0631\u0627\u06cc \u0627\u0628\u0632\u0627\u0631\u0647\u0627\u06cc \u0645\u0648\u062c\u0648\u062f",
+      "title": "تثبیت SSE + بررسی ثبت و اجرای ابزارهای موجود",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -877,7 +877,7 @@
     },
     {
       "id": "task-wbs-016",
-      "title": "\u062a\u06a9\u0645\u06cc\u0644 \u0627\u0628\u0632\u0627\u0631 \u0641\u06cc\u0644\u062a\u0631 \u0645\u062c\u0645\u0648\u0639\u0647 \u062f\u0627\u062f\u0647",
+      "title": "تکمیل ابزار فیلتر مجموعه داده",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -892,7 +892,7 @@
     },
     {
       "id": "task-wbs-020",
-      "title": "\u062a\u06a9\u0645\u06cc\u0644 \u0627\u062a\u0635\u0627\u0644 JobVision (\u062f\u0631\u06cc\u0627\u0641\u062a + \u0646\u0631\u0645\u0627\u0644\u200c\u0633\u0627\u0632\u06cc)",
+      "title": "تکمیل اتصال JobVision (دریافت + نرمال‌سازی)",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -907,7 +907,7 @@
     },
     {
       "id": "task-wbs-021",
-      "title": "\u0627\u062a\u0635\u0627\u0644 \u0639\u0627\u0645\u0644 \u063a\u0631\u0628\u0627\u0644\u06af\u0631\u06cc \u0628\u0647 \u0635\u0641 + \u0645\u062f\u0644 \u0632\u0628\u0627\u0646\u06cc \u0648\u0627\u0642\u0639\u06cc",
+      "title": "اتصال عامل غربالگری به صف + مدل زبانی واقعی",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -922,7 +922,7 @@
     },
     {
       "id": "task-wbs-022",
-      "title": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0645\u062a\u06cc\u0627\u0632\u062f\u0647\u06cc + \u062a\u06a9\u0645\u06cc\u0644 \u062a\u0633\u062a\u200c\u0647\u0627\u06cc BDD",
+      "title": "اعتبارسنجی امتیازدهی + تکمیل تست‌های BDD",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -937,7 +937,7 @@
     },
     {
       "id": "task-wbs-023",
-      "title": "\u0633\u0627\u062e\u062a \u0631\u0627\u0628\u0637 \u0628\u0627\u0631\u06af\u0630\u0627\u0631\u06cc \u0631\u0632\u0648\u0645\u0647 + \u0646\u0645\u0627\u06cc\u0634 \u0648\u0636\u0639\u06cc\u062a",
+      "title": "ساخت رابط بارگذاری رزومه + نمایش وضعیت",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -952,7 +952,7 @@
     },
     {
       "id": "task-wbs-024",
-      "title": "\u062a\u0639\u0631\u06cc\u0641 \u0645\u0631\u0627\u062d\u0644 \u067e\u0631\u0648\u0646\u062f\u0647 \u0645\u062a\u0642\u0627\u0636\u06cc + \u062a\u0627\u0631\u06cc\u062e\u0686\u0647 \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a",
+      "title": "تعریف مراحل پرونده متقاضی + تاریخچه تغییرات",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -967,7 +967,7 @@
     },
     {
       "id": "task-wbs-025",
-      "title": "\u0633\u0627\u062e\u062a \u0646\u0645\u0627\u06cc Kanban \u0628\u0631\u0627\u06cc \u067e\u0627\u06cc\u067e\u200c\u0644\u0627\u06cc\u0646",
+      "title": "ساخت نمای Kanban برای پایپ‌لاین",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -982,7 +982,7 @@
     },
     {
       "id": "task-wbs-026",
-      "title": "\u0633\u0627\u062e\u062a \u06a9\u0627\u0631\u062a \u06a9\u0627\u0646\u062f\u06cc\u062f\u0627",
+      "title": "ساخت کارت کاندیدا",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -997,7 +997,7 @@
     },
     {
       "id": "task-wbs-027",
-      "title": "\u0637\u0631\u0627\u062d\u06cc \u0645\u062f\u0644 \u062f\u0627\u062f\u0647 \u0645\u0635\u0627\u062d\u0628\u0647",
+      "title": "طراحی مدل داده مصاحبه",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1012,7 +1012,7 @@
     },
     {
       "id": "task-wbs-028",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0632\u0645\u0627\u0646\u200c\u0628\u0646\u062f\u06cc + \u062a\u0634\u062e\u06cc\u0635 \u062a\u062f\u0627\u062e\u0644",
+      "title": "پیاده‌سازی زمان‌بندی + تشخیص تداخل",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1027,7 +1027,7 @@
     },
     {
       "id": "task-wbs-029",
-      "title": "\u0633\u0627\u062e\u062a API \u0645\u0634\u0627\u0647\u062f\u0647 \u0627\u0633\u0644\u0627\u062a\u200c\u0647\u0627 + \u0631\u0632\u0631\u0648 \u0645\u0635\u0627\u062d\u0628\u0647",
+      "title": "ساخت API مشاهده اسلات‌ها + رزرو مصاحبه",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1042,7 +1042,7 @@
     },
     {
       "id": "task-wbs-030",
-      "title": "\u062a\u0648\u0644\u06cc\u062f \u062f\u0639\u0648\u062a\u200c\u0646\u0627\u0645\u0647 \u062a\u0642\u0648\u06cc\u0645\u06cc ICS",
+      "title": "تولید دعوت‌نامه تقویمی ICS",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1057,7 +1057,7 @@
     },
     {
       "id": "task-wbs-031",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u06cc\u0627\u062f\u0622\u0648\u0631\u06cc \u0645\u0635\u0627\u062d\u0628\u0647",
+      "title": "پیاده‌سازی یادآوری مصاحبه",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "task-wbs-032",
-      "title": "\u0633\u0627\u062e\u062a \u0631\u0627\u0628\u0637 \u062a\u0642\u0648\u06cc\u0645 \u0645\u0635\u0627\u062d\u0628\u0647",
+      "title": "ساخت رابط تقویم مصاحبه",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "task-wbs-033",
-      "title": "\u0633\u0627\u062e\u062a \u0641\u0631\u0645 \u0627\u0631\u0632\u06cc\u0627\u0628\u06cc \u0645\u0635\u0627\u062d\u0628\u0647\u200c\u06af\u0631",
+      "title": "ساخت فرم ارزیابی مصاحبه‌گر",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "task-wbs-034",
-      "title": "\u0633\u0627\u062e\u062a \u06af\u0631\u062f\u0634 \u06a9\u0627\u0631 \u067e\u06cc\u0634\u0646\u0647\u0627\u062f \u0634\u063a\u0644\u06cc",
+      "title": "ساخت گردش کار پیشنهاد شغلی",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "task-wbs-035",
-      "title": "\u0633\u0627\u062e\u062a \u062f\u0627\u0634\u0628\u0648\u0631\u062f \u0634\u0627\u062e\u0635\u200c\u0647\u0627\u06cc \u062c\u0630\u0628",
+      "title": "ساخت داشبورد شاخص‌های جذب",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1132,7 +1132,7 @@
     },
     {
       "id": "task-wbs-040",
-      "title": "\u062a\u0639\u0631\u06cc\u0641 \u0627\u0633\u06a9\u06cc\u0645\u0627\u06cc \u06a9\u0627\u0646\u0648\u0646\u06cc\u06a9\u0627\u0644 + \u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc JSON",
+      "title": "تعریف اسکیمای کانونیکال + اعتبارسنجی JSON",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1147,7 +1147,7 @@
     },
     {
       "id": "task-wbs-041",
-      "title": "\u0633\u0627\u062e\u062a manifest \u0645\u0634\u062a\u0631\u06a9 \u0648\u06cc\u062c\u062a\u200c\u0647\u0627",
+      "title": "ساخت manifest مشترک ویجت‌ها",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1162,7 +1162,7 @@
     },
     {
       "id": "task-wbs-042",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0648\u06cc\u062c\u062a\u200c\u0647\u0627\u06cc \u067e\u0627\u06cc\u0647",
+      "title": "پیاده‌سازی ویجت‌های پایه",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1177,7 +1177,7 @@
     },
     {
       "id": "task-wbs-043",
-      "title": "\u0627\u0635\u0644\u0627\u062d \u0631\u0646\u062f\u0631\u0631 + \u06a9\u0634 \u0631\u0646\u062f\u0631",
+      "title": "اصلاح رندرر + کش رندر",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "task-wbs-044",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u06a9\u0627\u0645\u067e\u0648\u0632\u06cc\u062a\u200c\u0647\u0627\u06cc \u062f\u0627\u0645\u0646\u0647",
+      "title": "پیاده‌سازی کامپوزیت‌های دامنه",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1207,7 +1207,7 @@
     },
     {
       "id": "task-wbs-045",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0627\u06a9\u0634\u0646\u200c\u0647\u0627\u06cc \u0627\u0645\u0646 \u0648\u06cc\u062c\u062a",
+      "title": "پیاده‌سازی اکشن‌های امن ویجت",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1222,7 +1222,7 @@
     },
     {
       "id": "task-wbs-050",
-      "title": "\u0628\u0631\u0631\u0633\u06cc \u0627\u0645\u06a9\u0627\u0646 \u0627\u062a\u0635\u0627\u0644 \u0631\u0633\u0645\u06cc OAuth/API \u0645\u062c\u0627\u0632",
+      "title": "بررسی امکان اتصال رسمی OAuth/API مجاز",
       "status": "DONE",
       "assigned_to": "ses_current_user",
       "reviewer": "ses_df88d54d1616ec2624ee42964e41a67c",
@@ -1237,7 +1237,7 @@
     },
     {
       "id": "task-wbs-051",
-      "title": "\u0633\u0627\u062e\u062a \u067e\u0627\u06cc\u067e\u200c\u0644\u0627\u06cc\u0646 \u062f\u0631\u06cc\u0627\u0641\u062a \u0648 \u0630\u062e\u06cc\u0631\u0647 \u067e\u0631\u0648\u0641\u0627\u06cc\u0644",
+      "title": "ساخت پایپ‌لاین دریافت و ذخیره پروفایل",
       "status": "NEEDS_QA",
       "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": null,
@@ -1253,7 +1253,7 @@
     },
     {
       "id": "task-wbs-052",
-      "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u06a9\u0634 \u0648 \u0645\u062d\u062f\u0648\u062f\u0633\u0627\u0632\u06cc \u0646\u0631\u062e",
+      "title": "پیاده‌سازی کش و محدودسازی نرخ",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1268,7 +1268,7 @@
     },
     {
       "id": "task-wbs-053",
-      "title": "\u0627\u062a\u0635\u0627\u0644 \u062f\u0627\u062f\u0647 \u0628\u0647 ATS + \u062d\u0630\u0641 \u062a\u06a9\u0631\u0627\u0631\u06cc",
+      "title": "اتصال داده به ATS + حذف تکراری",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1283,7 +1283,7 @@
     },
     {
       "id": "task-wbs-054",
-      "title": "\u062a\u0639\u0631\u06cc\u0641 \u0631\u0636\u0627\u06cc\u062a\u060c \u0646\u06af\u0647\u062f\u0627\u0631\u06cc \u0648 \u062d\u0630\u0641",
+      "title": "تعریف رضایت، نگهداری و حذف",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "task-wbs-060",
-      "title": "\u0633\u0627\u062e\u062a \u0648 \u0627\u0646\u062a\u0634\u0627\u0631 \u0641\u0631\u0627\u06cc\u0646\u062f\u0647\u0627 \u062f\u0631 Modeler",
+      "title": "ساخت و انتشار فرایندها در Modeler",
       "status": "DONE",
       "assigned_to": "ses_kilo_claim_2bc168ea",
       "reviewer": "ses_dc3af8025ffezX0rICWa9WRNHq",
@@ -1317,10 +1317,10 @@
     },
     {
       "id": "task-wbs-061",
-      "title": "\u062a\u0637\u0628\u06cc\u0642 \u0642\u0631\u0627\u0631\u062f\u0627\u062f API \u0628\u0627 \u0646\u0633\u062e\u0647 \u0646\u0635\u0628\u200c\u0634\u062f\u0647",
-      "status": "NEEDS_REVIEW",
+      "title": "تطبیق قرارداد API با نسخه نصب‌شده",
+      "status": "IN_REVIEW",
       "assigned_to": "ses_current_user",
-      "reviewer": null,
+      "reviewer": "ses_dc0dcfc6effeEwh8pE2tauagOt",
       "qa_engineer": "ses_dc47b34f2ffeeJSfXd2l9pcOGY",
       "stage_assigned_to": null,
       "attempts": 1,
@@ -1332,7 +1332,7 @@
     },
     {
       "id": "task-wbs-062",
-      "title": "\u0622\u0632\u0645\u0648\u0646 \u0627\u062a\u0635\u0627\u0644 \u0648\u0627\u0642\u0639\u06cc",
+      "title": "آزمون اتصال واقعی",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1347,7 +1347,7 @@
     },
     {
       "id": "task-wbs-063",
-      "title": "\u0622\u0645\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u0627\u0633\u062a\u0642\u0631\u0627\u0631 \u0648 \u0631\u0627\u0647\u0646\u0645\u0627\u06cc \u0639\u0645\u0644\u06cc\u0627\u062a\u06cc",
+      "title": "آماده‌سازی استقرار و راهنمای عملیاتی",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1362,7 +1362,7 @@
     },
     {
       "id": "task-wbs-070",
-      "title": "\u0622\u0632\u0645\u0648\u0646 \u0633\u0631\u062a\u0627\u0633\u0631\u06cc \u0645\u0633\u06cc\u0631\u0647\u0627\u06cc \u0627\u0635\u0644\u06cc",
+      "title": "آزمون سرتاسری مسیرهای اصلی",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1378,7 +1378,7 @@
     },
     {
       "id": "task-wbs-071",
-      "title": "\u0622\u0632\u0645\u0648\u0646 \u0627\u0645\u0646\u06cc\u062a\u06cc \u0627\u06a9\u0634\u0646\u200c\u0647\u0627\u060c \u0641\u0631\u0645\u200c\u0647\u0627\u060c \u062f\u0627\u062f\u0647\u200c\u0647\u0627",
+      "title": "آزمون امنیتی اکشن‌ها، فرم‌ها، داده‌ها",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1393,7 +1393,7 @@
     },
     {
       "id": "task-wbs-072",
-      "title": "\u0622\u0632\u0645\u0648\u0646 \u0628\u0627\u0631 \u067e\u0627\u06cc\u0647 SSE + \u0635\u0641 \u067e\u0631\u062f\u0627\u0632\u0634",
+      "title": "آزمون بار پایه SSE + صف پردازش",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1408,7 +1408,7 @@
     },
     {
       "id": "task-wbs-073",
-      "title": "\u0627\u0633\u062a\u0642\u0631\u0627\u0631\u060c \u0645\u0633\u062a\u0646\u062f\u0627\u062a \u062a\u062d\u0648\u06cc\u0644\u060c \u0622\u0645\u0648\u0632\u0634 \u06a9\u0627\u0631\u0628\u0631\u06cc",
+      "title": "استقرار، مستندات تحویل، آموزش کاربری",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
@@ -1424,7 +1424,7 @@
     },
     {
       "id": "task-wbs-074",
-      "title": "\u0628\u062f\u0647\u06cc \u0641\u0646\u06cc: \u067e\u06cc\u06a9\u0631\u0628\u0646\u062f\u06cc \u062a\u0648\u06a9\u0646 \u0648 \u0634\u0646\u0627\u0633\u0647\u200c\u0647\u0627\u06cc \u0641\u0631\u0622\u06cc\u0646\u062f ProcessMaker (client-provided)",
+      "title": "بدهی فنی: پیکربندی توکن و شناسه‌های فرآیند ProcessMaker (client-provided)",
       "status": "TODO",
       "assigned_to": null,
       "reviewer": null,
