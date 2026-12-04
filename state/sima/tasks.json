@@ -775,7 +775,7 @@
       "status": "NEEDS_QA",
       "assigned_to": "",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_dc0dcfc6effeEwh8pE2tauagOt",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
