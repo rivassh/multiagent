@@ -1617,3 +1617,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Fix: JobVisionSource::parse now extracts full_name from payload['profile']['full_name'/'name'] (and top-level name) in addition to personal_info, per QA root cause.
 - Expected: ProfileIngestionPipelineTest 6/6 (ingest+persist now stores 'John Doe'; changed-payload case now updates).
 - Verification: static review only (no php execution). QA to re-run vendor/bin/phpunit tests/Feature/ProfileIngestionPipelineTest.php.
+
+[DEFERRED] task-wbs-005 blockers moved to technical debt for later. Recorded by ses_dc0dcfc6effeEwh8pE2tauagOt at 2026-12-04T05:15:26Z.
