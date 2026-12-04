@@ -1254,12 +1254,12 @@
     {
       "id": "task-wbs-052",
       "title": "پیاده‌سازی کش و محدودسازی نرخ",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dbf131c50ffep4bFxdPt4JyCey",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Implement caching, rate limiting, scheduling.. Estimate: 2 person-days.",
       "depends_on": [
