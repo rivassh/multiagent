@@ -772,7 +772,7 @@
     {
       "id": "task-wbs-005",
       "title": "رفع موانع اجرایی اولیه",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_dc0dcfc6effeEwh8pE2tauagOt",
       "reviewer": null,
       "qa_engineer": "",
