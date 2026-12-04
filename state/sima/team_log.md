@@ -1619,3 +1619,10 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Verification: static review only (no php execution). QA to re-run vendor/bin/phpunit tests/Feature/ProfileIngestionPipelineTest.php.
 
 [DEFERRED] task-wbs-005 blockers moved to technical debt for later. Recorded by ses_dc0dcfc6effeEwh8pE2tauagOt at 2026-12-04T05:15:26Z.
+
+## [2026-12-04T12:08:14Z] review(task-wbs-051): APPROVED [status=DONE] by ses_dbf131c50ffep4bFxdPt4JyCey
+- PASS: ProfileIngestionPipelineTest 6/6 (24 assertions) via one-off sima-sima-test container (task branch 4af3034).
+- No regression: LinkedInProfileJsonAdapterTest + ProfileIngestionPipelineTest 13/13 (58 assertions); "preserves existing jobvision normalization" green.
+- Fix verified: JobVisionSource::parse maps full_name from profile.full_name/name; changed-payload update + unchanged-skip now correct.
+- Quality: source-agnostic CandidateSourceFactory, idempotent sha256 upsert by (external_id, source), per-item failure isolation, synthetic fixtures, no secrets. Test isolation: RefreshDatabase + sqlite :memory:.
+- Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=ses_dc0dcfc6effeEwh8pE2tauagOt, reviewer=ses_dbf131c50ffep4bFxdPt4JyCey.

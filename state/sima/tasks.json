@@ -1238,7 +1238,7 @@
     {
       "id": "task-wbs-051",
       "title": "ساخت پایپ‌لاین دریافت و ذخیره پروفایل",
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "assigned_to": "ses_dc7f0f0deffeiC54b415S2xLvB",
       "reviewer": "ses_dbf131c50ffep4bFxdPt4JyCey",
       "qa_engineer": "ses_dc0dcfc6effeEwh8pE2tauagOt",
