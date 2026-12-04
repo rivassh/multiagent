@@ -1257,7 +1257,7 @@
       "status": "NEEDS_QA",
       "assigned_to": "ses_dbf131c50ffep4bFxdPt4JyCey",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_dbdd84857ffe2wGYG6Bob2JOdC",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
