@@ -772,12 +772,12 @@
     {
       "id": "task-wbs-005",
       "title": "رفع موانع اجرایی اولیه",
-      "status": "NEEDS_QA",
-      "assigned_to": "",
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_dc0dcfc6effeEwh8pE2tauagOt",
       "reviewer": null,
       "qa_engineer": "",
       "stage_assigned_to": null,
-      "attempts": 1,
+      "attempts": 2,
       "last_error": null,
       "summary": "WBS task from plan: Remove initial execution blockers; make dev environment ready for subsequent phases.. Estimate: 1 person-days.",
       "depends_on": [
