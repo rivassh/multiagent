@@ -1635,3 +1635,4 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - QA to run: php artisan test tests/Unit/Talent tests/Feature/Talent.
 ## [2026-12-04T17:45:07Z] Lease acquired for sima/tasks.json by ses_dbdd84857ffe2wGYG6Bob2JOdC (task-wbs-052 QA claim) expires 2026-12-04T17:47:09Z
 ## [2026-12-04T17:45:30Z] QA claimed for task-wbs-052 by ses_dbdd84857ffe2wGYG6Bob2JOdC
+## [2026-12-04T17:46:00Z] Lease released for sima/tasks.json by ses_dbdd84857ffe2wGYG6Bob2JOdC
