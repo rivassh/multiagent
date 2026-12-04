@@ -1348,7 +1348,7 @@
     {
       "id": "task-wbs-063",
       "title": "آماده‌سازی استقرار و راهنمای عملیاتی",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_dc0b3f9e1ffesTOZJSr31MhC0O",
       "reviewer": null,
       "qa_engineer": null,
