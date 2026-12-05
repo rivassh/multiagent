@@ -1263,9 +1263,9 @@
     {
       "id": "task-wbs-052",
       "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u06a9\u0634 \u0648 \u0645\u062d\u062f\u0648\u062f\u0633\u0627\u0632\u06cc \u0646\u0631\u062e",
-      "status": "TODO",
+      "status": "IN_REVIEW",
       "assigned_to": null,
-      "reviewer": null,
+      "reviewer": "ses_kilo_review_wbs052",
       "qa_engineer": null,
       "stage_assigned_to": null,
       "attempts": 0,
@@ -1315,7 +1315,7 @@
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
-      "summary": "WBS task from plan: Create and publish needed ProcessMaker models.. Estimate: 2 person-days. Implementation complete: (1) Created database/processes/req1_hr_form.bpmn — REQ1 HR Form Submission process (Start → Review HR Form → End); (2) Created database/processes/req2_personnel_documents.bpmn — REQ2 Personnel Documents process (Start → Verify Document Checklist → Approve Personnel File → End); (3) Created docs/processmaker-models.md — process model documentation, config reference, deployment guide, variable definitions; (4) Created scripts/deploy-pm4-models.sh — BPMN model deployment script for ProcessMaker V4 API. Process models referenced in config/processmaker.php as process_ids.req1 and process_ids.req2. Code pushed to task/task-wbs-060 branch in SIMA project repo.",
+      "summary": "WBS task from plan: Create and publish needed ProcessMaker models.. Estimate: 2 person-days. Implementation complete: (1) Created database/processes/req1_hr_form.bpmn \u2014 REQ1 HR Form Submission process (Start \u2192 Review HR Form \u2192 End); (2) Created database/processes/req2_personnel_documents.bpmn \u2014 REQ2 Personnel Documents process (Start \u2192 Verify Document Checklist \u2192 Approve Personnel File \u2192 End); (3) Created docs/processmaker-models.md \u2014 process model documentation, config reference, deployment guide, variable definitions; (4) Created scripts/deploy-pm4-models.sh \u2014 BPMN model deployment script for ProcessMaker V4 API. Process models referenced in config/processmaker.php as process_ids.req1 and process_ids.req2. Code pushed to task/task-wbs-060 branch in SIMA project repo.",
       "depends_on": [
         "task-wbs-002"
       ]
