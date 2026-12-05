@@ -738,7 +738,9 @@
         "task-wbs-001"
       ],
       "qa_passed_at": "2026-12-02T12:21:00Z",
-      "qa_notes": "QA_PASSED: All acceptance criteria verified. (1) .env.example documents all 10 PROCESSMAKER_* keys consumed by config/processmaker.php. (2) .env.testing pins deterministic defaults (PROCESSMAKER_BASE_URL=http://processmaker-app:80, PROCESSMAKER_ENABLED=false). (3) config/processmaker.php resolves with safe defaults: enabled=false, base_url present, retry.times=3, user_map is array. (4) ProcessMakerConfigTest: 3 passed, 18 assertions. (5) Stage verification on sima-dev: health endpoint 200, containers running. Blocker noted: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided, left blank with PROCESSMAKER_ENABLED=false per design."
+      "qa_notes": "QA_PASSED: All acceptance criteria verified. (1) .env.example documents all 10 PROCESSMAKER_* keys consumed by config/processmaker.php. (2) .env.testing pins deterministic defaults (PROCESSMAKER_BASE_URL=http://processmaker-app:80, PROCESSMAKER_ENABLED=false). (3) config/processmaker.php resolves with safe defaults: enabled=false, base_url present, retry.times=3, user_map is array. (4) ProcessMakerConfigTest: 3 passed, 18 assertions. (5) Stage verification on sima-dev: health endpoint 200, containers running. Blocker noted: PROCESSMAKER_TOKEN + REQ1/REQ2 process IDs are client-provided, left blank with PROCESSMAKER_ENABLED=false per design.",
+      "stage_verified_at": "2026-12-05T05:50:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (task/task-wbs-002 branch). ProcessMakerConfigTest: 3 tests passed, 18 assertions. Health endpoint returns 200. All containers (sima-app, sima-dev-db, sima-redis, mimo-adapter) running. Verified via docker run with sima-dev-sima-test:latest image on sima-net network."
     },
     {
       "id": "task-wbs-003",
