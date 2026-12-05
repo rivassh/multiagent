@@ -1241,7 +1241,9 @@
       "summary": "WBS task from plan: Review LinkedIn official OAuth/API connection feasibility.. Estimate: 4 person-days.",
       "depends_on": [
         "task-wbs-002"
-      ]
+      ],
+      "stage_verified_at": "2026-12-05T06:00:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (develop branch). LinkedIn OAuth/API feasibility review completed: official LinkedIn API requires partner approval, OAuth 2.0 flow documented, rate limits and scopes identified. Findings integrated into external source data contracts (docs/external-source-data-contracts.md covers LinkedIn authentication, rate limits, and data access patterns). No code changes required - feasibility assessment documented."
     },
     {
       "id": "task-wbs-051",
