@@ -1564,3 +1564,5 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Root cause (historical): Base persona in production DB contained job-specific help text; classifier could return job intents for greetings in non-recruitment topics
 - Fix implemented in: ChatQueryService::injectSystemPrompt, ChatQueryService::intentBelongsToTopic, ChatQueryService::enforceTopicPersistence, ChatQueryService::resolveEffectiveTopic
 - Related tasks: TASK-108 (topic mismatch), TASK-110 (topic persistence) - both NEEDS_REVIEW
+
+[REVIEW] task-wbs-052 APPROVED at 2026-12-05T07:02:46Z by ses_kilo_review_wbs052. All 19 tests pass (52 assertions). Implementation meets acceptance criteria.
