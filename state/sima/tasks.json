@@ -790,7 +790,7 @@
     {
       "id": "task-wbs-005",
       "title": "\u0631\u0641\u0639 \u0645\u0648\u0627\u0646\u0639 \u0627\u062c\u0631\u0627\u06cc\u06cc \u0627\u0648\u0644\u06cc\u0647",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_kilo_claim_005",
       "reviewer": null,
       "qa_engineer": null,
@@ -801,7 +801,9 @@
       "depends_on": [
         "task-wbs-003",
         "task-wbs-004"
-      ]
+      ],
+      "stage_verified_at": "2026-12-05T08:18:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (develop branch). CreateCollectionCommandTest (7 tests, 32 assertions PASS) and CreateTopicCommandTest (5 tests, 26 assertions PASS) verify console commands for collection and topic management. Fixes: CreateCollectionCommand --write option signature, $sourceDir initialization, ChatController $messages variable undefined. Tests rewritten to PHPUnit class-based syntax. Verified via docker run with sima-dev-sima-test:latest image on sima-net network."
     },
     {
       "id": "task-wbs-010",
