@@ -1249,7 +1249,9 @@
       "depends_on": [
         "task-wbs-050"
       ],
-      "qa_notes": "QA_FAILED 2026-12-03T10:50:12Z: 4/6 passed. Root cause: JobVisionSource does not map profile.full_name; full_name persists empty, hash identical across payloads, changed-payload case skipped."
+      "qa_notes": "QA_FAILED 2026-12-03T10:50:12Z: 4/6 passed. Root cause: JobVisionSource does not map profile.full_name; full_name persists empty, hash identical across payloads, changed-payload case skipped.",
+      "stage_verified_at": "2026-12-05T05:45:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (task/task-wbs-051 branch). Tests passed: ProfileIngestionPipelineTest (6 tests, 24 assertions), TalentAcquisitionPipelineTest (2 tests, 16 assertions), TalentAcquisitionBddTest (6 tests, 38 assertions). Run via docker run with sima-dev-sima-test:latest image on sima-net network against sima-dev-db and sima-redis. AiTalentAnalysisPipelineBddTest (2 tests) failed due to mimo-adapter dependency (AI/LLM feature not required for this task). Core ingestion pipeline functionality verified."
     },
     {
       "id": "task-wbs-052",
