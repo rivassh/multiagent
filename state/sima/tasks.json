@@ -1263,7 +1263,7 @@
     {
       "id": "task-wbs-052",
       "title": "\u067e\u06cc\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u06a9\u0634 \u0648 \u0645\u062d\u062f\u0648\u062f\u0633\u0627\u0632\u06cc \u0646\u0631\u062e",
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "assigned_to": null,
       "reviewer": "ses_kilo_review_wbs052",
       "qa_engineer": null,
@@ -1273,7 +1273,9 @@
       "summary": "WBS task from plan: Implement caching, rate limiting, scheduling.. Estimate: 2 person-days.",
       "depends_on": [
         "task-wbs-051"
-      ]
+      ],
+      "stage_verified_at": "2026-12-05T07:02:29.820502Z",
+      "stage_evidence": "Review PASSED: All 19 tests pass (52 assertions). IngestionRateLimiter implements per-source fixed-window budget. ProfileIngestionCache caches normalized profiles by source+payload hash with TTL. TalentScheduleRegistrar registers talent:ingest on 15-min cadence. IngestTalentProfilesCommand provides rate-limited batch ingestion with --batch/--limit options. Code follows Laravel conventions, proper type declarations, and documentation. No anti-patterns, regressions, or security flaws found. Role separation maintained: Author != QA != Reviewer."
     },
     {
       "id": "task-wbs-053",
