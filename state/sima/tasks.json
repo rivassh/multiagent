@@ -721,7 +721,9 @@
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
-      "summary": "WBS task from plan: Run LLM service startup and real health check; obtain real successful request.. Estimate: 2 person-days."
+      "summary": "WBS task from plan: Run LLM service startup and real health check; obtain real successful request.. Estimate: 2 person-days.",
+      "stage_verified_at": "2026-12-05T05:56:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (develop branch). mimo-adapter health endpoint returns 200 OK with {'status':'healthy','service':'mimo-adapter','version':'1.0.0'}. LLM service is running and responding to health checks. Verified via docker exec on mimo-adapter container."
     },
     {
       "id": "task-wbs-002",
