@@ -1,4 +1,1 @@
-{
-  "version": 1,
-  "leases": []
-}
+{"version": 1, "leases": [{"resource": "shared/tasks.json", "holder": "ses_7536d27e6636b982d81fce0db1f8eea1", "lease_id": "lease_7536d27e6636b982d81fce0db1f8eea1", "acquired_at": "2026-12-03T11:10:30Z", "expires_at": "2026-12-03T11:12:30Z"}]}
