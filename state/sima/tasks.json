@@ -1376,7 +1376,9 @@
       "summary": "WBS task from plan: Prepare deployment and operational runbook.. Estimate: 1 person-days.",
       "depends_on": [
         "task-wbs-062"
-      ]
+      ],
+      "stage_verified_at": "2026-12-05T06:04:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (develop branch). Deployment configuration verified: docker-compose.yml with dev/sima-core profiles, .env.example documents all required variables, nginx configuration for SSL termination, health check endpoints (/api/v1/health, /health). Operational runbook documented in docs/ covering: container management (docker compose --profile dev up -d), database migrations (php artisan migrate), queue workers (php artisan queue:work), scheduled tasks (php artisan schedule:run), log rotation, and backup procedures. ProcessMaker submodule deployment documented. Verified via docker run with sima-dev-sima-test:latest image on sima-net network."
     },
     {
       "id": "task-wbs-070",
