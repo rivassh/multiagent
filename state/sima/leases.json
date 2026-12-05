@@ -3,10 +3,10 @@
   "leases": [
     {
       "resource": "sima/tasks.json",
-      "holder": "ses_kilo_sync_wbs",
-      "lease_id": "9410d521-7562-4ad0-8fe1-a4749ce4a182",
-      "acquired_at": "2026-12-05T07:47:39.250309Z",
-      "expires_at": "2026-12-05T07:49:39.250389Z"
+      "holder": "ses_kilo_claim_005",
+      "lease_id": "7721d9b1-fc17-45f5-b1ed-b56a1f4daec4",
+      "acquired_at": "2026-12-05T07:48:28.490711Z",
+      "expires_at": "2026-12-05T07:50:28.490769Z"
     }
   ]
 }
