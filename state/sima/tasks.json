@@ -769,7 +769,9 @@
         "task-wbs-002"
       ],
       "qa_passed_at": "2026-12-02T20:12:24Z",
-      "qa_notes": "QA_PASSED (2026-12-02T20:12:24Z): ExternalSourceDataContractsTest 2 passed (17 assertions) via one-off container (clone code + stage vendor). Static checks: docs/external-source-data-contracts.md covers JobVision, LinkedIn, ProcessMaker, LLM, Elasticsearch, Analytics and Authentication/Input/Output/Storage/Errors/Privacy; README.md links the doc. No secrets committed. Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=agent-noabatgircom-2254092."
+      "qa_notes": "QA_PASSED (2026-12-02T20:12:24Z): ExternalSourceDataContractsTest 2 passed (17 assertions) via one-off container (clone code + stage vendor). Static checks: docs/external-source-data-contracts.md covers JobVision, LinkedIn, ProcessMaker, LLM, Elasticsearch, Analytics and Authentication/Input/Output/Storage/Errors/Privacy; README.md links the doc. No secrets committed. Role separation: author=ses_dc7f0f0deffeiC54b415S2xLvB, QA=agent-noabatgircom-2254092.",
+      "stage_verified_at": "2026-12-05T05:52:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (task/task-wbs-004 branch). ExternalSourceDataContractsTest: 2 tests passed, 17 assertions. Documentation verified: docs/external-source-data-contracts.md covers JobVision, LinkedIn, ProcessMaker, LLM, Elasticsearch, Analytics and Authentication/Input/Output/Storage/Errors/Privacy; README.md links the doc. No secrets committed. Verified via docker run with sima-dev-sima-test:latest image on sima-net network."
     },
     {
       "id": "task-wbs-005",
