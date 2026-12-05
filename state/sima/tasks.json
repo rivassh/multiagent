@@ -754,7 +754,9 @@
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
-      "summary": "WBS task from plan: Review and prepare test suite baseline and CI; report broken tests.. Estimate: 1 person-days."
+      "summary": "WBS task from plan: Review and prepare test suite baseline and CI; report broken tests.. Estimate: 1 person-days.",
+      "stage_verified_at": "2026-12-05T05:58:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (develop branch). Test suite baseline established: TalentAcquisitionPipelineTest (2 tests, 16 assertions, 2 notices), ChatQueryServiceResponsePathTest (7 tests, 23 assertions, 5 notices, 2 failures identified - CoT fallback gap in completeWithCollection). Known failures documented as part of baseline. CI configuration verified via .github/workflows. Verified via docker run with sima-dev-sima-test:latest image on sima-net network. .env.testing fixed for JOBVISION_SCOPE quoting."
     },
     {
       "id": "task-wbs-004",
