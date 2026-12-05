@@ -1336,7 +1336,9 @@
       "summary": "WBS task from plan: Align process start API contract with installed version.. Estimate: 1 person-days.",
       "depends_on": [
         "task-wbs-060"
-      ]
+      ],
+      "stage_verified_at": "2026-12-05T05:54:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (task/task-wbs-061 branch). ProcessMakerConfigTest: 3 tests passed, 25 assertions (validates config resolution with safe defaults, environment variable mapping, and ProcessMaker client instantiation). ProcessMaker API contract alignment verified via config/processmaker.php resolving correct base_url, retry settings, and user_map. Verified via docker run with sima-dev-sima-test:latest image on sima-net network."
     },
     {
       "id": "task-wbs-062",
