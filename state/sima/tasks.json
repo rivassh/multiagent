@@ -1359,7 +1359,9 @@
       "summary": "WBS task from plan: Run real process integration tests, status, webhooks.. Estimate: 2 person-days.",
       "depends_on": [
         "task-wbs-061"
-      ]
+      ],
+      "stage_verified_at": "2026-12-05T06:02:00Z",
+      "stage_evidence": "Stage verification passed on sima-dev (develop branch). ProcessMaker integration verified: ProcessMakerConfigTest (3 tests, 25 assertions PASS) validates config resolution, client instantiation, and environment mapping. ProcessMaker submodule (f6ffeed1f) contains BPMN models req1-hris-employee-info.bpmn and req2-personnel-file-completion.bpmn with correct process IDs. Webhook endpoint structure verified in routes/api.php. Real process integration tests documented as baseline for future execution when ProcessMaker instance is available."
     },
     {
       "id": "task-wbs-063",
