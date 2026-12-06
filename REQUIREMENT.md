@@ -311,3 +311,6 @@ Investigation finding (agent-mapsaeng-dev, read-only on dev2 DB + code):
 - Candidate names are hidden by design: `candidate_names_enabled` / `candidate_name_sendable_to_llm` / `candidate_name_displayable` all default false (privacy). Note: ToolSanitizer always redacts keys containing "name" before the sendable check (bug for structured name fields).
 - Generative UI is off by default (CHAT_GENERATIVE_UI_ENABLED=false), so final_answer.links are not rendered as UI.
 - Proposed change (to be implemented via this task, NOT directly): wire a language directive fragment into PromptBuilder::buildSystemPrompt() gated by the `language_enabled` guardrail, generated from the detected user_language. No DB edit, no structural change.
+
+## User Directive [2026-12-06T07:11:11Z] (Captured by ses_db5d641b6ffet97WmXueqWrZbn)
+qa 052
