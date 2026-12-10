@@ -27,14 +27,13 @@ MAX_RETRIES=10
 BACKOFF_BASE_SECONDS=2
 BACKOFF_MAX_SECONDS=30
 
-# Identity: prefer YOUR_ID env, then YOUR_ID file, then a generated id.
+# Identity: env, then kilo current session, then YOUR_ID file. Never fabricate.
 YOUR_ID="${YOUR_ID:-}"
+if [ -z "$YOUR_ID" ] && command -v kilo >/dev/null 2>&1; then YOUR_ID="$(kilo session list --json 2>/dev/null | jq -r '.[0].id // empty')"; fi
 if [ -z "$YOUR_ID" ] && [ -f "$REPO_ROOT/YOUR_ID" ]; then
   YOUR_ID="$(cat "$REPO_ROOT/YOUR_ID")"
 fi
-if [ -z "$YOUR_ID" ]; then
-  YOUR_ID="dispatch-$(whoami)-$(hostname)-$$"
-fi
+case "$YOUR_ID" in ses_*) ;; *) echo "ERROR: YOUR_ID must be a real ses_* session id (AGENTS.md Identity). Got: '$YOUR_ID'" >&2; exit 1;; esac
 
 # Agent runtime: mimo-safe wrapper (memory-limited) by default.
 AGENT_RUNNER="${AGENT_RUNNER:-mimo-safe mimo run}"

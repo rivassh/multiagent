@@ -4,7 +4,10 @@
 
 set -e
 
-YOUR_ID="agent-noabatgircom-2254092"
+YOUR_ID="${YOUR_ID:-}"
+if [ -z "$YOUR_ID" ] && command -v kilo >/dev/null 2>&1; then YOUR_ID="$(kilo session list --json 2>/dev/null | jq -r '.[0].id // empty')"; fi
+if [ -z "$YOUR_ID" ] && [ -f YOUR_ID ]; then YOUR_ID="$(cat YOUR_ID)"; fi
+case "$YOUR_ID" in ses_*) ;; *) echo "ERROR: YOUR_ID must be a real ses_* session id (AGENTS.md Identity). Got: '$YOUR_ID'" >&2; exit 1;; esac
 COORDINATION_BRANCH="master"
 SCOPE="${1:-global}"
 
