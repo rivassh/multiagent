@@ -780,14 +780,16 @@
     {
       "id": "task-wbs-005",
       "title": "\u0631\u0641\u0639 \u0645\u0648\u0627\u0646\u0639 \u0627\u062c\u0631\u0627\u06cc\u06cc \u0627\u0648\u0644\u06cc\u0647",
-      "status": "NEEDS_QA",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_dc0dcfc6effeEwh8pE2tauagOt",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_da10166d0ffeBXtp5tB34tgA40",
       "stage_assigned_to": null,
       "attempts": 2,
       "last_error": null,
       "summary": "WBS task from plan: Remove initial execution blockers; make dev environment ready for subsequent phases.. Estimate: 1 person-days.",
+      "qa_passed_at": "2026-12-10T08:16:00Z",
+      "qa_notes": "QA_PASSED by ses_da10166d0ffeBXtp5tB34tgA40: no hardcoded /opt/multiagent in zero_phase_roadmap_synthesis_test.py (portable Path resolution); test_baseline_runner.py 6/6 OK exit 0; commit 340d132 diff sound. SIMA phpunit blocked by missing L5Swagger\\Generator in local env (bootstrap error, not diff failure) — re-verify during review/stage.",
       "depends_on": [
         "task-wbs-003",
         "task-wbs-004"
@@ -1459,6 +1461,19 @@
       "technical_debt": true,
       "debt_category": "configuration",
       "debt_source_task": "task-wbs-002"
+    },
+    {
+      "id": "TASK-214",
+      "title": "Plan: resolve stage/env ambiguity (.env runtime SSOT vs tasks.json historical evidence)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "Planning task. Produce a plan fixing the recurring mix-up: .env is current-machine runtime SSOT (stage/template paths resolved at claim time); tasks.json stage_evidence is historical audit text from a previous performer/machine and must never be reused as current config; .env.example is template-only. Plan must cover: claim-time stage resolution + recording machine/branch/commit/path in evidence, scripts (get-project-key, setup-project-clone, deploy-to-stage, run-stage-tests) reading .env only, reviewer rule to re-resolve stage from current .env and re-verify evidence claims, and a validator warning when evidence paths diverge from current SIMA_STAGE_PATH. Deliverable: plan file under .kilo/plans/ approved by user or non-author reviewer; implementation tasks created from it.",
+      "depends_on": []
     }
   ]
 }

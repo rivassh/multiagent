@@ -1647,4 +1647,6 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - [STALE-CLAIM RESET] task-wbs-005 QA claim ses_dc0b3f9e1ffesTOZJSr31MhC0O (Dec 03, no verdict) reset to qa_engineer=null; fresh QA session must claim (status NEEDS_QA).
 - [STALE-CLAIM RESET] task-wbs-052 review claim ses_db5d641b6ffet97WmXueqWrZbn (Dec 06, no verdict, QA already PASSED) reset to reviewer=null; fresh reviewer session must claim (status IN_REVIEW).
 - [IDENTITY CORRECTION] Earlier entries today used fabricated ids (agent-kilo-impl-20261210 and derived qa/reviewer variants) in lease commits 6c6e882/1a2db10. Real YOUR_ID for this session is ses_da1956ff9ffegczccpuRC3xBjN (per AGENTS.md: kilo session list). Fabricated ids are invalid; claims above reset to null. History not rewritten (append-only).
+- [2026-12-10T08:16:00Z] qa(task-wbs-005): PASSED [status=NEEDS_REVIEW] by ses_da10166d0ffeBXtp5tB34tgA40 — baseline runner 6/6 OK, no hardcoded /opt/multiagent, 340d132 diff sound; SIMA phpunit env-blocked (L5Swagger missing), re-verify at review/stage. Role separation: author=ses_dc0dcfc6effeEwh8pE2tauagOt.
+- [2026-12-10T08:35:00Z] TASK-214 registered by ses_da1956ff9ffegczccpuRC3xBjN: planning task to resolve stage/env ambiguity (.env runtime SSOT vs historical tasks.json evidence vs .env.example template).
 
