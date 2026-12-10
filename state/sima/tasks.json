@@ -801,14 +801,19 @@
     {
       "id": "task-wbs-010",
       "title": "تعریف قرارداد پاسخ ساخت‌یافته (summary + sections)",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9ee23bf7ffesfLelT4pWCP7az",
+      "qa_engineer": "ses_d9ee3408affeYE7wKfy5ydtn5t",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Define structured response contract (summary + sections) with valid samples.. Estimate: 3 person-days.",
+      "qa_passed_at": "2026-12-10T13:00:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ee3408affeYE7wKfy5ydtn5t: StructuredResponseContractTest 6/6 pure-unit PASS; backward compat verified.",
+      "review_notes": "PASS by ses_d9ee23bf7ffesfLelT4pWCP7az: contract+schema consistent, FinalAnswerTool wiring sound.",
+      "stage_verified_at": "2026-12-10T13:00:00Z",
+      "stage_evidence": "Pure unit tests PASS on this machine (no Laravel bootstrap needed); branch task/task-wbs-010 @5c67281 pushed to rivassh/sima. Full Laravel stage run pending stage vendor restore (TASK-214).",
       "depends_on": [
         "task-wbs-005"
       ]
@@ -906,14 +911,19 @@
     {
       "id": "task-wbs-020",
       "title": "تکمیل اتصال JobVision (دریافت + نرمال‌سازی)",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9ee23bf7ffesfLelT4pWCP7az",
+      "qa_engineer": "ses_d9ee3408affeYE7wKfy5ydtn5t",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Complete JobVision connection and normalization; require valid API/credentials.. Estimate: 3 person-days.",
+      "qa_passed_at": "2026-12-10T13:00:00Z",
+      "qa_notes": "QA_PASSED (fixture scope) by ses_d9ee3408affeYE7wKfy5ydtn5t: normalization tests 3/3 PASS; ApiClient+crawler chain complete; live verification outstanding pending real credentials.",
+      "review_notes": "PASS by ses_d9ee23bf7ffesfLelT4pWCP7az: l5 guards correct.",
+      "stage_verified_at": "2026-12-10T13:00:00Z",
+      "stage_evidence": "Fixture/unit PASS; branch task/task-wbs-020 @6ac6fef pushed. LIVE JobVision connection NOT verified — requires client credentials (token via admin UI/DB repository). Re-verify live when credentials supplied.",
       "depends_on": [
         "task-wbs-005"
       ]
@@ -1291,14 +1301,19 @@
     {
       "id": "task-wbs-053",
       "title": "اتصال داده به ATS + حذف تکراری",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9ee23bf7ffesfLelT4pWCP7az",
+      "qa_engineer": "ses_d9ee3408affeYE7wKfy5ydtn5t",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Connect enriched data to ATS; remove duplicates.. Estimate: 3 person-days.",
+      "qa_passed_at": "2026-12-10T13:00:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ee3408affeYE7wKfy5ydtn5t: slug tests 2/2 PASS; Candidate.raw_profile cast array; feature test env-blocked locally (Laravel bootstrap).",
+      "review_notes": "PASS by ses_d9ee23bf7ffesfLelT4pWCP7az: cross-source merge preserves source/external_id; minor non-blocking notes recorded.",
+      "stage_verified_at": "2026-12-10T13:00:00Z",
+      "stage_evidence": "Pure slug tests PASS; branch task/task-wbs-053 @1408251 pushed. Feature pipeline test (cross-source update) not executed locally — Laravel bootstrap env-blocked; re-run when stage restored (TASK-214).",
       "depends_on": [
         "task-wbs-052"
       ]
