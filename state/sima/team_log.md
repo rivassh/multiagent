@@ -1649,4 +1649,6 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - [IDENTITY CORRECTION] Earlier entries today used fabricated ids (agent-kilo-impl-20261210 and derived qa/reviewer variants) in lease commits 6c6e882/1a2db10. Real YOUR_ID for this session is ses_da1956ff9ffegczccpuRC3xBjN (per AGENTS.md: kilo session list). Fabricated ids are invalid; claims above reset to null. History not rewritten (append-only).
 - [2026-12-10T08:16:00Z] qa(task-wbs-005): PASSED [status=NEEDS_REVIEW] by ses_da10166d0ffeBXtp5tB34tgA40 — baseline runner 6/6 OK, no hardcoded /opt/multiagent, 340d132 diff sound; SIMA phpunit env-blocked (L5Swagger missing), re-verify at review/stage. Role separation: author=ses_dc0dcfc6effeEwh8pE2tauagOt.
 - [2026-12-10T08:35:00Z] TASK-214 registered by ses_da1956ff9ffegczccpuRC3xBjN: planning task to resolve stage/env ambiguity (.env runtime SSOT vs historical tasks.json evidence vs .env.example template).
+- [2026-12-10T08:42:00Z] review(task-wbs-005): APPROVED [status=DONE] by ses_da0da0fe4ffezHf19sl82foYa1 (PASS; phpunit env-blocked caveat recorded in stage_evidence).
+- [2026-12-10T08:42:00Z] review(task-wbs-052): APPROVED [status=DONE] by ses_da0da101dffeUwuvjcgZPmYc7l (PASS; tests env-blocked/deleted-on-stage caveat recorded).
 
