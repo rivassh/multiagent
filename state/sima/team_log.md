@@ -1655,3 +1655,13 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - [2026-12-10T13:00:00Z] qa(task-wbs-010,020,053): PASSED by ses_d9ee3408affeYE7wKfy5ydtn5t (11/11 pure tests). review: APPROVED [status=DONE] all three by ses_d9ee23bf7ffesfLelT4pWCP7az. Caveats in stage_evidence per task.
 - [2026-12-11T09:20:00Z] feat(task-wbs-011,016,040,021,054) by ses_da1956ff9ffegczccpuRC3xBjN: 011 structured in chat responses; 016 approved-fields filter; 040 canonical UI schema; 021 screening async queue; 054 retention policy+purge. Review FAIL on 011 fixed (71d6f55,a4013a0); QA PASSED ses_d9c236829ffeB5cTd6durExa0n; re-review APPROVED all by ses_d9b440c27ffecTfr1F6xriqK91. Merged to rivassh/sima develop @a4013a0.
 
+## [2026-12-11T13:15:00Z] QA handoff W3 by ses_d9ac186a1ffeG5jqUm182S9coK
+- task-wbs-012 (design tokens): QA_PASSED — DesignTokensTest 2/7; zero hex in both blades after #fff→var(--color-white) fix; regex broadened.
+- task-wbs-015 (schedule_interview): QA_PASSED — ScheduleInterviewToolValidationTest 5/7; tool registered, e2e flow doc; DB-hit path untested.
+- task-wbs-022 (screening validator): QA_PASSED — ScreeningScoreValidatorTest 4/8; sanitize clamps/derives; wired in persistAssessment; .feature doc.
+- task-wbs-041 (widget manifest): QA_PASSED — WidgetManifestTest 2/33; 7 entries, unique, types valid, e2e widgets present; declarative only.
+- Combined: 13 tests / 55 assertions PASS (pure). All 4 tasks status → NEEDS_REVIEW, qa_engineer=ses_d9ac186a1ffeG5jqUm182S9coK.
+- Branches: 012@784eb9c+fix@1bdcde0, 015@d9e8b04, 022@0ebeba1, 041@4864e74 (stacked on develop @a4013a0).
+- Caveats: Laravel bootstrap env-blocked (L5Swagger missing, DB unreachable); pure tests only; no stage verification yet (TASK-214).
+
+

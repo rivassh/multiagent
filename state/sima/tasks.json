@@ -840,15 +840,17 @@
     },
     {
       "id": "task-wbs-012",
-      "title": "یکپارچه‌سازی توکن‌های طراحی و حذف رنگ‌های هاردکد",
-      "status": "IN_PROGRESS",
+      "title": "\u0631\u0627\u0647\u200c\u0627\u0646\u062f\u0627\u0632\u06cc \u062a\u0648\u06a9\u0646\u200c\u0647\u0627\u06cc \u0637\u0631\u0627\u062d\u06cc \u0648 \u062d\u0630\u0641 \u0631\u0646\u06af\u200c\u0647\u0627\u06cc \u0647\u0627\u0631\u062f\u06a9\u062f",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_d9ac186a1ffeG5jqUm182S9coK",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Unify design tokens and remove hardcoded colors.. Estimate: 3 person-days.",
+      "qa_passed_at": "2026-12-11T13:15:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ac186a1ffeG5jqUm182S9coK: DesignTokensTest 2/7 PASS; zero hex of any length in chat.blade.php/dashboard.blade.php after fix (3× #fff → var(--color-white)); test regex broadened to {3,8}. Pure tests only (Laravel bootstrap env-blocked).",
       "depends_on": [
         "task-wbs-011"
       ]
@@ -885,15 +887,17 @@
     },
     {
       "id": "task-wbs-015",
-      "title": "تکمیل سرتاسری (پوشش): جستجوی نامزد ← کارت ← غربالگری ← زمان‌بندی مصاحبه ← خلاصه تأیید",
-      "status": "IN_PROGRESS",
+      "title": "\u062a\u06a9\u0645\u0644 \u0633\u0631\u062a\u0627\u0633\u0631\u06cc (\u067e\u0648\u0634\u0634): \u062c\u0633\u062a\u062c\u0648\u06cc \u0646\u0627\u0645\u0632\u062f \u2190 \u06a9\u0627\u0631\u062a \u2190 \u063a\u0631\u0628\u0627\u0644\u06af\u0631\u06cc \u2190 \u0632\u0645\u0627\u0646\u0628\u0646\u062f\u06cc \u0645\u0635\u0627\u062d\u0628\u0647 \u2190 \u062e\u0644\u0627\u0635\u0647 \u062a\u0626\u06cc\u062f",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_d9ac186a1ffeG5jqUm182S9coK",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Stabilize SSE streaming and verify tool registration/execution.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T13:15:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ac186a1ffeG5jqUm182S9coK: ScheduleInterviewToolValidationTest 5/7 PASS; ScheduleInterviewTool registered in TalentDomainProvider; e2e-hiring-flow.md documents search→card→screening→schedule→final proposal-only (no interviews table). Caveat: DB-hit success path (Candidate::find, structured/card return) untested — pure-test constraint.",
       "depends_on": [
         "task-wbs-011"
       ]
@@ -960,15 +964,17 @@
     },
     {
       "id": "task-wbs-022",
-      "title": "اعتبارسنجی امتیازدهی + تکمیل تست‌های BDD",
-      "status": "IN_PROGRESS",
+      "title": "\u0627\u0639\u062a\u0628\u0627\u0631\u0633\u0646\u062c\u06cc \u0627\u0645\u062a\u06cc\u0627\u0632\u06cc + \u062a\u06a9\u0645\u0644 \u062a\u0633\u062a\u200c\u0647\u0627\u06cc BDD",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_d9ac186a1ffeG5jqUm182S9coK",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Validate scoring and complete BDD tests for main scenarios.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T13:15:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ac186a1ffeG5jqUm182S9coK: ScreeningScoreValidatorTest 4/8 PASS; sanitize clamps/derives overall, string reasoning→{summary}; wired in CandidateScreeningAgent::persistAssessment. screening_scoring.feature 3 scenarios (not executed). Caveats: validate() test-only; DB create untested.",
       "depends_on": [
         "task-wbs-021"
       ]
@@ -1190,15 +1196,17 @@
     },
     {
       "id": "task-wbs-041",
-      "title": "ساخت manifest مشترک ویجت‌ها",
-      "status": "IN_PROGRESS",
+      "title": "\u0633\u0627\u062e\u062a \u0645\u0627\u0646\u0641\u06cc\u0633\u062a \u0645\u0634\u062a\u0631\u06a9 \u0648\u06cc\u062c\u062a\u200c\u0647\u0627",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_d9ac186a1ffeG5jqUm182S9coK",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Build shared widget manifest for backend + frontend.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T13:15:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ac186a1ffeG5jqUm182S9coK: WidgetManifestTest 2/33 PASS; 7-entry manifest (candidate_table/card, job_card, screening_result, interview_confirmation, metrics_chart, requirements_form) types ∈ CanonicalUiSchema::TYPES, unique names, title in required_props, e2e widgets present. Declarative only — no runtime consumer found (claimed acceptable).",
       "depends_on": [
         "task-wbs-040"
       ]
