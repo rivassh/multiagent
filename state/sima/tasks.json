@@ -821,14 +821,19 @@
     {
       "id": "task-wbs-011",
       "title": "پیاده‌سازی قرارداد پاسخ در سرویس چت + ابزار پاسخ نهایی",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9b440c27ffecTfr1F6xriqK91",
+      "qa_engineer": "ses_d9c236829ffeB5cTd6durExa0n",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Implement structured response contract in chat service and final answer tool.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T08:30:00Z",
+      "qa_notes": "QA_PASSED by ses_d9c236829ffeB5cTd6durExa0n: 14/14 pure tests pass.",
+      "review_notes": "Initial review FAIL (dead plumbing in streaming branch, raw-text sanitizer risk); fixed in 71d6f55+a4013a0 (main path from sanitized text, empty-summary fallback); re-review PASS by ses_d9b440c27ffecTfr1F6xriqK91.",
+      "stage_verified_at": "2026-12-11T09:20:00Z",
+      "stage_evidence": "develop @a4013a0; pure tests PASS; Laravel stage run pending vendor restore (TASK-214). Streaming paths do not emit structured yet (follow-up).",
       "depends_on": [
         "task-wbs-010"
       ]
@@ -896,14 +901,19 @@
     {
       "id": "task-wbs-016",
       "title": "تکمیل ابزار فیلتر مجموعه داده",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9b440c27ffecTfr1F6xriqK91",
+      "qa_engineer": "ses_d9c236829ffeB5cTd6durExa0n",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Complete data collection filter tool limited to approved fields with tests.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T08:30:00Z",
+      "qa_notes": "QA_PASSED by ses_d9c236829ffeB5cTd6durExa0n: approved-fields tests 3/3.",
+      "review_notes": "PASS (ses_d9ba3549dffeY5TsE9Fqik0lZR initial; re-review ses_d9b440c27ffecTfr1F6xriqK91).",
+      "stage_verified_at": "2026-12-11T09:20:00Z",
+      "stage_evidence": "develop @a4013a0; pure tests PASS.",
       "depends_on": [
         "task-wbs-010"
       ]
@@ -931,14 +941,19 @@
     {
       "id": "task-wbs-021",
       "title": "اتصال عامل غربالگری به صف + مدل زبانی واقعی",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9b440c27ffecTfr1F6xriqK91",
+      "qa_engineer": "ses_d9c236829ffeB5cTd6durExa0n",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Connect screening agent to pipeline with real language model.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T08:30:00Z",
+      "qa_notes": "QA_PASSED by ses_d9c236829ffeB5cTd6durExa0n: syntax+config verified; async default off.",
+      "review_notes": "PASS; dispatch-failure FAILED marking fixed in 71d6f55, re-review PASS ses_d9b440c27ffecTfr1F6xriqK91. Real-LLM live run pending mimo/offline SLM (Phase 2).",
+      "stage_verified_at": "2026-12-11T09:20:00Z",
+      "stage_evidence": "develop @a4013a0; SCREENING_ASYNC=false default (zero behavior change); live LLM screening not exercised locally.",
       "depends_on": [
         "task-wbs-020"
       ]
@@ -1156,14 +1171,19 @@
     {
       "id": "task-wbs-040",
       "title": "تعریف اسکیمای کانونی + اعتبارسنجی JSON",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9b440c27ffecTfr1F6xriqK91",
+      "qa_engineer": "ses_d9c236829ffeB5cTd6durExa0n",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Define canonical schema + JSON schema validation (schema_version, type, props, children, actions, data).. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T08:30:00Z",
+      "qa_notes": "QA_PASSED by ses_d9c236829ffeB5cTd6durExa0n: CanonicalUiSchemaTest 4/4.",
+      "review_notes": "PASS; empty-title fallback fixed in 71d6f55, re-review PASS ses_d9b440c27ffecTfr1F6xriqK91. Note: validate() not yet called in production path.",
+      "stage_verified_at": "2026-12-11T09:20:00Z",
+      "stage_evidence": "develop @a4013a0; pure tests PASS.",
       "depends_on": [
         "task-wbs-010"
       ]
@@ -1321,14 +1341,19 @@
     {
       "id": "task-wbs-054",
       "title": "تعریف رضایت، نگهداری و حذف",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
-      "reviewer": null,
-      "qa_engineer": null,
+      "reviewer": "ses_d9b440c27ffecTfr1F6xriqK91",
+      "qa_engineer": "ses_d9c236829ffeB5cTd6durExa0n",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Define retention/disposal policies; privacy policy alignment.. Estimate: 2 person-days.",
+      "qa_passed_at": "2026-12-11T08:30:00Z",
+      "qa_notes": "QA_PASSED by ses_d9c236829ffeB5cTd6durExa0n: RetentionConfigTest pass.",
+      "review_notes": "PASS (define-policy scope; --execute path untested, no chunking — recorded follow-ups).",
+      "stage_verified_at": "2026-12-11T09:20:00Z",
+      "stage_evidence": "develop @a4013a0; purge command dry-run default, not executed against DB locally.",
       "depends_on": [
         "task-wbs-053"
       ]
