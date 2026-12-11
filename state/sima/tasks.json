@@ -853,12 +853,12 @@
     {
       "id": "task-wbs-013",
       "title": "مهاجرت صفحات/کامپوننت‌ها به توکن‌های مشترک",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_d99c2112fffeRLGYysP8sqdO8i",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Migrate chat, management, HR and Kanban pages to shared tokens.. Estimate: 2 person-days.",
       "depends_on": [
