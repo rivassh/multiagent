@@ -915,7 +915,7 @@
     {
       "id": "task-wbs-020",
       "title": "تکمیل اتصال JobVision (دریافت + نرمال‌سازی)",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
       "reviewer": null,
       "qa_engineer": null,

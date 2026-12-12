@@ -1636,3 +1636,16 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Starting point: develop@55161a1 already contains prior partial work 6ac6fef (JobVisionSource normalization tests + l5-swagger guard); remote task/task-wbs-020 was never handed off.
 - Audit finding: tests/Unit/Talent/JobVisionSourceNormalizationTest passes (3 tests), but JobVisionApiClient builds requests with base https://employerapi.jobvision.ir/api/v1.0 plus leading-slash paths, and Guzzle drops the base path (verified: /JobPost/GetListOfJobPosts -> https://employerapi.jobvision.ir/JobPost/GetListOfJobPosts), so live calls would 404. JobVisionResponseNormalizer also leaks nested city/employmentType objects into scalar columns.
 - Plan: TDD fixture tests for request URLs + credential preflight, fix client base-path handling (configurable base_url), normalize nested objects; live JobVision verification remains blocked-external until real credentials exist (per sequencing plan line 89).
+
+## [2026-12-12T06:52:07Z] handoff task-wbs-020 (Dev -> QA) by ses_29a06de3782923a73e674a10c9022a15
+- Branch: task/task-wbs-020 @ af83fb4, pushed to origin (based on develop@55161a1, fast-forward from prior remote tip 6ac6fef).
+- Changes:
+  - JobVisionApiClient: removed hardcoded `/api/v1.0` base; requests now use `Http::baseUrl(config('services.jobvision.base_url'))` with versioned paths. CV download corrected to `/api/v2.0/Cv/DownloadPersonalCV` (previously double-prefixed `api/v1.0/v2.0/...`).
+  - JobVisionResponseNormalizer: `scalarOf()` flattens nested label objects (city, employmentType, status, title, company) so arrays never reach scalar DB columns.
+  - Credential fail-fast retained and now covered: both JobVisionApiClient and legacy JobVisionClient throw JobVisionTokenExpiredException before any HTTP call when credentials are absent.
+- Tests (TDD Red -> Green):
+  - tests/Unit/Talent/JobVisionApiClientConnectionTest.php (5 tests): v1 job-list URL, configured base_url honored, CV v2 URL, no-credential fail-fast for both clients.
+  - tests/Unit/Chat/JobVisionResponseNormalizerTest.php (4 tests): aliased payload -> scalar columns, nested object flattening, skill cleanup, empty payload.
+  - Regression (tests/Unit/Talent + tests/Unit/Chat + token refresher/command + Feature/JobVisionTokenRecoveryTest): OK (62 tests, 152 assertions).
+- Blocked-external: live JobVision fetch/normalization against the real API cannot be verified in this environment; fixtures validate URL/normalization contracts only. Per sequencing plan, do not mark DONE on mocked evidence alone — live check needs real credentials on stage.
+- Awaiting QA. Author != QA != Reviewer: QA/review must be claimed by other sessions.
