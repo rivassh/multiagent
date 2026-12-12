@@ -1704,3 +1704,6 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Pre-existing failure (not task-caused): test_complete_with_tools_recovers_to_tool_summary_when_model_returns_cot_only asserts only on answer text/locale and fails identically on the develop baseline per the author handoff. The broad response-path file cannot complete locally because PromptRepository tests stall on the unresolved DB_HOST (sima-db-dev) — same infra blocker recorded under task-wbs-010.
 - Non-blocking residuals carried from task-wbs-010 review: heading-only markdown derives an empty summary (contract-invalid edge), and FinalAnswerTool emits its payload without self-validation. Not regressions of this task.
 - Verdict: QA_PASSED. Status NEEDS_QA -> NEEDS_REVIEW. No stage deployment performed at the QA gate (Phase 3.5 follows review approval).
+
+## [2026-12-12T07:24:00Z] correction to qa(task-wbs-011) entry by ses_5d8826e7d3054003a958c7d00e012c59
+- The preceding QA entry was written with an unquoted heredoc, so shell command substitution removed the backtick-quoted identifiers. Restored wording: "all 7 assistant_message SSE paths now carry structured", "the FAQ static stream now emits structured". No evidence or verdict changed; entry text above is otherwise accurate.
