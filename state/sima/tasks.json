@@ -808,7 +808,7 @@
     {
       "id": "task-wbs-010",
       "title": "تعریف قرارداد پاسخ ساختاریافته (summary + sections)",
-      "status": "IN_REVIEW",
+      "status": "DONE",
       "assigned_to": "ses_d978c0eb0ffeGzeVMCKlugXSBK",
       "reviewer": "ses_29a06de3782923a73e674a10c9022a15",
       "qa_engineer": "ses_d9760d4a2ffeujVQea4yc8vuU5",
