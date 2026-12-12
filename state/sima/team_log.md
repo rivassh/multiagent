@@ -1690,3 +1690,17 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Audit only: pre-wipe 012 was NEEDS_REVIEW with QA PASSED by ses_d9ac186a1ffeG5jqUm182S9coK (DesignTokensTest 2/7; zero hex of any length in chat.blade.php/dashboard.blade.php after 3x #fff -> var(--color-white); pure tests only, Laravel bootstrap env-blocked).
 - Code location: 784eb9c on origin/task/task-wbs-012; later fix 1bdcde0 lives only on the stacked origin/task/task-wbs-041 tip (1bdcde0 -> 041 -> 022 -> 015 -> 012 -> a4013a0). Neither is merged to develop. Do not merge the stacked branch.
 - Unblock path: a different session claims and passes QA on 011 (task/task-wbs-011@0cf3ed3) -> 011 DONE; then 012 can be claimed and its commits isolated onto develop.
+
+## [2026-12-12T07:20:14Z] qa(task-wbs-011): PASSED [status=NEEDS_REVIEW] by ses_5d8826e7d3054003a958c7d00e012c59
+- Reviewed projects/sima origin/task/task-wbs-011 @ 0cf3ed3e2875401f0e608bece8ce37375077969e (merge of b026de5 + 0b638e0; tree identical to b026de5), isolated QA worktree /home/hamid/sima-wbs011-qa, delta vs origin/develop = 6 files, +225/-1.
+- Role separation holds: author=ses_29a06de3782923a73e674a10c9022a15, qa=ses_5d8826e7d3054003a958c7d00e012c59, reviewer=null (left for a different session).
+- Contract coverage verified: all 7  SSE paths in ChatQueryService now carry  (summary/sections/sources/links) via structuredEventPayload(); the completeWithTools terminal path passes final_answer sources+links; the FAQ static stream (ChatController::streamStaticResponse) now emits ; non-streaming formatResponse() derives it when no explicit payload is supplied (ChatQueryService.php:3105).
+- Evidence (PHP 8.5.12, PHPUnit 12.5.33, --no-configuration, vendor hardlinked from projects/sima):
+  - tests/Unit/Chat/FinalAnswerToolStructuredTest.php + StructuredResponseContractTest.php -> OK (13 tests, 39 assertions).
+  - tests/Unit/Chat (full) -> OK (20 tests, 52 assertions).
+  - tests/Feature/ChatControllerStaticStreamTest.php -> OK (1 test, 7 assertions, 1 PHPUnit notice).
+  - tests/Feature/ChatQueryServiceResponsePathTest.php --filter structured -> OK (3 tests, 17 assertions, 3 PHPUnit notices).
+  - php -l clean on both changed source files and all three test files; git merge-tree --write-tree origin/develop HEAD -> exit 0 (clean merge).
+- Pre-existing failure (not task-caused): test_complete_with_tools_recovers_to_tool_summary_when_model_returns_cot_only asserts only on answer text/locale and fails identically on the develop baseline per the author handoff. The broad response-path file cannot complete locally because PromptRepository tests stall on the unresolved DB_HOST (sima-db-dev) — same infra blocker recorded under task-wbs-010.
+- Non-blocking residuals carried from task-wbs-010 review: heading-only markdown derives an empty summary (contract-invalid edge), and FinalAnswerTool emits its payload without self-validation. Not regressions of this task.
+- Verdict: QA_PASSED. Status NEEDS_QA -> NEEDS_REVIEW. No stage deployment performed at the QA gate (Phase 3.5 follows review approval).

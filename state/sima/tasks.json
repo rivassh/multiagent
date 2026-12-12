@@ -825,7 +825,7 @@
     {
       "id": "task-wbs-011",
       "title": "پیاده‌سازی قرارداد پاسخ در سرویس چت + ابزار پاسخ نهایی",
-      "status": "NEEDS_QA",
+      "status": "NEEDS_REVIEW",
       "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
       "reviewer": null,
       "qa_engineer": "ses_5d8826e7d3054003a958c7d00e012c59",
