@@ -2,15 +2,15 @@
 # scripts/dispatch-task.sh - Interactive Task Dispatcher
 #
 # Lists actionable tasks from state/<scope>/tasks.json, lets the user pick one,
-# chooses a role (dev/qa/review), then runs a mimo-safe agent with the task +
-# role playbook injected as the prompt. On agent exit, prompts for a status
+# chooses a role (dev/qa/review), then runs a configured agent CLI with the task
+# + role playbook injected as the prompt. On agent exit, prompts for a status
 # update and performs the lease handoff (acquire -> mutate -> commit -> push).
 #
 # Usage:
 #   ./scripts/dispatch-task.sh [--scope sima|hr|omr|pm] [--role dev|qa|review]
 #                              [--agent build|general] [--no-inject]
 #
-# Requirements: jq, git, fzf (optional), mimo + mimo-safe on PATH.
+# Requirements: jq, git, fzf (optional), and an agent CLI set via AGENT_RUNNER.
 # Node.js is NOT required.
 
 set -euo pipefail
@@ -27,16 +27,41 @@ MAX_RETRIES=10
 BACKOFF_BASE_SECONDS=2
 BACKOFF_MAX_SECONDS=30
 
-# Identity: env, then kilo current session, then YOUR_ID file. Never fabricate.
+# Identity: env, then qodercli/mimo current session, then YOUR_ID file. Never fabricate.
 YOUR_ID="${YOUR_ID:-}"
-if [ -z "$YOUR_ID" ] && command -v kilo >/dev/null 2>&1; then YOUR_ID="$(kilo session list --json 2>/dev/null | jq -r '.[0].id // empty')"; fi
+if [ -z "$YOUR_ID" ] && command -v qodercli >/dev/null 2>&1; then
+  YOUR_ID="$(qodercli --list-sessions 2>/dev/null | sed -n 's/.*\[\([0-9a-fA-F-]\{36\}\)\].*/\1/p' | head -1 | tr -d '-' | sed 's/^/ses_/')"
+fi
+if [ -z "$YOUR_ID" ] && command -v mimo >/dev/null 2>&1; then YOUR_ID="$(mimo session list --json 2>/dev/null | jq -r '.[0].id // empty')"; fi
 if [ -z "$YOUR_ID" ] && [ -f "$REPO_ROOT/YOUR_ID" ]; then
   YOUR_ID="$(cat "$REPO_ROOT/YOUR_ID")"
 fi
 case "$YOUR_ID" in ses_*) ;; *) echo "ERROR: YOUR_ID must be a real ses_* session id (AGENTS.md Identity). Got: '$YOUR_ID'" >&2; exit 1;; esac
 
-# Agent runtime: mimo-safe wrapper (memory-limited) by default.
-AGENT_RUNNER="${AGENT_RUNNER:-mimo-safe mimo run}"
+# Agent runtime is runner-agnostic. AGENT_RUNNER is the CLI command that starts
+# a fresh session; AGENT_RUNNER_ARGS is passed before the prompt and supports
+# {agent} / {repo} placeholders. Defaults to qodercli in headless mode.
+# If mimo-safe is on PATH or at ~/Usefull_Commands/mimo-safe, it is prepended
+# automatically as an optional memory cap (set MIMO_SAFE_BIN to override).
+AGENT_RUNNER="${AGENT_RUNNER:-qodercli}"
+if [ -z "${AGENT_RUNNER_ARGS+x}" ]; then
+  case "$AGENT_RUNNER" in
+    qodercli|*qodercli) AGENT_RUNNER_ARGS="-p --permission-mode auto" ;;
+    *) AGENT_RUNNER_ARGS="" ;;
+  esac
+fi
+MIMO_SAFE_BIN="${MIMO_SAFE_BIN:-}"
+if [ -z "$MIMO_SAFE_BIN" ]; then
+  if command -v mimo-safe >/dev/null 2>&1; then MIMO_SAFE_BIN="$(command -v mimo-safe)"
+  elif [ -x "$HOME/Usefull_Commands/mimo-safe" ]; then MIMO_SAFE_BIN="$HOME/Usefull_Commands/mimo-safe"
+  fi
+fi
+if [ -n "$MIMO_SAFE_BIN" ] && [ -n "$AGENT_RUNNER" ]; then
+  case "$AGENT_RUNNER" in
+    *mimo-safe*) ;;
+    *) AGENT_RUNNER="$MIMO_SAFE_BIN $AGENT_RUNNER" ;;
+  esac
+fi
 
 # Colors (disabled when not a TTY)
 if [ -t 1 ]; then
@@ -416,8 +441,8 @@ select_role() {
   fi
 }
 
-# Map role -> mimo agent name. mimo primary is "build"; use "build" for dev/qa,
-# "general" for review (general is a capable subagent for analysis).
+# Map role -> runner-specific agent/subagent label. Only used when the runner
+# args reference the {agent} placeholder; override with --agent.
 role_to_agent() {
   case "$1" in
     dev|qa) echo "build" ;;
@@ -487,12 +512,19 @@ run_agent() {
   local prompt_file="$1" agent="$2" scope="$3"
   local prompt_text; prompt_text="$(cat "$prompt_file")"
 
-  info "Launching agent '$agent' (scope=$scope) via: $AGENT_RUNNER"
+  if [ -z "$AGENT_RUNNER" ]; then
+    die "AGENT_RUNNER is not set. Use any agent CLI, e.g. AGENT_RUNNER=qodercli or AGENT_RUNNER='mimo run' AGENT_RUNNER_ARGS='--agent {agent} --dir {repo}'."
+  fi
+
+  local runner_args="${AGENT_RUNNER_ARGS//\{agent\}/$agent}"
+  runner_args="${runner_args//\{repo\}/$REPO_ROOT}"
+
+  info "Launching agent '$agent' (scope=$scope) via: $AGENT_RUNNER${runner_args:+ $runner_args}"
   log "  prompt bytes: $(printf '%s' "$prompt_text" | wc -c)"
 
-  # Run synchronously. mimo-safe mimo run "<msg>" --agent <name> --dir <repo>
+  # Run synchronously; options go before the prompt (qodercli ignores options after it).
   # shellcheck disable=SC2086
-  $AGENT_RUNNER "$prompt_text" --agent "$agent" --dir "$REPO_ROOT"
+  $AGENT_RUNNER $runner_args "$prompt_text"
 }
 
 # ---------------------------------------------------------------------------
@@ -607,13 +639,14 @@ Usage: $0 [options]
 Options:
   --scope <sima|hr|omr|pm>   Task namespace (default: sima)
   --role <dev|qa|review>     Skip role prompt
-  --agent <name>             mimo agent name (default: build/general by role)
+  --agent <label>            Runner-specific agent label (used by {agent})
   --no-inject                Do not send prompt to agent (dry run: build prompt only)
   -h, --help                 Show this help
 
 Environment:
-  YOUR_ID                    Agent identity (default: ./YOUR_ID or generated)
-  AGENT_RUNNER               Override runner (default: "mimo-safe mimo run")
+  YOUR_ID                    Agent identity (env, qodercli/mimo session, or ./YOUR_ID)
+  AGENT_RUNNER               Agent CLI command (default: qodercli)
+  AGENT_RUNNER_ARGS          Extra args before the prompt; supports {agent} and {repo}
   COORDINATION_BRANCH        Git branch (default: master)
   LEASE_TTL_SECONDS          Lease TTL (default: 120)
 EOF

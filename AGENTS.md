@@ -3,8 +3,9 @@
 1. Core Operating Principles
 - SSOT (Single Source of Truth): Git remote (origin/main) is the ONLY coordination bus, communication channel, and memory. No local state persists across runs without a commit.
 - Distributed Concurrency: Two-Phase Locking (2PL) via TTL-backed leases in state/leases.json. No state mutation without holding an active lease.
-- Identity: Worker identity is read from YOUR_ID . YOUR_ID=agent session id (e.g., `ses_xxxxxxxxxxxxxxxxxxxxxxxx`).
-  - **Kilo**: `kilo session list --json | jq -r '.[0].id'` (current session)
+- Identity: Worker identity is read from YOUR_ID. YOUR_ID = the real agent session id (e.g. `ses_xxxxxxxxxxxxxxxxxxxxxxxx`).
+  - **Runner-agnostic**: any agent CLI (Qoder, Mimo, or another) is valid. Use the real session id of the session you are running in; never fabricate an ID.
+  - **Qoder CLI**: `qodercli --list-sessions` (most recent session UUID; convert to `ses_` + UUID without dashes)
   - **Mimo**: `mimo session list --json | jq -r '.[0].id'` (current session)
   - **Any agent**: Session ID is the unique `ses_<32-hex>` identifier assigned at launch; do NOT reuse IDs across sessions.
 - Append-Only History: state/team_log.md is strictly append-only. Never rewrite or truncate past entries.

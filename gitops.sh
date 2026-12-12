@@ -24,7 +24,7 @@ cmd_help() {
     echo ""
     echo "Development:"
     echo "  ./gitops.sh plan          - Run Phase 1 planning (register new tasks)"
-    echo "  ./gitops.sh dispatch      - Interactive task dispatcher (pick task+role, run mimo-safe agent)"
+    echo "  ./gitops.sh dispatch      - Interactive task dispatcher (pick task+role, run configured agent)"
     echo "  ./gitops.sh qa            - Run blackbox QA against dev2.sima.adlr.ir"
     echo "  ./gitops.sh origin        - Show origin/$COORDINATION_BRANCH recent commits"
     echo ""

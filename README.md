@@ -232,7 +232,7 @@ Coordination repo only orchestrates: `deploy-to-stage.sh` → `run-stage-tests.s
 | **VS Code** | Integrated Terminal → `./gitops.sh ...` |
 | **Cursor** | Terminal → `./gitops.sh ...` |
 | **Claude Code** | Terminal → `./gitops.sh ...` |
-| **Kilo / Mimo** | Terminal → `./gitops.sh ...` |
+| **Qoder / Mimo (any CLI)** | Terminal → `./gitops.sh ...` |
 | **Raw shell** | `./gitops.sh ...` |
 
 No IDE-specific hooks or extensions required.
