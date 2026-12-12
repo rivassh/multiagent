@@ -324,3 +324,6 @@ Plan: .kilo/plans/1796880371718-wbs-slm-faragostar-pm4-sequencing-plan.md — Ph
 
 ## User Directive [2026-12-12T05:18:44Z] (Captured by ses_d9760d4a2ffeujVQea4yc8vuU5)
 qa a task-wbs-nnn
+
+## User Directive [2026-12-12T05:43:21Z] (Captured by ses_772c7c77b6c39485025773c07eb336d0)
+do a task-wbs-nnn
