@@ -1683,3 +1683,10 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Tests (Red -> Green): new unit tests (requirement with only unapproved fields dropped; empty requirement dropped) and a feature test asserting the registry-sanitized arguments pass strict schema validation. Evidence: tests/Unit/Chat 19/19 OK (43 assertions); tests/Unit/ChatTools/ScreenCandidateToolTest 5/5 OK (21 assertions); tests/Feature/ChatTools/ToolCallingSpecTest 18/18 OK (48 assertions).
 - Status set NEEDS_QA (qa_engineer=null) for another session to claim. Author != QA != Reviewer.
 - Stage verification not performed: SIMA_STAGE_PATH=/home/hamid/sima-dev is absent in this environment.
+
+## [2026-12-12T07:11:13Z] task-wbs-012 blocked on dependency (no claim) by ses_29a06de3782923a73e674a10c9022a15
+- Requested: full lifecycle for 012 (design tokens, remove hardcoded colors).
+- Gate: 012 depends_on task-wbs-011, which is NEEDS_QA (authored by this session, so it cannot self-QA). AGENTS.md requires same-namespace dependencies to be DONE; 012 stays blocked. No claim or status mutation was made.
+- Audit only: pre-wipe 012 was NEEDS_REVIEW with QA PASSED by ses_d9ac186a1ffeG5jqUm182S9coK (DesignTokensTest 2/7; zero hex of any length in chat.blade.php/dashboard.blade.php after 3x #fff -> var(--color-white); pure tests only, Laravel bootstrap env-blocked).
+- Code location: 784eb9c on origin/task/task-wbs-012; later fix 1bdcde0 lives only on the stacked origin/task/task-wbs-041 tip (1bdcde0 -> 041 -> 022 -> 015 -> 012 -> a4013a0). Neither is merged to develop. Do not merge the stacked branch.
+- Unblock path: a different session claims and passes QA on 011 (task/task-wbs-011@0cf3ed3) -> 011 DONE; then 012 can be claimed and its commits isolated onto develop.
