@@ -1,19 +1,4 @@
 {
   "version": 1,
-  "leases": [
-    {
-      "resource": "sima/tasks.json",
-      "holder": "ses_772c7c77b6c39485025773c07eb336d0",
-      "lease_id": "b1068fee-4fe6-4f5f-8cf3-df38d80867ff",
-      "acquired_at": "2026-12-12T07:13:58Z",
-      "expires_at": "2026-12-12T07:15:58Z"
-    },
-    {
-      "resource": "sima/tasks.json",
-      "holder": "ses_772c7c77b6c39485025773c07eb336d0",
-      "lease_id": "0ccdb7e0-ce4b-41f5-9546-1ef2f94698ad",
-      "acquired_at": "2026-12-12T07:13:58Z",
-      "expires_at": "2026-12-12T07:15:58Z"
-    }
-  ]
+  "leases": []
 }
