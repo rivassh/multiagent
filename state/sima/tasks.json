@@ -1306,12 +1306,12 @@
     {
       "id": "task-wbs-053",
       "title": "اتصال داده به ATS + حذف تکراری",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Connect enriched data to ATS; remove duplicates.. Estimate: 3 person-days.",
       "depends_on": [
