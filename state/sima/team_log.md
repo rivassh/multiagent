@@ -1729,3 +1729,10 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Validation: php artisan view:cache with testing env compiles all Blade templates (exit 0); DesignTokensTest OK (2/7); full tests/Unit = 148 tests, 1 failure, and that failure is the pre-existing FaqFallbackTest::test_still_matches_other_faq_entries, reproduced identically on develop@55161a1/94a2892 (not task-caused).
 - Status set NEEDS_QA (qa_engineer=null, reviewer=null) for a different session to claim. Author != QA != Reviewer.
 - Residual note (not part of the recovered/accepted 012 scope): 13 other Blade files still contain hex literals (e.g. layouts/app.blade.php, partials/top-menu.blade.php, hr/*, admin/*, welcome, chat-history, profile, vendor/l5-swagger). Extending the token sweep to them is a follow-up task; doing it here would invalidate prior QA evidence and add visual regression risk.
+
+## [2026-12-12T07:39:44Z] QA PASSED task-wbs-020 by ses_772c7c77b6c39485025773c07eb336d0
+- Role check: author is ses_29a06de3782923a73e674a10c9022a15; this session claimed QA only (author != QA).
+- Reviewed branch task/task-wbs-020 @ af83fb4 (base develop@55161a1). Implementation matches the handoff: configurable base_url (host-only default), versioned relative paths, CV endpoint corrected to api/v2.0, nested label objects flattened via scalarOf() for city/title/company/employmentType/status, credential fail-fast unchanged for both clients.
+- Evidence: JobVisionApiClientConnectionTest + JobVisionResponseNormalizerTest 9/9 OK (25 assertions); tests/Unit/Talent excluding IngestionRateLimiterTest 16/16 OK (32 assertions) - that file is environment-blocked (Redis host sima-redis-dev unresolvable from host, unrelated to this diff); tests/Unit/Chat 21/21 OK (59 assertions); tests/Feature/JobVisionTokenRecoveryTest 10/10 OK (24 assertions).
+- Residual risk: live JobVision API fetch/CV download not executed (no real credentials in this environment). URL/fixture contracts are verified; stage must exercise live credentials before DONE.
+- Status set NEEDS_REVIEW (reviewer=null). QA != reviewer.
