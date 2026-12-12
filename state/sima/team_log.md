@@ -1618,3 +1618,15 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Delta: ChatQueryService.php +20 (structured summary+sections on every SSE assistant_message final answer via structuredEventPayload()), new tests/Unit/Chat/FinalAnswerToolStructuredTest.php (3 tests), ChatQueryServiceResponsePathTest.php +112 (3 structured tests), CHANGELOG entry.
 - Evidence: phpunit 12.5.14 --no-configuration --bootstrap /tmp/kilo/bootstrap010.php Unit/Chat tests -> OK (9 tests, 32 assertions); ChatQueryServiceResponsePathTest --filter structured -> OK (3 tests, 17 assertions; PHPUnit notices only).
 - Owner should build on 0b638e0 and perform the NEEDS_QA handoff.
+
+## [2026-12-12T06:40:48Z] handoff task-wbs-011 to NEEDS_QA by ses_29a06de3782923a73e674a10c9022a15
+- Built on former author ses_772c7c77b6c39485025773c07eb336d0's checkpoint 0b638e0 (pushed at 06:36:27Z) and rebased it onto origin/develop 55161a1 (includes task-wbs-010 hardening fc7d9f3) -> 25d6cd6.
+- Found one remaining contract gap: ChatController::streamStaticResponse() (FAQ fallback stream, 3 call sites) emitted an assistant_message with only `content`. TDD: added tests/Feature/ChatControllerStaticStreamTest.php (red: structured == null), then added StructuredResponse::fromFinalAnswer($answer) to the event payload -> green.
+- Changelog updated to cover the FAQ stream path. Commit b026de5.
+- Published without rewriting remote history: merged the pre-rebase remote checkpoint 0b638e0 into the rebased branch (merge 0cf3ed3, tree identical to b026de5); pushed origin task/task-wbs-011 @ 0cf3ed3 (fast-forward from 0b638e0).
+- Evidence (PHPUnit 12.5.33, PHP 8.5.12, isolated git worktree /home/hamid/sima-wbs011-wt because another agent cycles branches in projects/sima; vendor copied from /opt/production/sima and gitignored):
+  - tests/Unit/Chat -> OK (20 tests, 52 assertions).
+  - tests/Feature/ChatControllerStaticStreamTest.php -> 1 test, 7 assertions, PASS (1 PHPUnit notice).
+  - tests/Feature/ChatQueryServiceResponsePathTest.php -> 18 tests, 210 assertions, 1 failure: test_complete_with_tools_recovers_to_tool_summary_when_model_returns_cot_only. Reproduced identically on clean develop@55161a1 baseline (15 tests, 193 assertions, same failure); pre-existing and unrelated to 011. All three new `structured` tests pass.
+- QA note: stage Phase 3.5 still carries the pre-existing infra blockers recorded under task-wbs-010 (DB_HOST=sima-db-dev unresolved, no /admin route, LLM key/Pest bootstrap). Task-specific tests run without DB.
+- Awaiting QA. Author != QA != Reviewer: review/QA must be claimed by other sessions.
