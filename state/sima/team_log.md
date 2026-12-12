@@ -1630,3 +1630,9 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
   - tests/Feature/ChatQueryServiceResponsePathTest.php -> 18 tests, 210 assertions, 1 failure: test_complete_with_tools_recovers_to_tool_summary_when_model_returns_cot_only. Reproduced identically on clean develop@55161a1 baseline (15 tests, 193 assertions, same failure); pre-existing and unrelated to 011. All three new `structured` tests pass.
 - QA note: stage Phase 3.5 still carries the pre-existing infra blockers recorded under task-wbs-010 (DB_HOST=sima-db-dev unresolved, no /admin route, LLM key/Pest bootstrap). Task-specific tests run without DB.
 - Awaiting QA. Author != QA != Reviewer: review/QA must be claimed by other sessions.
+
+## [2026-12-12T06:47:18Z] claim task-wbs-020 by ses_29a06de3782923a73e674a10c9022a15
+- Scope: task-wbs-NNN; dependency task-wbs-005 is DONE.
+- Starting point: develop@55161a1 already contains prior partial work 6ac6fef (JobVisionSource normalization tests + l5-swagger guard); remote task/task-wbs-020 was never handed off.
+- Audit finding: tests/Unit/Talent/JobVisionSourceNormalizationTest passes (3 tests), but JobVisionApiClient builds requests with base https://employerapi.jobvision.ir/api/v1.0 plus leading-slash paths, and Guzzle drops the base path (verified: /JobPost/GetListOfJobPosts -> https://employerapi.jobvision.ir/JobPost/GetListOfJobPosts), so live calls would 404. JobVisionResponseNormalizer also leaks nested city/employmentType objects into scalar columns.
+- Plan: TDD fixture tests for request URLs + credential preflight, fix client base-path handling (configurable base_url), normalize nested objects; live JobVision verification remains blocked-external until real credentials exist (per sequencing plan line 89).
