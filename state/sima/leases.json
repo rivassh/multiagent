@@ -1,12 +1,4 @@
 {
   "version": 1,
-  "leases": [
-    {
-      "resource": "sima/tasks.json",
-      "holder": "ses_29a06de3782923a73e674a10c9022a15",
-      "lease_id": "da6a285b-43d6-4606-a21c-32627af13a09",
-      "acquired_at": "2026-12-12T05:39:27Z",
-      "expires_at": "2026-12-12T05:41:27Z"
-    }
-  ]
+  "leases": []
 }
