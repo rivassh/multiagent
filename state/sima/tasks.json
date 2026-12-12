@@ -1155,17 +1155,23 @@
     {
       "id": "task-wbs-040",
       "title": "تعریف اسکیمای کانونیکال + اعتبارسنجی JSON",
-      "status": "IN_PROGRESS",
-      "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
-      "reviewer": null,
-      "qa_engineer": null,
+      "status": "DONE",
+      "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
+      "reviewer": "ses_d9b440c27ffecTfr1F6xriqK91",
+      "qa_engineer": "ses_d9c236829ffeB5cTd6durExa0n",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Define canonical schema + JSON schema validation (schema_version, type, props, children, actions, data).. Estimate: 2 person-days.",
       "depends_on": [
         "task-wbs-010"
-      ]
+      ],
+      "qa_passed_at": "2026-12-11T08:30:00Z",
+      "qa_notes": "QA_PASSED by ses_d9c236829ffeB5cTd6durExa0n: CanonicalUiSchemaTest 4/4.",
+      "review_notes": "PASS; empty-title fallback fixed in 71d6f55, re-review PASS ses_d9b440c27ffecTfr1F6xriqK91. Note: validate() not yet called in production path.",
+      "stage_verified_at": "2026-12-11T09:20:00Z",
+      "stage_evidence": "develop @a4013a0; pure tests PASS.",
+      "state_restore_note": "Record lost when f91de6f rewound tasks.json/team_log from a stale copy (040 reset to TODO, attempts=0). Restored from 0c7ea90; re-verified on develop@55161a1: CanonicalUiSchemaTest 4/4, Unit/Chat 17/41 OK."
     },
     {
       "id": "task-wbs-041",

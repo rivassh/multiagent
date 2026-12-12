@@ -1649,3 +1649,12 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
   - Regression (tests/Unit/Talent + tests/Unit/Chat + token refresher/command + Feature/JobVisionTokenRecoveryTest): OK (62 tests, 152 assertions).
 - Blocked-external: live JobVision fetch/normalization against the real API cannot be verified in this environment; fixtures validate URL/normalization contracts only. Per sequencing plan, do not mark DONE on mocked evidence alone — live check needs real credentials on stage.
 - Awaiting QA. Author != QA != Reviewer: QA/review must be claimed by other sessions.
+
+## [2026-12-12T07:00:21Z] restore task-wbs-040 DONE record (ledger repair) by ses_29a06de3782923a73e674a10c9022a15
+- Incident: f91de6f ("chore(claim): claim task-wbs-010") rewound state/sima/tasks.json and team_log.md from a stale copy: 040 reset DONE -> TODO (attempts 1 -> 0), qa/review fields and stage evidence dropped; team_log lost 129 lines. Not an intentional rejection.
+- Recovery source: git history 0c7ea90 (review APPROVED [status=DONE]) plus the original task fields; git history is the SSOT.
+- Historical gates (unchanged, retained): QA PASSED ses_d9c236829ffeB5cTd6durExa0n (CanonicalUiSchemaTest 4/4, 2026-12-11T08:30Z); review PASS ses_d9b440c27ffecTfr1F6xriqK91 after empty-title fix 71d6f55; stage verified 2026-12-11T09:20Z on develop@a4013a0.
+- Fresh verification (this session, clean detached worktree at origin/develop@55161a1): CanonicalUiSchemaTest 4/4 (9 assertions); tests/Unit/Chat 17/17 (41 assertions) OK.
+- Production wiring confirmed: app/Modules/Chat/Tools/RenderDynamicUiTool.php:107 emits `$payload['canonical'] = CanonicalUiSchema::build($payload)`.
+- No new review verdict was issued; role separation preserved (historical qa_engineer/reviewer IDs kept, this session set to neither).
+- Dependency effect: task-wbs-041 (manifest, depends_on 040) is unblocked again.
