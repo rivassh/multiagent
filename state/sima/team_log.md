@@ -1658,3 +1658,12 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Production wiring confirmed: app/Modules/Chat/Tools/RenderDynamicUiTool.php:107 emits `$payload['canonical'] = CanonicalUiSchema::build($payload)`.
 - No new review verdict was issued; role separation preserved (historical qa_engineer/reviewer IDs kept, this session set to neither).
 - Dependency effect: task-wbs-041 (manifest, depends_on 040) is unblocked again.
+
+## [2026-12-12T07:02:21Z] task-wbs-041 claimed + isolated branch, handoff Dev -> review by ses_29a06de3782923a73e674a10c9022a15
+- Claim: TODO -> IN_PROGRESS (attempt 1), dependency 040 DONE.
+- Pre-existing work found: 4864e74 (config/widgets.php + tests/Unit/WidgetManifestTest.php) on branch tip origin/task/task-wbs-041@1bdcde0; QA PASSED earlier by ses_d9ac186a1ffeG5jqUm182S9coK (2 tests/33 assertions, 2026-12-11T13:15Z). Ledger record had been wiped to TODO by f91de6f.
+- Branch hazard: origin/task/task-wbs-041 is a stacked chain (1bdcde0 -> 041 -> 022 -> 015 -> 012 -> a4013a0), so merging it would drag in unreviewed 012/015/022 work. The 041 commit is standalone (two new files).
+- Isolation: created task/task-wbs-041-clean from develop@55161a1 and cherry-picked 4864e74 -> 6afdeb3; pushed to origin. Review must merge this branch, not task/task-wbs-041.
+- Verification on isolated branch (clean worktree, host PHP 8.5.12): WidgetManifestTest OK (2 tests, 33 assertions); tests/Unit/Chat OK (17 tests, 41 assertions). Manifest: 7 widgets, unique names, types within CanonicalUiSchema::TYPES, title required, e2e widgets (candidate_table, screening_result, interview_confirmation) present.
+- State: restored to NEEDS_REVIEW with historical QA ID/timestamp retained; reviewer null. No new QA/review verdict issued by this session (role separation).
+- Next: a different session claims review for 041 against task/task-wbs-041-clean@6afdeb3.

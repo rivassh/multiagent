@@ -1176,17 +1176,21 @@
     {
       "id": "task-wbs-041",
       "title": "ساخت manifest مشترک ویجت‌ها",
-      "status": "IN_PROGRESS",
-      "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
+      "status": "NEEDS_REVIEW",
+      "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
       "reviewer": null,
-      "qa_engineer": null,
+      "qa_engineer": "ses_d9ac186a1ffeG5jqUm182S9coK",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Build shared widget manifest for backend + frontend.. Estimate: 2 person-days.",
       "depends_on": [
         "task-wbs-040"
-      ]
+      ],
+      "qa_passed_at": "2026-12-11T13:15:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ac186a1ffeG5jqUm182S9coK: WidgetManifestTest 2/33 PASS; 7-entry manifest (candidate_table/card, job_card, screening_result, interview_confirmation, metrics_chart, requirements_form) types in CanonicalUiSchema::TYPES, unique names, title in required_props, e2e widgets present. Declarative only - no runtime consumer (accepted). Re-verified 2026-12-12 on isolated branch: WidgetManifestTest 2/33, Unit/Chat 17/41.",
+      "handoff_branch": "task/task-wbs-041-clean@6afdeb3 (isolated cherry-pick of 4864e74 onto develop@55161a1). Do NOT merge task/task-wbs-041: its tip 1bdcde0 stacks unreviewed 012/015/022 commits.",
+      "state_restore_note": "Record lost when f91de6f rewound tasks.json/team_log from a stale copy (041 reset to TODO, attempts 0). Restored NEEDS_REVIEW from aaaf187/0c7ea90 history; QA ID/timestamp retained."
     },
     {
       "id": "task-wbs-042",
