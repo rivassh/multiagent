@@ -345,3 +345,6 @@ Confirmed setup decisions (same page):
 - No second dev stack: reuse the existing SIMA stack at aiadmin@10.1.170.43:/opt/sima; stage access is time-shared (checkout on demand, serialized by a shared stage lock). Reachable from this host through the existing SSH tunnel at http://localhost:8080 (remote :8089 is not routable from here).
 - Coordination queue is shared with ../multiagent via origin/master; TTL leases serialize state mutations.
 - /opt/sima is on a different remote (mapsaeng/sima) and the host has no GitHub access, so task branches must be delivered to the stage by bundle/rsync from the runner host, not by git fetch.
+
+## User Directive [2026-12-12T08:05:56Z] (Captured by ses_772c7c77b6c39485025773c07eb336d0)
+do task-wbs-074
