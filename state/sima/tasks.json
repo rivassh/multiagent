@@ -842,13 +842,13 @@
     {
       "id": "task-wbs-012",
       "title": "یکپارچه‌سازی توکن‌های طراحی و حذف رنگ‌های هاردکد",
-      "status": "NEEDS_QA",
+      "status": "REVISE",
       "assigned_to": "ses_02e149b8e78f4ed49d781936dba58aa6",
       "reviewer": null,
-      "qa_engineer": "ses_20a2dbdad2334da9b32ac98a445993d1",
+      "qa_engineer": null,
       "stage_assigned_to": null,
       "attempts": 1,
-      "last_error": null,
+      "last_error": "Hardcoded hex remains in resources/views/chat.blade.php: --widget-bg: #fff (L20) and color: #fff (L150, L728). Replace with var(--color-white); the token exists but is unused. Guard test misses 3-digit hex: change /#[0-9a-fA-F]{6}\\b/ to /#[0-9a-fA-F]{3,8}\\b/ so the test enforces the task goal. Minor: rgba shadow/overlay literals at L22, L750, L804 are not tokenized.",
       "summary": "WBS task from plan: Unify design tokens and remove hardcoded colors.. Estimate: 3 person-days.",
       "depends_on": [
         "task-wbs-011"

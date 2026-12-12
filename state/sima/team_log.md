@@ -1764,3 +1764,14 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Test evidence: `php artisan test tests/Unit/Chat tests/Feature/ChatTools tests/Feature/{SortByTool,SearchNetTool,MissingTool}Test.php` -> 65 passed (245 assertions), 1.20s. New tests alone -> 10 passed (109 assertions).
 - Known unrelated failure: `ChatQueryServiceResponsePathTest::test_complete_with_tools_recovers_to_tool_summary_when_model_returns_cot_only` fails identically on a clean `origin/develop` worktree (pre-existing; not touched by this task).
 - Stage: not run. SIMA stage is remote ai-srv /opt/sima (time-shared); remote bundle delivery is queued as TASK-214, so stage verification is deferred to whoever owns TASK-214.
+
+## 2026-12-12T09:02:00Z — qa(task-wbs-012): FAILED [status=REVISE]
+- QA: ses_20a2dbdad2334da9b32ac98a445993d1 (author: ses_02e149b8e78f4ed49d781936dba58aa6)
+- Branch: rivassh/sima `task/task-wbs-012` @ 784eb9c checked out in projects/sima.
+- Verdict: QA_FAILED. Scope is met in large part but the task goal (unify design tokens, remove hardcoded colors) is incomplete:
+  1. `resources/views/chat.blade.php` still hardcodes white: `--widget-bg: #fff` (L20), `color: #fff` (L150), `color: #fff` (L728). `--color-white` is defined in `@theme` but never used.
+  2. The guard test only matches 6-digit hex (`/#[0-9a-fA-F]{6}\b/`), so it cannot catch `#fff`/`#000`/8-digit forms; it gives false assurance for the stated goal.
+  3. Minor: untokenized rgba literals remain in chat.blade.php shadows/overlay (L22, L750, L804).
+- Positives: 20 `--color-*` tokens defined in resources/css/app.css; every referenced token resolves (`var(--color-*)` usage all defined); dashboard.blade.php is free of literals; substitutions map to semantically correct tokens.
+- Evidence: `php artisan test tests/Unit/DesignTokensTest.php` -> 2 passed (7 assertions). `php artisan test tests/Unit` -> 133 passed, 1 failed (FaqFallbackTest::still_matches_other_faq_entries, pre-existing: reproduces identically on clean origin/develop worktree), 7 deprecated, 338 assertions, 5.03s. Pint: DesignTokensTest clean.
+- Required revision: replace the three `#fff` with `var(--color-white)`; widen the test regex to `{3,8}`; optionally tokenize rgba shadows. qa_engineer cleared so a fresh QA can claim after DEV handoff.
