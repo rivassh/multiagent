@@ -1155,12 +1155,12 @@
     {
       "id": "task-wbs-040",
       "title": "تعریف اسکیمای کانونیکال + اعتبارسنجی JSON",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Define canonical schema + JSON schema validation (schema_version, type, props, children, actions, data).. Estimate: 2 person-days.",
       "depends_on": [
