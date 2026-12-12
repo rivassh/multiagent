@@ -887,12 +887,12 @@
     {
       "id": "task-wbs-015",
       "title": "تثبیت SSE + بررسی ثبت و اجرای ابزارهای موجود",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_20a2dbdad2334da9b32ac98a445993d1",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Stabilize SSE streaming and verify tool registration/execution.. Estimate: 2 person-days.",
       "depends_on": [
