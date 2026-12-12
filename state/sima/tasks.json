@@ -900,7 +900,7 @@
     {
       "id": "task-wbs-016",
       "title": "تکمیل ابزار فیلتر مجموعه داده",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_772c7c77b6c39485025773c07eb336d0",
       "reviewer": null,
       "qa_engineer": null,

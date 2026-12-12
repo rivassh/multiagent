@@ -1675,3 +1675,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Closure: ran the feature test on a clean develop worktree (sqlite in-memory). CrossSourceDedupSlugTest + ProfileIngestionPipelineTest: OK (9 tests, 30 assertions), including testCrossSourceLinkedinMatchUpdatesInsteadOfDuplicating (ingested=0, updated=1, matched_source=jobvision, exactly 1 candidate row). tests/Unit/Talent: OK (16 tests, 40 assertions).
 - State restored to DONE with historical author/QA/reviewer IDs and timestamps; stage_evidence extended with the fresh local run. No new QA/review verdict issued (role separation).
 - Scope note: no new stage deployment was performed; the historical stage record (2026-12-10) is retained.
+
+## [2026-12-12T10:45:00Z] dev complete task-wbs-016 by ses_772c7c77b6c39485025773c07eb336d0
+- Branch: task/task-wbs-016 @ 5fcac0f pushed to origin (prior 016 implementation 42a8713 already merged in develop@55161a1).
+- Gap found and fixed: ToolRegistry::filterCandidatesArguments() stripped only top-level argument keys, so unapproved keys inside job_requirements[*] (email, phone, raw_profile, ...) were rejected by the JSON Schema's additionalProperties:false before CandidatesTool::filterApprovedRequirements() ran. Nested matrix is now sanitized with the same allowlist before validation.
+- filterApprovedRequirements() now drops requirements left empty after stripping instead of emitting {} (which would fail the required-skill rule).
+- Tests (Red -> Green): new unit tests (requirement with only unapproved fields dropped; empty requirement dropped) and a feature test asserting the registry-sanitized arguments pass strict schema validation. Evidence: tests/Unit/Chat 19/19 OK (43 assertions); tests/Unit/ChatTools/ScreenCandidateToolTest 5/5 OK (21 assertions); tests/Feature/ChatTools/ToolCallingSpecTest 18/18 OK (48 assertions).
+- Status set NEEDS_QA (qa_engineer=null) for another session to claim. Author != QA != Reviewer.
+- Stage verification not performed: SIMA_STAGE_PATH=/home/hamid/sima-dev is absent in this environment.
