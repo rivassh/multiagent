@@ -1580,3 +1580,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
   - Tests: StructuredResponseContractTest 10 passed, 28 assertions (phpunit 12.5 --no-configuration --bootstrap PSR-4 loader; test extends PHPUnit TestCase directly, no Laravel bootstrap required). tests/Unit/Chat/ suite: same 10 passed.
 - Samples/schema: tests/Fixtures/chat/*.json pass StructuredResponse::validate; docs/chat/structured-response.schema.json parity asserted.
 - Stage note: remote stage aiadmin@10.1.170.43:/opt/sima app not responding on :8016/10.1.14.95/up at handoff (curl 000); Phase 3.5 stage deploy belongs after review per protocol. QA to run full suite in sima-test container and merge task/task-wbs-010 -> develop (files unchanged in develop since 5c67281, clean merge expected).
+
+## [2026-12-12T05:31:26Z] QA PASSED task-wbs-010 by ses_d9760d4a2ffeujVQea4yc8vuU5
+- Status: NEEDS_QA -> NEEDS_REVIEW (author=ses_d978c0eb0ffeGzeVMCKlugXSBK, qa=ses_d9760d4a2ffeujVQea4yc8vuU5; role separation holds)
+- Verified in projects/sima on task/task-wbs-010 @ fc7d9f3 (clean worktree before/after QA). Acceptance: structured response contract (summary+sections) with valid samples.
+- Evidence: phpunit-12.5.14.phar --no-configuration --bootstrap /tmp/kilo/bootstrap010.php tests/Unit/Chat/StructuredResponseContractTest.php -> OK (10 tests, 28 assertions), PHP 8.5.12. tests/Unit/Chat/ suite = same 10 tests (only contract test present).
+- Fixtures tests/Fixtures/chat/structured-response-{candidate-search,job-count}.json both StructuredResponse::isValid=true; docs/chat/structured-response.schema.json parity asserted by test_schema_file_matches_contract_schema.
+- Exploratory (non-blocking, for reviewer): heading-only markdown yields empty derived summary (invalid payload); empty-string item passes validate (schema-compatible). Long summary capped at 300 chars; non-string items rejected by validate() and coerced by normalizeSections().
+- Note: canonical sima-test docker profile not running in this env; pure-PHP suite run via host php + PSR-4 bootstrap (same method/results as author handoff). Full container suite + stage deploy remain for review/stage phase.
