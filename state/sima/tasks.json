@@ -1329,12 +1329,12 @@
     {
       "id": "task-wbs-054",
       "title": "تعریف رضایت، نگهداری و حذف",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_772c7c77b6c39485025773c07eb336d0",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Define retention/disposal policies; privacy policy alignment.. Estimate: 2 person-days.",
       "depends_on": [
