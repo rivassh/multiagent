@@ -353,3 +353,6 @@ do task-wbs-074
 do a task-wbs-nnn
 
 Selected: task-wbs-015 (stabilize SSE + verify registration/execution of existing chat tools).
+
+## User Directive [2026-12-12T08:56:25Z] (Captured by ses_20a2dbdad2334da9b32ac98a445993d1)
+do a task-wbs-nnn
