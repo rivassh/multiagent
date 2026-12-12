@@ -1570,3 +1570,13 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 ## [2026-12-12T04:17:54Z] claim takeover task-wbs-010 by ses_d978c0eb0ffeGzeVMCKlugXSBK
 - Prior holder ses_d99c2112fffeRLGYysP8sqdO8i idle/abandoned: no lease held, no task branch, no implementation on local projects/sima or remote aiadmin@10.1.170.43:/opt/sima (develop @70de165).
 - Reassigned to ses_d978c0eb0ffeGzeVMCKlugXSBK, attempts incremented. Dependencies: task-wbs-005 DONE.
+
+## [2026-12-12T04:36:32Z] dev complete task-wbs-010 by ses_d978c0eb0ffeGzeVMCKlugXSBK
+- Status: IN_PROGRESS -> NEEDS_QA (author=ses_d978c0eb0ffeGzeVMCKlugXSBK; awaiting independent QA)
+- Pre-existing implementation verified: SIMA commit 5c67281 "feat(task-wbs-010): structured response contract (summary+sections) in final answer tool" already merged into origin/develop (files identical in develop). Prior claim by ses_d99c2112fffeRLGYysP8sqdO8i was abandoned (no branch/code); taken over this session.
+- TDD hardening on task/task-wbs-010 (fc7d9f3, pushed https://github.com/rivassh/sima.git):
+  - Red: 4 new tests failed (non-string items passed validate; deriveSummary stripped internal hyphens e.g. 2024-01-01->20240101; explicit sections lacked canonical items key; schema-file parity test).
+  - Green fix in app/Modules/Chat/Contracts/StructuredResponse.php: validate() rejects non-string items (:94); deriveSummary strips only leading list marker (:169); normalizeSections() canonicalizes caller sections (:185). CHANGELOG entry added.
+  - Tests: StructuredResponseContractTest 10 passed, 28 assertions (phpunit 12.5 --no-configuration --bootstrap PSR-4 loader; test extends PHPUnit TestCase directly, no Laravel bootstrap required). tests/Unit/Chat/ suite: same 10 passed.
+- Samples/schema: tests/Fixtures/chat/*.json pass StructuredResponse::validate; docs/chat/structured-response.schema.json parity asserted.
+- Stage note: remote stage aiadmin@10.1.170.43:/opt/sima app not responding on :8016/10.1.14.95/up at handoff (curl 000); Phase 3.5 stage deploy belongs after review per protocol. QA to run full suite in sima-test container and merge task/task-wbs-010 -> develop (files unchanged in develop since 5c67281, clean merge expected).
