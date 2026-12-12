@@ -823,12 +823,12 @@
     {
       "id": "task-wbs-011",
       "title": "پیاده‌سازی قرارداد پاسخ در سرویس چت + ابزار پاسخ نهایی",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_772c7c77b6c39485025773c07eb336d0",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Implement structured response contract in chat service and final answer tool.. Estimate: 2 person-days.",
       "depends_on": [
