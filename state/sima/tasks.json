@@ -812,13 +812,15 @@
       "assigned_to": "ses_d978c0eb0ffeGzeVMCKlugXSBK",
       "reviewer": "ses_29a06de3782923a73e674a10c9022a15",
       "qa_engineer": "ses_d9760d4a2ffeujVQea4yc8vuU5",
-      "stage_assigned_to": null,
+      "stage_assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
       "attempts": 2,
       "last_error": null,
       "summary": "WBS task from plan: Define structured response contract (summary + sections) with valid samples.. Estimate: 3 person-days.",
       "depends_on": [
         "task-wbs-005"
-      ]
+      ],
+      "stage_verified_at": "2026-12-12T05:56:41Z",
+      "stage_evidence": "stage=aiadmin@10.1.170.43:/opt/sima; branch=task/task-wbs-010@fc7d9f3; deploy=git checkout + php artisan migrate (Nothing to migrate) + config/route/view/cache clear in sima-sima-app-1; /up=200; contract suite in stage container (PHP 8.4.28)=10 passed/28 assertions; scripts/stage-test.sh: health PASS, chat 500 + /admin 404 + LLM 401 + Pest bootstrap failures are identical on restored develop@5d6c907 baseline (DB_HOST=sima-db-dev unresolvable, no /admin route, LLM key/Pest issues; pre-existing, not task-caused); stage restored to develop@5d6c907; merged to origin/develop=55161a1"
     },
     {
       "id": "task-wbs-011",
