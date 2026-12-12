@@ -842,7 +842,7 @@
     {
       "id": "task-wbs-012",
       "title": "یکپارچه‌سازی توکن‌های طراحی و حذف رنگ‌های هاردکد",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_02e149b8e78f4ed49d781936dba58aa6",
       "reviewer": null,
       "qa_engineer": null,
