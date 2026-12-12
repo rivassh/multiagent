@@ -809,11 +809,11 @@
       "id": "task-wbs-010",
       "title": "تعریف قرارداد پاسخ ساختاریافته (summary + sections)",
       "status": "IN_PROGRESS",
-      "assigned_to": "ses_d99c2112fffeRLGYysP8sqdO8i",
+      "assigned_to": "ses_d978c0eb0ffeGzeVMCKlugXSBK",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 1,
+      "attempts": 2,
       "last_error": null,
       "summary": "WBS task from plan: Define structured response contract (summary + sections) with valid samples.. Estimate: 3 person-days.",
       "depends_on": [
