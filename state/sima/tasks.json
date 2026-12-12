@@ -1306,17 +1306,23 @@
     {
       "id": "task-wbs-053",
       "title": "اتصال داده به ATS + حذف تکراری",
-      "status": "IN_PROGRESS",
-      "assigned_to": "ses_29a06de3782923a73e674a10c9022a15",
-      "reviewer": null,
-      "qa_engineer": null,
+      "status": "DONE",
+      "assigned_to": "ses_da1956ff9ffegczccpuRC3xBjN",
+      "reviewer": "ses_d9ee23bf7ffesfLelT4pWCP7az",
+      "qa_engineer": "ses_d9ee3408affeYE7wKfy5ydtn5t",
       "stage_assigned_to": null,
       "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Connect enriched data to ATS; remove duplicates.. Estimate: 3 person-days.",
       "depends_on": [
         "task-wbs-052"
-      ]
+      ],
+      "qa_passed_at": "2026-12-10T13:00:00Z",
+      "qa_notes": "QA_PASSED by ses_d9ee3408affeYE7wKfy5ydtn5t: slug tests 2/2 PASS; Candidate.raw_profile cast array; feature test env-blocked locally (Laravel bootstrap).",
+      "review_notes": "PASS by ses_d9ee23bf7ffesfLelT4pWCP7az: cross-source merge preserves source/external_id; minor non-blocking notes recorded.",
+      "stage_verified_at": "2026-12-10T13:00:00Z",
+      "stage_evidence": "develop@55161a1 contains 1408251. Historical: pure slug tests PASS. Re-verified locally 2026-12-12 (clean worktree, sqlite in-memory): CrossSourceDedupSlugTest + ProfileIngestionPipelineTest 9/9 (30 assertions) incl. testCrossSourceLinkedinMatchUpdatesInsteadOfDuplicating (ingested=0, updated=1, matched_source=jobvision, Candidate::count()=1); tests/Unit/Talent 16/16 (40 assertions). Feature-test bootstrap caveat closed; no new stage deployment performed.",
+      "state_restore_note": "Record lost when f91de6f rewound tasks.json/team_log from a stale copy (053 reset to TODO, attempts 0). Restored DONE from 0c7ea90/f91de6f^ history; historical QA/review IDs retained."
     },
     {
       "id": "task-wbs-054",

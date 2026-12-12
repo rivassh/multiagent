@@ -1667,3 +1667,11 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Verification on isolated branch (clean worktree, host PHP 8.5.12): WidgetManifestTest OK (2 tests, 33 assertions); tests/Unit/Chat OK (17 tests, 41 assertions). Manifest: 7 widgets, unique names, types within CanonicalUiSchema::TYPES, title required, e2e widgets (candidate_table, screening_result, interview_confirmation) present.
 - State: restored to NEEDS_REVIEW with historical QA ID/timestamp retained; reviewer null. No new QA/review verdict issued by this session (role separation).
 - Next: a different session claims review for 041 against task/task-wbs-041-clean@6afdeb3.
+
+## [2026-12-12T07:05:28Z] restore task-wbs-053 DONE record + close feature-test caveat by ses_29a06de3782923a73e674a10c9022a15
+- Claim: TODO -> IN_PROGRESS (attempt 1), dependency 052 DONE.
+- Pre-existing work: 1408251 (ProfileIngestionPipeline cross-source dedup + feature/unit tests) is merged in develop@55161a1. Historical QA PASS (ses_d9ee3408affeYE7wKfy5ydtn5t) and review PASS (ses_d9ee23bf7ffesfLelT4pWCP7az) existed; the ledger record was wiped to TODO by f91de6f.
+- Open caveat from the original handoff: tests/Feature/ProfileIngestionPipelineTest could not run locally (Laravel bootstrap env-blocked).
+- Closure: ran the feature test on a clean develop worktree (sqlite in-memory). CrossSourceDedupSlugTest + ProfileIngestionPipelineTest: OK (9 tests, 30 assertions), including testCrossSourceLinkedinMatchUpdatesInsteadOfDuplicating (ingested=0, updated=1, matched_source=jobvision, exactly 1 candidate row). tests/Unit/Talent: OK (16 tests, 40 assertions).
+- State restored to DONE with historical author/QA/reviewer IDs and timestamps; stage_evidence extended with the fresh local run. No new QA/review verdict issued (role separation).
+- Scope note: no new stage deployment was performed; the historical stage record (2026-12-10) is retained.
