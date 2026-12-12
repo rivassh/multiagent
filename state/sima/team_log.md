@@ -1736,3 +1736,12 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Evidence: JobVisionApiClientConnectionTest + JobVisionResponseNormalizerTest 9/9 OK (25 assertions); tests/Unit/Talent excluding IngestionRateLimiterTest 16/16 OK (32 assertions) - that file is environment-blocked (Redis host sima-redis-dev unresolvable from host, unrelated to this diff); tests/Unit/Chat 21/21 OK (59 assertions); tests/Feature/JobVisionTokenRecoveryTest 10/10 OK (24 assertions).
 - Residual risk: live JobVision API fetch/CV download not executed (no real credentials in this environment). URL/fixture contracts are verified; stage must exercise live credentials before DONE.
 - Status set NEEDS_REVIEW (reviewer=null). QA != reviewer.
+
+## [2026-12-12T08:00:43Z] dev complete task-wbs-054 by ses_772c7c77b6c39485025773c07eb336d0
+- Branch: task/task-wbs-054 @ b94bed5 pushed to origin (base develop@94a2892; prior 054 artifacts eb141ad were already merged).
+- Audit finding: policy doc/config promised screening-result (365d) and chat-history (180d) disposal, but candidates:purge-expired only handled archived candidates + stale raw_profile payloads.
+- Change: command now reports and deletes expired screening_results and chat_conversations (messages first) per config/retention.php; dry-run remains the default, --execute required. Candidate hard-delete and raw_profile strip unchanged.
+- Tests (TDD Red -> Green): new tests/Feature/RetentionPurgeCommandTest.php - dry-run no-op with counts, candidate hard-delete/recent-kept/raw-strip, expired screening purge, expired conversation+messages purge. Evidence: RetentionPurgeCommandTest + RetentionConfigTest 5/5 OK (30 assertions).
+- Hard vs soft delete: Candidate does not use SoftDeletes, so disposal is a real DELETE; policy doc states no soft-delete restore.
+- Status set NEEDS_QA (qa_engineer=null) for another session to claim. Author != QA != Reviewer.
+- Note: the command is not scheduled anywhere; it only runs when an operator invokes it manually.
