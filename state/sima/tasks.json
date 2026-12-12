@@ -887,7 +887,7 @@
     {
       "id": "task-wbs-015",
       "title": "تثبیت SSE + بررسی ثبت و اجرای ابزارهای موجود",
-      "status": "IN_PROGRESS",
+      "status": "NEEDS_QA",
       "assigned_to": "ses_20a2dbdad2334da9b32ac98a445993d1",
       "reviewer": null,
       "qa_engineer": null,

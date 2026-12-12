@@ -1751,3 +1751,16 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Current repo state: config/processmaker.php, .env.example placeholders, and tests/Feature/ProcessMakerConfigTest.php exist; PROCESSMAKER_ENABLED stays false and IDs stay blank by design.
 - No code change made: its four steps (populate real .env, enable, verify PM4 end-to-end, run HR flow tests) are all credential/stage-bound and cannot be validated locally; req1/req2 are also expected to use a simple HR form + MinIO rather than BPMN, pending user direction.
 - Status left TODO, attempts unchanged. Board not mutated.
+
+## 2026-12-12T08:52:29Z — task-wbs-015 Dev handoff (NEEDS_QA)
+- Author: ses_20a2dbdad2334da9b32ac98a445993d1
+- Branch: rivassh/sima `task/task-wbs-015` @ a131d4d (pushed to origin)
+- Scope: stabilize SSE streaming for POST /api/v1/chat/completions (stream=true) + verify registration/execution of existing chat tools.
+- Changes:
+  - `app/Modules/Chat/Services/SseEventStream.php` (new): valid `event:`/`data:` framing, opening `: connected` comment, mid-stream Throwable -> `error` + terminal `done`, stops on `connection_aborted()`, auto-appends `done` when the generator ends without one.
+  - `ChatController::completions`: uses the emitter, adds `Connection: keep-alive`, logs + persists mid-stream failures (persistence failure cannot break termination).
+  - `ChatServiceProvider`: registers the previously orphaned general tools `sort_by`, `search_net`, `missing_tool` (all read-only/general; `search_net` gets `ChatProviderInterface`).
+  - Tests: `tests/Unit/Chat/SseEventStreamTest.php` (5), `tests/Feature/ChatTools/ToolInventoryTest.php` (5: inventory, definition validity, registry execution, strict-arg rejection, domain filtering).
+- Test evidence: `php artisan test tests/Unit/Chat tests/Feature/ChatTools tests/Feature/{SortByTool,SearchNetTool,MissingTool}Test.php` -> 65 passed (245 assertions), 1.20s. New tests alone -> 10 passed (109 assertions).
+- Known unrelated failure: `ChatQueryServiceResponsePathTest::test_complete_with_tools_recovers_to_tool_summary_when_model_returns_cot_only` fails identically on a clean `origin/develop` worktree (pre-existing; not touched by this task).
+- Stage: not run. SIMA stage is remote ai-srv /opt/sima (time-shared); remote bundle delivery is queued as TASK-214, so stage verification is deferred to whoever owns TASK-214.
