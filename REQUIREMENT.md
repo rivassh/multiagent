@@ -336,3 +336,12 @@ do a task-wbs-nnn
 
 ## User Directive [2026-12-12T07:44:00Z] (Captured by ses_772c7c77b6c39485025773c07eb336d0)
 do task-wbs-054
+
+## User Directive [2026-12-12T07:51:56Z] (Captured by ses_20a2dbdad2334da9b32ac98a445993d1)
+برای اینکه تداخل کمتری به وجود بیاد این شبیه ../multiagent هست منتهی باید یه محیط توسعه جدا براش داشته باشیم ولی محیط توسعه همون 10.1.170.43 اگر نیازه same page بشیم کارهایی که لازمه انجام بده و هر وقت آماده از نجام تسک بودی بگو
+
+Confirmed setup decisions (same page):
+- multiagent2 runs on 10.1.14.95 at /home/hamid/multiagent2; agents target the shared dev host 10.1.170.43.
+- No second dev stack: reuse the existing SIMA stack at aiadmin@10.1.170.43:/opt/sima; stage access is time-shared (checkout on demand, serialized by a shared stage lock). Reachable from this host through the existing SSH tunnel at http://localhost:8080 (remote :8089 is not routable from here).
+- Coordination queue is shared with ../multiagent via origin/master; TTL leases serialize state mutations.
+- /opt/sima is on a different remote (mapsaeng/sima) and the host has no GitHub access, so task branches must be delivered to the stage by bundle/rsync from the runner host, not by git fetch.
