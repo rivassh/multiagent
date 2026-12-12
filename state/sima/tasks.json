@@ -900,12 +900,12 @@
     {
       "id": "task-wbs-016",
       "title": "تکمیل ابزار فیلتر مجموعه داده",
-      "status": "TODO",
-      "assigned_to": null,
+      "status": "IN_PROGRESS",
+      "assigned_to": "ses_772c7c77b6c39485025773c07eb336d0",
       "reviewer": null,
       "qa_engineer": null,
       "stage_assigned_to": null,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": null,
       "summary": "WBS task from plan: Complete data collection filter tool limited to approved fields with tests.. Estimate: 2 person-days.",
       "depends_on": [
