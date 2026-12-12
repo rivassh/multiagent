@@ -129,6 +129,15 @@ Statuses: TODO → IN_PROGRESS → NEEDS_QA → QA_PASSED | QA_FAILED → NEEDS_
 - Reads state/*/tasks.json directly from files
 - Displays task statuses across all partitions (sima, candash, shared)
 - Auto-refreshes every 30 seconds
+## Environment Topology (multiagent2 / ai-srv stage)
+
+- The `multiagent2` workspace runs on `10.1.14.95` at `/home/hamid/multiagent2` and shares the coordination queue (`origin/master`) with `../multiagent`; TTL leases serialize state mutations.
+- The development environment is the shared host `10.1.170.43` (user `aiadmin`). The stage is the live SIMA checkout `/opt/sima` (remote `mapsaeng/sima`, branch `develop`), which has no GitHub credentials and may carry local changes.
+- Stage access is time-shared: a task commit is delivered with a `git bundle` over SSH (never by fetching GitHub) and checked out for the duration of the stage run; remote dirty work must be snapshotted and restored.
+- Cross-workspace exclusion uses a TTL lock committed at `state/stage-locks/SIMA.lock` (CAS via `git push`), so every swarm sees the same lock.
+- From `10.1.14.95` the stage app is reachable only through the existing SSH tunnel: `BASE_URL=http://localhost:8080` (local `:8080` -> `ai-srv:8089`); `10.1.170.43:8089` is not routable from the runner host.
+- Stage runtime checks execute in the `sima-app` container on `ai-srv`; black-box checks use the configured `BASE_URL`. Implementation tracked in TASK-214.
+
 ## Task Acceptance Criteria Requirement
 Every task spec must include an "Interaction flows" subsection listing all user-facing state/navigation changes, with a matching blackbox scenario in sima-blackbox-tests/.
 

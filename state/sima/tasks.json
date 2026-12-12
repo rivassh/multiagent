@@ -1488,6 +1488,19 @@
       "technical_debt": true,
       "debt_category": "configuration",
       "debt_source_task": "task-wbs-002"
+    },
+    {
+      "id": "TASK-214",
+      "title": "Remote time-shared stage workflow for ai-srv /opt/sima (bundle delivery, shared lock, tunnel BASE_URL)",
+      "status": "TODO",
+      "assigned_to": null,
+      "reviewer": null,
+      "qa_engineer": null,
+      "stage_assigned_to": null,
+      "attempts": 0,
+      "last_error": null,
+      "summary": "multiagent2 runs on 10.1.14.95 and shares the dev host 10.1.170.43 with ../multiagent. Stage access is time-shared on the live checkout aiadmin@10.1.170.43:/opt/sima (mapsaeng/sima, branch develop, no GitHub credentials, existing dirty work) and is reachable for black-box checks only through the existing SSH tunnel http://localhost:8080 -> ai-srv:8089. Implement Phase 3.5 for this topology: (1) extend scripts/deploy-to-stage.sh and scripts/run-stage-tests.sh (or add scripts/stage-remote.sh) to accept SIMA_STAGE_SSH, SIMA_STAGE_REMOTE_PATH and SIMA_STAGE_BASE_URL while keeping local STAGE_PATH behavior backward compatible; (2) deliver the task commit as a git bundle over scp and check it out on the remote (no GitHub access there); never overwrite remote dirty work - snapshot tracked/untracked changes under a unique stash tag, verify restoration, and fail closed on conflict; (3) serialize access across all swarms with a TTL lock committed at state/stage-locks/SIMA.lock (CAS via git push, stale-lock recovery); (4) run composer install/migrate/cache clears in the sima-app runtime container and black-box checks against the configured BASE_URL, capture ref/delta/output evidence, and restore the previous remote ref; (5) update docs/SPEC.md environment topology and docs/DEPLOYMENT_RUNBOOK.md with the time-sharing procedure, and add optional SIMA_STAGE_* keys to .env.example without changing defaults. Acceptance: shell tests under tests/ cover lock CAS/expiry, remote command construction, and fail-closed bundle delivery with no network; the existing local stage workflow still passes; a dry run leaves /opt/sima HEAD and dirty work unchanged.",
+      "depends_on": []
     }
   ]
 }
