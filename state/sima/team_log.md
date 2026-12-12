@@ -1745,3 +1745,9 @@ Task status updated: TODO -> IN_PROGRESS, assigned_to=agent-srv4048378975-261575
 - Hard vs soft delete: Candidate does not use SoftDeletes, so disposal is a real DELETE; policy doc states no soft-delete restore.
 - Status set NEEDS_QA (qa_engineer=null) for another session to claim. Author != QA != Reviewer.
 - Note: the command is not scheduled anywhere; it only runs when an operator invokes it manually.
+
+## [BLOCKED-EXTERNAL] task-wbs-074 not started (client credentials missing) - inspection by ses_772c7c77b6c39485025773c07eb336d0
+- User directive: "do task-wbs-074". Inspected per data-contract-2027 sequencing plan (line ~91): 074 is excluded from the Phase 1 exit gate and stays TODO until the client delivers PROCESSMAKER_TOKEN and PROCESSMAKER_REQ1/REQ2_PROCESS_ID (plus start-event node IDs).
+- Current repo state: config/processmaker.php, .env.example placeholders, and tests/Feature/ProcessMakerConfigTest.php exist; PROCESSMAKER_ENABLED stays false and IDs stay blank by design.
+- No code change made: its four steps (populate real .env, enable, verify PM4 end-to-end, run HR flow tests) are all credential/stage-bound and cannot be validated locally; req1/req2 are also expected to use a simple HR form + MinIO rather than BPMN, pending user direction.
+- Status left TODO, attempts unchanged. Board not mutated.
