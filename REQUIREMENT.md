@@ -356,3 +356,6 @@ Selected: task-wbs-015 (stabilize SSE + verify registration/execution of existin
 
 ## User Directive [2026-12-12T08:56:25Z] (Captured by ses_20a2dbdad2334da9b32ac98a445993d1)
 do a task-wbs-nnn
+
+## User Directive [2026-12-12T09:20:56Z] (Captured by ses_20a2dbdad2334da9b32ac98a445993d1)
+از آی دی اش بر میاد که kilo باشه. خودم دستی اجرا می کنمش. do/qa/review another task-wbs-nnn
